@@ -130,7 +130,7 @@ example : ¬ g2.IsAcyclic ∧
   refine ⟨fun h => h 0 ?_, ?_⟩
   · exact Relation.TransGen.tail (Relation.TransGen.single (show g2.Adj 0 1 by simp [g2_adj])) (show g2.Adj 1 0 by simp [g2_adj])
   · refine ⟨by simp, by simp [splitTail], ?_, by simp [splitHead]⟩
-    simp [List.IsChain, splitTail, splitHead]
+    simp [splitTail, splitHead]
 
 /-- With infeasible starts, the embedded schedule is not feasible: the embedding needs its
 precedence premise. -/

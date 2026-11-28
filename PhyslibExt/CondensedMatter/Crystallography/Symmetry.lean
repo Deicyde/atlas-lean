@@ -994,7 +994,7 @@ def mirror : Matrix (Fin 2) (Fin 2) ℝ := !![1, 0; 0, -1]
 lemma C2_orthogonal : C2ᵀ * C2 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [C2, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two,
+    simp [C2, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.of_apply]
 
 /-- `C2` has determinant one. -/
@@ -1024,7 +1024,7 @@ lemma C2_trace : C2.trace = -2 := by
 lemma C4_orthogonal : C4ᵀ * C4 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [C4, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two,
+    simp [C4, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.of_apply]
 
 /-- `C4` has determinant one. -/
@@ -1131,7 +1131,7 @@ lemma C6lat_trace : C6lat.trace = 1 := by
 lemma mirror_orthogonal : mirrorᵀ * mirror = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [mirror, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_two,
+    simp [mirror, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.of_apply]
 
 /-- `mirror` has determinant `-1` (improper). -/
@@ -1171,7 +1171,7 @@ def Rz90 : Matrix (Fin 3) (Fin 3) ℝ := !![0, -1, 0; 1, 0, 0; 0, 0, 1]
 lemma Rx90_orthogonal : Rx90ᵀ * Rx90 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Rx90, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,
+    simp [Rx90, Matrix.mul_apply, Fin.sum_univ_three,
       Matrix.of_apply]
 
 /-- `Rx90` has determinant one. -/
@@ -1220,7 +1220,7 @@ lemma Rx90_trace : Rx90.trace = 1 := by
 lemma Ry90_orthogonal : Ry90ᵀ * Ry90 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Ry90, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,
+    simp [Ry90, Matrix.mul_apply, Fin.sum_univ_three,
       Matrix.of_apply]
 
 /-- `Ry90` has determinant one. -/
@@ -1269,7 +1269,7 @@ lemma Ry90_trace : Ry90.trace = 1 := by
 lemma Rz90_orthogonal : Rz90ᵀ * Rz90 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Rz90, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,
+    simp [Rz90, Matrix.mul_apply, Fin.sum_univ_three,
       Matrix.of_apply]
 
 /-- `Rz90` has determinant one. -/
@@ -1414,28 +1414,23 @@ lemma symmetric_cubic_is_scalar (S : Matrix (Fin 3) (Fin 3) ℝ)
     simpa [Matrix.transpose_apply] using h
   have hz00 : S 1 1 = S 0 0 := by
     have h := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M 0 0) hz
-    simp [Rz90, Matrix.mul_apply, Fin.sum_univ_three,
-      Matrix.transpose_apply] at h
+    simp [Rz90, Matrix.mul_apply, Fin.sum_univ_three] at h
     linear_combination h
   have hy00 : S 2 2 = S 0 0 := by
     have h := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M 0 0) hy
-    simp [Ry90, Matrix.mul_apply, Fin.sum_univ_three,
-      Matrix.transpose_apply] at h
+    simp [Ry90, Matrix.mul_apply, Fin.sum_univ_three] at h
     linear_combination h
   have o01 : S 0 1 = 0 := by
     have h := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M 0 1) hz
-    simp [Rz90, Matrix.mul_apply, Fin.sum_univ_three,
-      Matrix.transpose_apply] at h
+    simp [Rz90, Matrix.mul_apply, Fin.sum_univ_three] at h
     linarith [h, s10]
   have o02 : S 0 2 = 0 := by
     have h := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M 0 2) hy
-    simp [Ry90, Matrix.mul_apply, Fin.sum_univ_three,
-      Matrix.transpose_apply] at h
+    simp [Ry90, Matrix.mul_apply, Fin.sum_univ_three] at h
     linarith [h, s20]
   have o12 : S 1 2 = 0 := by
     have h := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M 1 2) hx
-    simp [Rx90, Matrix.mul_apply, Fin.sum_univ_three,
-      Matrix.transpose_apply] at h
+    simp [Rx90, Matrix.mul_apply, Fin.sum_univ_three] at h
     linarith [h, s21]
   refine Matrix.ext ?_
   simp only [split3]
@@ -1816,7 +1811,7 @@ lemma Rz45_orthogonal : Rz45ᵀ * Rz45 = 1 := by
   have h := sqrt_two_half_mul_self
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Rz45, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] <;>
+    simp [Rz45, Matrix.mul_apply, Fin.sum_univ_three] <;>
     linarith [h]
 
 /-- `Rz45` has determinant one. -/

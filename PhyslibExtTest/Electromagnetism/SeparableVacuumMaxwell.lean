@@ -96,6 +96,6 @@ example : separableMagneticField (fun x => Real.sin (1 * x)) (fun t z => Real.co
       funext x
       simp
     rw [hfun, Real.deriv_sin, Real.cos_pi_div_two]
-  simp [separableMagneticField, hpz, hda, Real.sin_pi_div_two, Real.cos_pi_div_two]
+  simp [separableMagneticField, hpz, Real.sin_pi_div_two, Real.cos_pi_div_two]
 
 end PhyslibExtTest.Electromagnetism.SeparableVacuumMaxwell

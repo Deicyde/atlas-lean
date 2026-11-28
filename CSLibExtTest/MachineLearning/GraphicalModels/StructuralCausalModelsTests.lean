@@ -848,11 +848,11 @@ theorem ca04t03_xor_solve_zero (u : (k : Fin 2) → Bool) :
 
 theorem ca04t03_xor_weights_true0 : (ca04t03_xorμ ⟨0, by omega⟩).weights true = (1/4 : ℝ) := by
   show (Finsupp.single true (1/4 : ℝ) + Finsupp.single false (3/4 : ℝ)) true = _
-  simp [Finsupp.add_apply, Finsupp.single_apply]
+  simp [Finsupp.add_apply]
 
 theorem ca04t03_xor_weights_false0 : (ca04t03_xorμ ⟨0, by omega⟩).weights false = (3/4 : ℝ) := by
   show (Finsupp.single true (1/4 : ℝ) + Finsupp.single false (3/4 : ℝ)) false = _
-  simp [Finsupp.add_apply, Finsupp.single_apply]
+  simp [Finsupp.add_apply]
 
 example : (noiseMeasure ca04t03_xorμ).real (ca04t03_xorM.treated ⟨0, by omega⟩ true) = 1/4 := by
   classical
@@ -1014,11 +1014,11 @@ noncomputable def ca05t04_nd_μ : (k : Fin 3) → StdSimplex ℝ Bool :=
 
 theorem ca05t04_nd_w_true (k : Fin 3) : (ca05t04_nd_μ k).weights true = (1/2 : ℝ) := by
   show (Finsupp.single true (1/2 : ℝ) + Finsupp.single false (1/2 : ℝ)) true = _
-  simp [Finsupp.add_apply, Finsupp.single_apply]
+  simp [Finsupp.add_apply]
 
 theorem ca05t04_nd_w_false (k : Fin 3) : (ca05t04_nd_μ k).weights false = (1/2 : ℝ) := by
   show (Finsupp.single true (1/2 : ℝ) + Finsupp.single false (1/2 : ℝ)) false = _
-  simp [Finsupp.add_apply, Finsupp.single_apply]
+  simp [Finsupp.add_apply]
 
 /-- Both noise values have strictly positive weight at every node. -/
 theorem ca05t04_nd_pos_true (k : Fin 3) : 0 < (ca05t04_nd_μ k).weights true := by
@@ -1214,10 +1214,8 @@ theorem ca05t04_nd_naive_den : (noiseMeasure ca05t04_nd_μ).real
     (ca05t04_nd_SCM.treated 1 true) = 3/4 := by
   classical
   rw [noiseMeasure_real_eq]
-  simp only [Set.mem_ofPred_eq, treated, Finset.sum_filter, ca05t04_nd_sum8,
-    ca05t04_nd_weight_all, ca05t04_nd_t_ttt, ca05t04_nd_t_ttf, ca05t04_nd_t_tft,
-    ca05t04_nd_t_tff, ca05t04_nd_t_ftt, ca05t04_nd_t_ftf, ca05t04_nd_t_fft,
-    ca05t04_nd_t_fff]
+  simp only [Set.mem_ofPred_eq, treated,
+    ca05t04_nd_weight_all]
   have hfeq : @Finset.filter (Fin 3 → Bool) (fun u => ca05t04_nd_SCM.solve u 1 = true)
       (fun a => Classical.propDecidable (a ∈ ca05t04_nd_SCM.treated 1 true)) Finset.univ =
       Finset.univ.filter (fun u => ca05t04_nd_SCM.solve u 1 = true) :=

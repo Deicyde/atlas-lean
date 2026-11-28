@@ -146,7 +146,7 @@ lemma dft_stdAddChar (N : ℕ) [NeZero N] (k l : ZMod N) :
     have hzero : ∑ j : ZMod N, stdAddChar ((k - l) * j) = 0 :=
       AddChar.sum_eq_zero_of_ne_one ((isPrimitive_stdAddChar N) h)
     rw [hzero]
-    simp [Pi.single_apply, hlk]
+    simp [hlk]
 
 /-- **Finite AM spectrum.** The canonical DFT of `s_j = (A + μ m_j) cos(2π k j / N)` is
 `A N / 2` times the impulses at `k` and `-k` plus `μ / 2` times the two shifted
@@ -188,9 +188,9 @@ lemma dft_amSignal_eq_positive_shift (N : ℕ) [NeZero N] (A μ : ℝ) (m : ZMod
       (μ : ℂ) / 2 * messageSpectrum N m (l - k) := by
   rw [dft_amSignal]
   have e1 : (Pi.single k (1 : ℂ) : ZMod N → ℂ) l = 0 := by
-    simp [Pi.single_apply, hlk]
+    simp [hlk]
   have e2 : (Pi.single (-k) (1 : ℂ) : ZMod N → ℂ) l = 0 := by
-    simp [Pi.single_apply, hlnk]
+    simp [hlnk]
   have hnot : l ∉ negativeShiftSupport N m k := Set.disjoint_left.mp hdisj hl
   have e3 : messageSpectrum N m (l + k) = 0 := by
     by_contra hne
@@ -206,9 +206,9 @@ lemma dft_amSignal_eq_negative_shift (N : ℕ) [NeZero N] (A μ : ℝ) (m : ZMod
       (μ : ℂ) / 2 * messageSpectrum N m (l + k) := by
   rw [dft_amSignal]
   have e1 : (Pi.single k (1 : ℂ) : ZMod N → ℂ) l = 0 := by
-    simp [Pi.single_apply, hlk]
+    simp [hlk]
   have e2 : (Pi.single (-k) (1 : ℂ) : ZMod N → ℂ) l = 0 := by
-    simp [Pi.single_apply, hlnk]
+    simp [hlnk]
   have hnot : l ∉ positiveShiftSupport N m k :=
     Set.disjoint_right.mp hdisj hl
   have e3 : messageSpectrum N m (l - k) = 0 := by
@@ -272,25 +272,25 @@ lemma dft_amSignal_tone_message (N : ℕ) [NeZero N] (A μ : ℝ) (f k l : ZMod 
   have h1 : (Pi.single f (1 : ℂ) : ZMod N → ℂ) (l - k) = (Pi.single (k + f) (1 : ℂ) : ZMod N → ℂ) l := by
     by_cases h : l - k = f
     · have hl : l = k + f := by linear_combination h
-      simp [Pi.single_apply, h, hl]
+      simp [hl]
     · have hl : l ≠ k + f := fun he => h (by linear_combination he)
-      simp [Pi.single_apply, h, hl]
+      simp [h, hl]
   have h2 : (Pi.single (-f) (1 : ℂ) : ZMod N → ℂ) (l - k) = (Pi.single (k - f) (1 : ℂ) : ZMod N → ℂ) l := by
     by_cases h : l - k = -f
     · have hl : l = k - f := by linear_combination h
-      simp [Pi.single_apply, h, hl]
+      simp [hl]
     · have hl : l ≠ k - f := fun he => h (by linear_combination he)
-      simp [Pi.single_apply, h, hl]
+      simp [h, hl]
   have h3 : (Pi.single f (1 : ℂ) : ZMod N → ℂ) (l + k) = (Pi.single (-k + f) (1 : ℂ) : ZMod N → ℂ) l := by
     by_cases h : l + k = f
     · rw [h, show l = -k + f from by linear_combination h, Pi.single_eq_same, Pi.single_eq_same]
     · have hl : l ≠ -k + f := fun he => h (by linear_combination he)
-      simp [Pi.single_apply, h, hl]
+      simp [h, hl]
   have h4 : (Pi.single (-f) (1 : ℂ) : ZMod N → ℂ) (l + k) = (Pi.single (-k - f) (1 : ℂ) : ZMod N → ℂ) l := by
     by_cases h : l + k = -f
     · rw [h, show l = -k - f from by linear_combination h, Pi.single_eq_same, Pi.single_eq_same]
     · have hl : l ≠ -k - f := fun he => h (by linear_combination he)
-      simp [Pi.single_apply, h, hl]
+      simp [h, hl]
   rw [h1, h2, h3, h4]
   ring
 

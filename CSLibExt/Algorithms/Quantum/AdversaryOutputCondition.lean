@@ -122,7 +122,7 @@ theorem norm_inner_le_of_ne {X E : Type*}
     have h0 : RCLike.re (inner ℂ (u false z) (u true z)) = 0 := by
       rw [hortho z z]
       simp
-    simp only [h0, mul_zero, zero_mul, add_zero, zero_add] at hns
+    simp only [h0, mul_zero, add_zero] at hns
     rw [← hdecomp z, hunit z] at hns
     simpa using hns.symm
   cases hfx : f x <;> cases hfy : f y

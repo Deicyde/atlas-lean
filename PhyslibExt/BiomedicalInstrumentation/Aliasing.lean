@@ -92,7 +92,7 @@ lemma sin_alias_not_identified (a b : ℝ) (e : ℕ → ℝ) :
     exact Real.sin_nat_mul_pi n
   have hs2 : Real.sin (Real.pi * (n : ℝ)) = 0 := by
     simpa using hs
-  simp [sampledObservation, hs2]
+  simp [hs2]
 
 
 end PhyslibExt.BiomedicalInstrumentation.Aliasing

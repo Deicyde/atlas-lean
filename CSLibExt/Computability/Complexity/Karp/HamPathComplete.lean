@@ -104,7 +104,7 @@ theorem isPolyTime_reduceHam : IsPolyTime reduceHam := by
     [.T, .O, .F, .V, .W, .Q, .G, .X, .Y, .C, .M, .P, .N, .R, .L, .J, .D, .Z]
     (by decide) (fun k => by cases k <;> decide)
     (Polynomial.C 2000 * (Polynomial.X + 1) ^ 5 + Polynomial.C 2 * Polynomial.X +
-      Polynomial.C 3) (fun n => by simp [emitHam]; omega)
+      Polynomial.C 3) (fun n => by simp; omega)
   rwa [show TokThen.out emitHam = reduceHam from funext out_emitHam] at h
 
 theorem satDec_polyManyOneRed_hamPathDec : PolyManyOneRed satDec hamPathDec :=

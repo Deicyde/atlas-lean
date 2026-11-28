@@ -156,7 +156,7 @@ theorem toPolynomial_stepRegister (r : ℕ) (taps w : BitVec r) (b : Bool) :
   | zero =>
     have h0 : ∀ (v : BitVec 0), v.toPolynomial = 0 := fun v => by
       ext i
-      simp [BitVec.coeff_toPolynomial, BitVec.getLsbD_of_ge v i (Nat.zero_le i)]
+      simp [BitVec.coeff_toPolynomial]
     have hmod : taps.monicModulus = 1 := by
       unfold BitVec.monicModulus
       rw [h0 taps]
@@ -170,7 +170,7 @@ theorem toPolynomial_stepRegister (r : ℕ) (taps w : BitVec r) (b : Bool) :
           (if w.getMsbD 0 then taps.monicModulus else 0) := by
       unfold stepRegister
       rw [BitVec.toPolynomial_xor, toPolynomial_mulXMod, toPolynomial_inputBit _ hr]
-      cases hmsb : w.getMsbD 0 <;> simp [hmsb] <;> ring
+      cases hmsb : w.getMsbD 0 <;> simp <;> ring
     have hdeg : (stepRegister (r + 1) taps w b).toPolynomial.degree <
         taps.monicModulus.degree := by
       rw [degree_monicModulus]
@@ -184,8 +184,8 @@ theorem toPolynomial_stepRegister (r : ℕ) (taps w : BitVec r) (b : Bool) :
         rw [hstep]; ring
       rw [hring]
       cases hmsb : w.getMsbD 0
-      · simp [hmsb, dvd_zero]
-      · simp [hmsb, dvd_refl]
+      · simp [dvd_zero]
+      · simp [dvd_refl]
     have heq := Polynomial.modByMonic_eq_of_dvd_sub hmod hdvd
     rw [hself] at heq
     exact heq

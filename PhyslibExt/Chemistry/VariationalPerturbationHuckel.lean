@@ -225,7 +225,7 @@ private lemma rq_expand {n : ℕ} {H : Matrix (Fin n) (Fin n) ℝ}
     x = ∑ i, rqCoord hH x i • rqBasisVec hH i := by
   have hof := congrArg WithLp.ofLp
     (hH.eigenvectorBasis.sum_repr (WithLp.toLp 2 x))
-  simp only [WithLp.ofLp_sum, WithLp.ofLp_smul, WithLp.ofLp_toLp] at hof
+  simp only [WithLp.ofLp_sum, WithLp.ofLp_smul] at hof
   conv_lhs => rw [← hof]
   refine Finset.sum_congr rfl fun i _ => ?_
   have h1 : hH.eigenvectorBasis.repr (WithLp.toLp 2 x) i = rqCoord hH x i :=
@@ -367,7 +367,7 @@ theorem firstOrder_residual {n : ℕ} [NeZero n] (d : Fin n → ℝ)
     simp only [Pi.sub_apply, Matrix.add_mulVec, Pi.add_apply, Matrix.smul_mulVec,
       Pi.smul_apply, smul_eq_mul, Matrix.mulVec_add, Matrix.mulVec_smul,
       Matrix.mulVec_single_one, Matrix.col_apply, Matrix.mulVec_diagonal,
-      pertV1, pertE1, Pi.single_eq_same, eq_self_iff_true, ite_true,
+      pertV1, pertE1, Pi.single_eq_same, ite_true,
       Matrix.add_apply, Matrix.smul_apply, Matrix.diagonal_apply_eq]
     ring
   · simp only [Pi.sub_apply, Matrix.add_mulVec, Pi.add_apply, Matrix.smul_mulVec,
@@ -423,7 +423,7 @@ theorem secondOrder_projected_residual {n : ℕ} [NeZero n] (d : Fin n → ℝ)
   simp only [one_mul, Pi.sub_apply, Matrix.add_mulVec, Pi.add_apply, Matrix.smul_mulVec,
     Pi.smul_apply, smul_eq_mul, Matrix.mulVec_add, Matrix.mulVec_smul,
     Matrix.mulVec_single_one, Matrix.col_apply, Matrix.mulVec_diagonal,
-    pertV1, pertE1, pertV2, Pi.single_eq_same, eq_self_iff_true, ite_true,
+    pertV1, pertE1, pertV2, Pi.single_eq_same, ite_true,
     Matrix.add_apply, Matrix.smul_apply, Matrix.diagonal_apply_eq]
   rw [hE2]
   ring

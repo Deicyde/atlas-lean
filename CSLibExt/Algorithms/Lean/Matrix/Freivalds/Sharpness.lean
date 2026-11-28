@@ -45,7 +45,7 @@ theorem freivalds_one_wrong :
         (_root_.Vector.replicate 1 (_root_.Vector.replicate 1 (0 : ZMod 2))) := by
   intro equal
   have first := congrFun (congrFun equal 0) 0
-  simp [freivaldsMatrix, _root_.Matrix.mul_apply, _root_.Vector.get_replicate] at first
+  simp [freivaldsMatrix, _root_.Matrix.mul_apply] at first
 
 /-- **The sharp Freivalds example accepts exactly the zero seed.** Let $A = B = (1)$ and
 $C = (0)$ be $1 \times 1$ matrices over $\mathbb{Z}/2\mathbb{Z}$. For every seed

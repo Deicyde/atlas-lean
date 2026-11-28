@@ -103,7 +103,7 @@ private lemma over_rejected : ¬ IsSupplyFeasible mTail mHead one3 one3 kj6 kOpe
       Finset.mem_univ, true_and, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons])
 
 private lemma over_each_fits : qOver 0 0 2 ≤ supply 1 1 6 3 ∧ qOver 1 1 2 ≤ supply 1 1 6 3 := by
-  rw [supply_open]; constructor <;> ((try simp only [Finset.sum_filter]) <;> simp only [qOver, Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Fin.sum_univ_one, Fintype.sum_unique] <;> norm_num [Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Finset.mem_filter,
+  rw [supply_open]; constructor <;> ((try simp only [Finset.sum_filter]) <;> simp only [qOver] <;> norm_num [Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Finset.mem_filter,
       Finset.mem_univ, true_and, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons])
 
 /-! ## Node-model agnosticism: three different merge outputs for demands `2, 2`, supply `3`. -/
@@ -144,7 +144,7 @@ noncomputable def qDiverge : Unit → Fin 3 → Fin 3 → ℝ := fun _ e e' =>
 private lemma diverge_fractions :
     turningFraction qDiverge () 0 1 = 1 / 4 ∧ turningFraction qDiverge () 0 2 = 3 / 4 ∧
     ∑ e', turningFraction qDiverge () 0 e' = 1 := by
-  refine ⟨?_, ?_, ?_⟩ <;> ((try simp only [Finset.sum_filter]) <;> simp only [turningFraction, linkOutflow, qDiverge, Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Fin.sum_univ_one, Fintype.sum_unique] <;> norm_num [Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Finset.mem_filter,
+  refine ⟨?_, ?_, ?_⟩ <;> ((try simp only [Finset.sum_filter]) <;> simp only [turningFraction, linkOutflow, qDiverge, Fin.sum_univ_three] <;> norm_num [Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Finset.mem_filter,
       Finset.mem_univ, true_and, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons])
 
 /-- Endpoint: a zero-outflow link has all fractions `0`, so they sum to `0`, not `1`. -/
@@ -207,7 +207,7 @@ private lemma jam_spillback (c : Fin 2) (e : Fin 3) : qJam c e 2 = 0 :=
     qW4_feasible (e' := 2) (by simp [kJam, kj6]) c e
 
 private lemma jam_commodity_order_free : linkOutflow qJam 0 0 = 1 ∧ linkOutflow qJam 1 0 = 0 := by
-  constructor <;> ((try simp only [Finset.sum_filter]) <;> simp only [linkOutflow, qJam, Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Fin.sum_univ_one, Fintype.sum_unique] <;> norm_num [Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Finset.mem_filter,
+  constructor <;> ((try simp only [Finset.sum_filter]) <;> simp only [linkOutflow, qJam, Fin.sum_univ_three] <;> norm_num [Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Finset.mem_filter,
       Finset.mem_univ, true_and, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons])
 
 /-- Control C3 (T3 without nonnegativity): `+1` and `-1` into the jammed link 2 of the merge are
@@ -294,7 +294,7 @@ private lemma bridge_values :
     (incidenceMatrix (fun m : Fin 3 × Fin 3 => m.1)
         (fun m => m.2)).mulVec (fun m => ∑ c, qMerge c m.1 m.2) 1 = -2 := by
   refine ⟨?_, ?_, ?_⟩ <;>
-    rw [incidenceMatrix_mulVec_turningFlow] <;> ((try simp only [Finset.sum_filter]) <;> simp only [linkInflow, linkOutflow, qMerge, Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Fin.sum_univ_one, Fintype.sum_unique] <;> norm_num [Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Finset.mem_filter,
+    rw [incidenceMatrix_mulVec_turningFlow] <;> ((try simp only [Finset.sum_filter]) <;> simp only [linkInflow, linkOutflow, qMerge, Fin.sum_univ_two, Fin.sum_univ_three] <;> norm_num [Finset.sum_filter, Fin.sum_univ_two, Fin.sum_univ_three, Finset.mem_filter,
       Finset.mem_univ, true_and, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons])
 
 /-- T5 stated with the owner `incidenceMatrix` (the integration swap): same statement, closed by

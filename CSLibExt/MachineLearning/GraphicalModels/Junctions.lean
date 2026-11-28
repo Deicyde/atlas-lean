@@ -273,7 +273,7 @@ theorem single_weights_same (b : Bool) : (StdSimplex.single b).weights b = 1 := 
 
 theorem single_weights_ne {a d : Bool} (h : a ≠ d) :
     (StdSimplex.single d).weights a = 0 := by
-  simp [StdSimplex.single, h, Ne.symm h]
+  simp [StdSimplex.single, h]
 
 /-- The explicit collider law (Berkson's paradox, explaining away): `X₀` and `X₁` are
 independent fair coins and `X₂ = X₀ ∨ X₁` (deterministic: node `2` is `true` exactly when

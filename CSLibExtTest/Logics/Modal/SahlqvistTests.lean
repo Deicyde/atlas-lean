@@ -102,7 +102,6 @@ example : IsSahlqvist ((Formula.axiomB (.atom false)).or
 disjunction is rejected by all possible parses of the derived connectives. -/
 example : ¬ Disjoint (Formula.axiomB (.atom false)).atoms
     (Formula.axiomB (.atom false)).atoms := by
-  simp [Formula.atoms, Formula.axiomB, Formula.dia, Formula.neg,
-    Set.disjoint_singleton]
+  simp [Formula.atoms, Formula.axiomB, Formula.dia, Formula.neg]
 
 end CSLibExtTest.Logics.Modal.Sahlqvist

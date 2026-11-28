@@ -101,7 +101,7 @@ example : ∀ k ∈ (SuffixTree.suffixTree [1, 2, 1]).keys,
   obtain ⟨i, hi, rfl⟩ := hk
   have h := SuffixTree.terminated_drop [1, 2, 1] hi
   rw [h]
-  simp [SuffixTree.terminated]
+  simp
 
 example : (SuffixTree.storedKeys [1, 2, 1]).length = 4 :=
   SuffixTree.storedKeys_length _

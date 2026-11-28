@@ -1782,14 +1782,14 @@ theorem BranchingType.toSessionType?_dual {S L : Type} (passive : S)
   · intro payload next ih; by_cases h : payload = passive
     · simp [BranchingType.dual, BranchingType.toSessionType?, h, ih]
       cases hX : BranchingType.toSessionType? passive next with
-      | none => simp [hX]
-      | some s => simp [hX, SessionType.dual]
+      | none => simp
+      | some s => simp [SessionType.dual]
     · simp [BranchingType.dual, BranchingType.toSessionType?, h]
   · intro payload next ih; by_cases h : payload = passive
     · simp [BranchingType.dual, BranchingType.toSessionType?, h, ih]
       cases hX : BranchingType.toSessionType? passive next with
-      | none => simp [hX]
-      | some s => simp [hX, SessionType.dual]
+      | none => simp
+      | some s => simp [SessionType.dual]
     · simp [BranchingType.dual, BranchingType.toSessionType?, h]
   · intro _ _; rfl
   · intro _ _; rfl
@@ -1826,8 +1826,8 @@ theorem BranchingType.toProtocol?_dual {S L : Type} (passive : S)
   by
     simp only [BranchingType.toProtocol?, BranchingType.toSessionType?_dual, Option.map_map]
     cases hX : BranchingType.toSessionType? passive t with
-    | none => simp [hX]
-    | some s => simp [hX, Endpoint.Protocol.ofFinite_dual]
+    | none => simp
+    | some s => simp [Endpoint.Protocol.ofFinite_dual]
 
 /-- The SessionType projection agrees on PermEquiv types. -/
 theorem BranchingType.toSessionType?_eq_of_permEquiv {S L : Type}
@@ -2392,7 +2392,7 @@ theorem lookup_dual {S L : Type} (Γ : BranchingContext S L) (a : Nat) :
       simp only [BranchingContext.dual]
       exact Multiset.mem_map_of_mem (fun x : Sigma (fun _ : Nat => BranchingType S L) =>
         (Sigma.mk x.1 x.2.dual : Sigma (fun _ : Nat => BranchingType S L))) hmem
-    have hdual := Finmap.lookup_eq_some_iff.mpr hmem'; simp [hdual, h]
+    have hdual := Finmap.lookup_eq_some_iff.mpr hmem'; simp [hdual]
 /-- Dual preserves disjointness. -/
 theorem disjoint_dual {S L : Type} (Δ Θ : BranchingContext S L)
     (h : Finmap.Disjoint Δ Θ) :

@@ -72,9 +72,9 @@ theorem sum_transfer {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → ℝ)
     (hij : i ≠ j) (δ : ℝ) :
     ∑ k, transfer x i j δ k = ∑ k, x k := by
   have htj : transfer x i j δ j = x j - δ := by
-    simp [transfer, Function.update_apply]
+    simp [transfer]
   have hti : transfer x i j δ i = x i + δ := by
-    simp [transfer, Function.update_apply, hij]
+    simp [transfer, hij]
   have hmem : i ∈ Finset.univ.erase j := Finset.mem_erase.mpr ⟨hij, Finset.mem_univ i⟩
   have e1 : transfer x i j δ j + ∑ k ∈ Finset.univ.erase j, transfer x i j δ k
       = ∑ k, transfer x i j δ k :=
@@ -95,7 +95,7 @@ theorem sum_transfer {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → ℝ)
     obtain ⟨hki, hk⟩ := hk
     rw [Finset.mem_erase] at hk
     obtain ⟨hkj, -⟩ := hk
-    simp [transfer, Function.update_apply, hki, hkj]
+    simp [transfer, hki, hkj]
   rw [htj] at e1
   rw [hti] at e2
   linarith
@@ -110,9 +110,9 @@ theorem separableIndex_transfer_le {ι : Type*} [Fintype ι] [DecidableEq ι] {�
     (hxi : x i ∈ s) (hxj : x j ∈ s) (hδ0 : 0 ≤ δ) (hδ : δ ≤ x j - x i) :
     separableIndex φ (transfer x i j δ) ≤ separableIndex φ x := by
   have htj : transfer x i j δ j = x j - δ := by
-    simp [transfer, Function.update_apply]
+    simp [transfer]
   have hti : transfer x i j δ i = x i + δ := by
-    simp [transfer, Function.update_apply, hij]
+    simp [transfer, hij]
   have hmem : i ∈ Finset.univ.erase j := Finset.mem_erase.mpr ⟨hij, Finset.mem_univ i⟩
   have e1 : φ (transfer x i j δ j) + ∑ k ∈ Finset.univ.erase j, φ (transfer x i j δ k)
       = ∑ k, φ (transfer x i j δ k) :=
@@ -135,7 +135,7 @@ theorem separableIndex_transfer_le {ι : Type*} [Fintype ι] [DecidableEq ι] {�
     rw [Finset.mem_erase] at hk
     obtain ⟨hkj, -⟩ := hk
     have htk : transfer x i j δ k = x k := by
-      simp [transfer, Function.update_apply, hki, hkj]
+      simp [transfer, hki, hkj]
     rw [htk]
   rw [htj] at e1
   rw [hti] at e2

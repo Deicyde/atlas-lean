@@ -177,7 +177,7 @@ lemma faceMid_mem (ha : 0 < (1 : ℝ)) :
   have hval : (faceMid - (BravaisLattice.simpleCubic 1 ha).latticeVector n).ofLp 0
       = 1 / 2 - ((n 0 : ℤ) : ℝ) := by
     simp [faceMid, BravaisLattice.latticeVector_apply, BravaisLattice.simpleCubic,
-      Matrix.one_mulVec, one_smul, ← WithLp.toLp_sub, WithLp.ofLp_toLp, Pi.sub_apply,
+      Matrix.one_mulVec, one_smul, ← WithLp.toLp_sub, WithLp.ofLp_toLp,
       Matrix.vecHead, Matrix.vecTail]
   rw [hval, Real.norm_eq_abs] at hle
   have habs : (1 : ℝ) / 2 ≤ |1 / 2 - ((n 0 : ℤ) : ℝ)| := by

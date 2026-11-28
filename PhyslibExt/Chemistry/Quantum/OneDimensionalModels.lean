@@ -701,9 +701,8 @@ lemma osc_eigen_0 (x : ℝ) :
     exact (ofReal_hasDerivAt _ _ x (hg1 x)).deriv
   have hpt : oscFun0 x = ↑(oscC0 * Real.exp (-(x ^ 2) / 2)) := rfl
   rw [hF2, hpt]
-  simp only [Complex.ofReal_mul, Complex.ofReal_add, Complex.ofReal_sub,
-    Complex.ofReal_neg, Complex.ofReal_pow, Complex.ofReal_one,
-    Complex.ofReal_zero]
+  simp only [Complex.ofReal_mul, Complex.ofReal_sub,
+    Complex.ofReal_pow, Complex.ofReal_one]
   ring
 
 /-- Oscillator first excited state `ψ_1` in `ħ = m = ω = 1` units. -/
@@ -764,8 +763,8 @@ lemma osc_eigen_1 (x : ℝ) :
   have hpt : oscFun1 x
       = ↑(((Real.sqrt 2 * oscC0) * (x * Real.exp (-(x ^ 2) / 2))) : ℝ) := rfl
   rw [hF2, hpt]
-  simp only [Complex.ofReal_mul, Complex.ofReal_add, Complex.ofReal_sub,
-    Complex.ofReal_neg, Complex.ofReal_pow, Complex.ofReal_one,
+  simp only [Complex.ofReal_mul, Complex.ofReal_sub,
+    Complex.ofReal_pow,
     Complex.ofReal_zero]
   push_cast
   try ring
@@ -833,7 +832,7 @@ lemma osc_eigen_2 (x : ℝ) :
       * ((2 * x ^ 2 - 1) * Real.exp (-(x ^ 2) / 2))) : ℝ) := rfl
   rw [hF2, hpt]
   simp only [Complex.ofReal_mul, Complex.ofReal_add, Complex.ofReal_sub,
-    Complex.ofReal_neg, Complex.ofReal_pow, Complex.ofReal_one,
+    Complex.ofReal_pow, Complex.ofReal_one,
     Complex.ofReal_zero]
   push_cast
   try ring

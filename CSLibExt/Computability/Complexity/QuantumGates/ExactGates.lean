@@ -82,7 +82,7 @@ theorem toRat_ratEncOfRat (q : ℚ) : toRat (ratEncOfRat q) = q := by
 /-- Decoding a Gaussian-rational encoding recovers the complex number. -/
 theorem toComplex_gaussRatEnc (a b : ℚ) :
     toComplex (gaussRatEnc a b) = ⟨(a : ℝ), (b : ℝ)⟩ := by
-  simp [gaussRatEnc, toComplex, toRat_ratEncOfRat, Complex.ext_iff]
+  simp [gaussRatEnc, toComplex, toRat_ratEncOfRat]
 
 private theorem toComplex_gaussRatEnc_zero :
     toComplex (gaussRatEnc 0 0) = 0 := by

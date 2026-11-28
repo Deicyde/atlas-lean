@@ -85,7 +85,7 @@ example :
 example :
     (intervalSchedule Activity.start Activity.finish touching).ret =
       [activity 1 0 1, activity 2 1 2] := by
-  simp [intervalSchedule, List.finRange, List.mergeSort, intervalSchedule.scan, touching, activity]
+  simp [intervalSchedule, List.finRange, intervalSchedule.scan, touching, activity]
 
 example :
     (intervalSchedule Activity.start Activity.finish chain).ret =

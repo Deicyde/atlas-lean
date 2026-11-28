@@ -82,7 +82,7 @@ theorem encodeNat_bitsVal : ∀ l : List Bool, l.getLast? ≠ some false → enc
         | cons c l => simpa [List.getLast?_cons_cons] using h
       have ih := encodeNat_bitsVal l hl
       by_cases h0 : bitsVal (b :: l) = 0
-      · simp only [bitsVal_cons, bitsVal_nil, Nat.add_eq_zero_iff, Bool.toNat_eq_zero, mul_eq_zero,
+      · simp only [bitsVal_cons, Nat.add_eq_zero_iff, Bool.toNat_eq_zero, mul_eq_zero,
           OfNat.ofNat_ne_zero, false_or] at h0
         rw [h0.2] at ih
         obtain ⟨rfl, -⟩ := h0

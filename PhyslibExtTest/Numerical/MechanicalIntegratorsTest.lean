@@ -44,8 +44,7 @@ example : (MechanicalIntegrators.symplecticEulerMatrix 1 1 1).mulVec ![0, 1] =
     by norm_num [MechanicalIntegrators.oscillatorEnergy]⟩
   ext i
   fin_cases i <;>
-    simp [MechanicalIntegrators.symplecticEulerMatrix, Matrix.mulVec,
-      Fin.sum_univ_two]
+    simp [MechanicalIntegrators.symplecticEulerMatrix, Matrix.mulVec]
 
 /-- Both determinants at unit parameters. -/
 example : (MechanicalIntegrators.symplecticEulerMatrix 1 1 1).det = 1 ∧

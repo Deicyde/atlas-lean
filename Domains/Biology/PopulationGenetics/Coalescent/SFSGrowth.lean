@@ -703,7 +703,7 @@ theorem integral_growthTimes_top (hρ : 0 ≤ ρ) (hT : ∀ k, Measurable (K.T k
   have hset : {ω | t < growthTimes K ρ n ω} =ᵐ[μ]
       {ω | cumRate (expGrowthSize ρ) t < K.T n ω} := by
     filter_upwards [ae_T_pos K] with ω hω
-    simp only [growthTimes_top, eq_iff_iff]
+    simp only [growthTimes_top]
     exact lt_growthTime_iff hρ ht0 (hω n hk).le
   rw [measureReal_congr hset,
     (K.hasLaw n hk).measureReal_eq (p := fun y => cumRate (expGrowthSize ρ) t < y)

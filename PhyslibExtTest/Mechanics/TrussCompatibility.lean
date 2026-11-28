@@ -103,8 +103,8 @@ example : u6 ⬝ᵥ (((axialCompatibility r3 ![0] ![1] * S6)ᵀ
     = 64 := by
   rw [supported_quad_form_eq_sum]
   simp only [Matrix.mulVec_apply, Matrix.row, dotProduct,
-    axialCompatibility, Matrix.of_apply, u6, Fintype.sum_prod_type, Finset.univ_product_univ,
-    Finset.sum_product, Fin.sum_univ_three, Fin.sum_univ_two]
+    axialCompatibility, u6, Fintype.sum_prod_type,
+    Fin.sum_univ_three, Fin.sum_univ_two]
   norm_num
 
 /-- A zero-length member contributes a zero unit row. -/
@@ -113,7 +113,7 @@ example : (axialCompatibilityUnit (![![1, 1], ![1, 1]] :
       *ᵥ fun q => if q = (0, 0) then 1 else 0) 0 = 0 := by
   rw [Matrix.mulVec_apply]
   simp [axialCompatibilityUnit, axialCompatibility, memberLength,
-    dotProduct, Fin.sum_univ_two]
+    dotProduct]
 
 /-- Positive semidefiniteness client at unit data. -/
 example : ((axialCompatibility r3 ![0] ![1] * S6)ᵀ
@@ -1395,8 +1395,8 @@ example :
         = ![6, 6, 2] i := by
     intro i
     fin_cases i <;>
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.head_cons, hullResp] <;> norm_num
+      simp only [
+        hullResp] <;> norm_num
   rw [supported_unitLoadResponse_sum_smul, Fin.sum_univ_three]
   simp only [hresp]
   norm_num

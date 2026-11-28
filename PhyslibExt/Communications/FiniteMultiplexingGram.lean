@@ -107,7 +107,7 @@ lemma gram_eq_conjTranspose_mul_waveformMatrix {ι κ : Type} [Fintype ι] [Fint
     Matrix.gram ℂ u = (waveformMatrix u)ᴴ * waveformMatrix u := by
   ext i j
   rw [Matrix.gram_apply, inner_eq_sum_star_mul]
-  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply, dotProduct]
+  simp only [Matrix.mul_apply, Matrix.conjTranspose_apply]
   apply Finset.sum_congr rfl
   intro t _
   rfl
@@ -206,7 +206,7 @@ lemma orthonormal_fdmaCarrier {κ : Type} (N : ℕ) [NeZero N] (f : κ → ZMod 
     have hinner : ⟪fdmaCarrier N a, fdmaCarrier N b⟫_ℂ
         = ((Real.sqrt N)⁻¹ : ℂ) ^ 2 * ∑ t, ZMod.stdAddChar ((b - a) * t) := by
       rw [inner_eq_sum_star_mul]
-      simp only [fdmaCarrier, WithLp.toLp]
+      simp only [fdmaCarrier]
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro t _
@@ -309,21 +309,21 @@ lemma orthonormal_cdmaCode : Orthonormal ℂ cdmaCode := by
   · intro j
     fin_cases j
     · rw [EuclideanSpace.norm_eq]
-      simp only [Fin.sum_univ_two, cdmaCode, WithLp.toLp]
+      simp only [Fin.sum_univ_two, cdmaCode]
       simp
       norm_num
     · rw [EuclideanSpace.norm_eq]
-      simp only [Fin.sum_univ_two, cdmaCode, WithLp.toLp]
+      simp only [Fin.sum_univ_two, cdmaCode]
       simp
       norm_num
   · intro i j hij
     fin_cases i <;> fin_cases j
     · exact (hij rfl).elim
     · rw [inner_eq_sum_star_mul]
-      simp only [Fin.sum_univ_two, cdmaCode, WithLp.toLp]
+      simp only [Fin.sum_univ_two, cdmaCode]
       simp
     · rw [inner_eq_sum_star_mul]
-      simp only [Fin.sum_univ_two, cdmaCode, WithLp.toLp]
+      simp only [Fin.sum_univ_two, cdmaCode]
       simp
     · exact (hij rfl).elim
 
@@ -336,10 +336,10 @@ lemma cdma_matchedOutput_eq (a : Fin 2 → ℂ) :
 lemma norm_skewPair (j : Fin 2) : ‖skewPair j‖ = 1 := by
   fin_cases j
   · rw [EuclideanSpace.norm_eq]
-    simp only [Fin.sum_univ_two, skewPair, WithLp.toLp]
+    simp only [Fin.sum_univ_two, skewPair]
     simp
   · rw [EuclideanSpace.norm_eq]
-    simp only [Fin.sum_univ_two, skewPair, WithLp.toLp]
+    simp only [Fin.sum_univ_two, skewPair]
     simp
     norm_num
 
@@ -347,7 +347,7 @@ lemma norm_skewPair (j : Fin 2) : ‖skewPair j‖ = 1 := by
 lemma gram_skewPair_zero_one :
     Matrix.gram ℂ skewPair 0 1 = ((Real.sqrt 2)⁻¹ : ℂ) := by
   rw [Matrix.gram_apply, inner_eq_sum_star_mul]
-  simp only [Fin.sum_univ_two, skewPair, WithLp.toLp]
+  simp only [Fin.sum_univ_two, skewPair]
   simp
 
 /-- A nonorthogonal interferer contributes its Gram term: `y_0 = a_0 + a_1/√2`. -/

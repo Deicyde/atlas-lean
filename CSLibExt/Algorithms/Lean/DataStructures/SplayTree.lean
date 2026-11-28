@@ -303,7 +303,7 @@ private theorem inorder_splay_aux {α : Type u} [LinearOrder α] {x : α}
                             rw [hs] at hh
                             simpa using hh.symm
                           rw [splay_zigzig_left_nil hxk hlt hxl hllt hs]
-                          simp [hIl, List.append_assoc]
+                          simp [hIl]
                       | node d lll llr =>
                           have hb : ll.numNodes ≤ n := by
                             simp only [BinaryTree.numNodes] at h

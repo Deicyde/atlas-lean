@@ -51,7 +51,7 @@ example : effectiveStressTensionPositive
     = (-1) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [effectiveStressTensionPositive, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply] <;> norm_num
+    simp [effectiveStressTensionPositive, Matrix.add_apply, Matrix.smul_apply] <;> norm_num
 
 /-- Round trip through the compression-positive formula. -/
 example : compressionPositiveStress
@@ -62,7 +62,7 @@ example : compressionPositiveStress
   rw [effectiveStress_roundTrip]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [effectiveStressTensionPositive, Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply] <;> norm_num
+    simp [effectiveStressTensionPositive, Matrix.add_apply, Matrix.smul_apply] <;> norm_num
 
 /-- Effective traction on a unit normal. -/
 example : compressionPositiveTraction

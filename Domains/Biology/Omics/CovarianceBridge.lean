@@ -477,7 +477,7 @@ theorem sampleCov_batchModel_confounded_noiseless (μ : Fin p → ℝ) (b : Fin 
     sampleCov (batchModel 0 μ b b β δ) =
       (((n : ℝ) - 1)⁻¹ * ∑ i, (b i - (∑ k, b k) / n) ^ 2) • vecMulVec (β + δ) (β + δ) := by
   rw [sampleCov_batchModel_baseline 0 μ 0, batchModel_confounded, ← sampleCov_vecMulVec]
-  simp [batchModel, vecMulVec_zero']
+  simp [batchModel]
 
 /-- The sample covariance of an outer product `u vᵀ` has rank at most one. -/
 theorem rank_sampleCov_vecMulVec_le (u : Fin n → ℝ) (v : Fin p → ℝ) :

@@ -318,7 +318,7 @@ lemma balancedAngleTwoPly_fixture :
       = Real.cos θ * Real.sin θ := by
     intro θ
     simp [globalStiffness, strainMap, orthotropicStiffness, Matrix.mul_apply,
-      Fin.sum_univ_three, Matrix.transpose_apply]
+      Fin.sum_univ_three]
     linear_combination (Real.cos θ * Real.sin θ) * Real.cos_sq_add_sin_sq θ
   have hcs : Real.cos (Real.pi / 4) * Real.sin (Real.pi / 4) = 1 / 2 := by
     rw [Real.cos_pi_div_four, Real.sin_pi_div_four, div_mul_div_comm,

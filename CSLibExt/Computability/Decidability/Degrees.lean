@@ -789,8 +789,7 @@ theorem decodeIsSome_pair (tag payload : ℕ) :
     have e2 : ¬(4 = 2 ∧ payload = 0) := by simp
     have e3 : ¬(4 = 3 ∧ payload = 0) := by simp
     rw [decodeIsSome, decodeOracleCode_pair]
-    simp only [ite_eq_right e0, ite_eq_right e1, ite_eq_right e2, ite_eq_right e3,
-      ite_eq_left rfl]
+    simp only [ite_eq_right e0, ite_eq_right e1, ite_eq_right e2, ite_eq_right e3]
     cases h1 : decodeOracleCode payload.unpair.1 <;>
       cases h2 : decodeOracleCode payload.unpair.2 <;>
       simp [decodeIsSome, h1, h2]
@@ -801,7 +800,7 @@ theorem decodeIsSome_pair (tag payload : ℕ) :
     have e4 : ¬(5 = 4) := by simp
     rw [decodeIsSome, decodeOracleCode_pair]
     simp only [ite_eq_right e0, ite_eq_right e1, ite_eq_right e2, ite_eq_right e3,
-      ite_eq_right e4, ite_eq_left rfl]
+      ite_eq_right e4]
     cases h1 : decodeOracleCode payload.unpair.1 <;>
       cases h2 : decodeOracleCode payload.unpair.2 <;>
       simp [decodeIsSome, h1, h2]
@@ -813,7 +812,7 @@ theorem decodeIsSome_pair (tag payload : ℕ) :
     have e5 : ¬(6 = 5) := by simp
     rw [decodeIsSome, decodeOracleCode_pair]
     simp only [ite_eq_right e0, ite_eq_right e1, ite_eq_right e2, ite_eq_right e3,
-      ite_eq_right e4, ite_eq_right e5, ite_eq_left rfl]
+      ite_eq_right e4, ite_eq_right e5]
     cases h1 : decodeOracleCode payload.unpair.1 <;>
       cases h2 : decodeOracleCode payload.unpair.2 <;>
       simp [decodeIsSome, h1, h2]
@@ -826,7 +825,7 @@ theorem decodeIsSome_pair (tag payload : ℕ) :
     have e6 : ¬(7 = 6) := by simp
     rw [decodeIsSome, decodeOracleCode_pair]
     simp only [ite_eq_right e0, ite_eq_right e1, ite_eq_right e2, ite_eq_right e3,
-      ite_eq_right e4, ite_eq_right e5, ite_eq_right e6, ite_eq_left rfl]
+      ite_eq_right e4, ite_eq_right e5, ite_eq_right e6]
     cases h1 : decodeOracleCode payload <;> simp [decodeIsSome, h1]
   · by_cases hp : payload = 0 <;> simp [decodeIsSome, decodeOracleCode_pair, hp]
   · have h0 : ¬(tag = 0 ∧ payload = 0) := by omega
@@ -981,7 +980,7 @@ theorem decodeIsSomeStep_correct (m : ℕ) :
   have hlookup : ∀ k < Nat.pair tag payload,
       L[k]? = some ((decodeIsSome k).toNat) := by
     intro k hk
-    simp [hL, List.getElem?_map, List.getElem?_range, hk]
+    simp [hL, hk]
   have htag : tag = 0 ∨ tag = 1 ∨ tag = 2 ∨ tag = 3 ∨ tag = 4 ∨ tag = 5 ∨
       tag = 6 ∨ tag = 7 ∨ tag = 8 ∨ 8 < tag := by omega
   rcases htag with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | hgt

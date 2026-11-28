@@ -121,17 +121,17 @@ lemma lgd4_eq_on_D4 : ∀ ω ∈ D4, lgd4 ω = 0.45 := by
 /-- **Independently computed default probability**: `PD = 2 / 4 = 1 / 2`. -/
 lemma defaultProbability_μ4_D4 : defaultProbability μ4 D4 = 1 / 2 := by
   simp only [defaultProbability, MeasureTheory.Measure.real]
-  rw [D4_eq_union, measure_union (by simp [Set.disjoint_singleton])
+  rw [D4_eq_union, measure_union (by simp)
     (MeasurableSet.singleton 1), μ4_singleton, μ4_singleton,
     ENNReal.toReal_add (by simp) (by simp)]
-  simp [ENNReal.toReal_div]
+  simp
   norm_num
 
 /-- **Nontrivial default event**: expected loss is `PD × LGD × EAD =
 1 / 2 × 0.45 × 200 = 45`, via the factorization theorem. -/
 example : expectedLoss μ4 D4 ead4 lgd4 = 45 := by
   have hμD : μ4 D4 ≠ 0 := by
-    rw [D4_eq_union, measure_union (by simp [Set.disjoint_singleton])
+    rw [D4_eq_union, measure_union (by simp)
       (MeasurableSet.singleton 1), μ4_singleton, μ4_singleton]
     exact add_ne_zero.mpr (Or.inl (by norm_num))
   have hInt : IntegrableOn (fun ω => ead4 ω * lgd4 ω) D4 μ4 :=

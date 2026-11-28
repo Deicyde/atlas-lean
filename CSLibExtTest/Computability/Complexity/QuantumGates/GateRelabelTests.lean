@@ -57,7 +57,7 @@ theorem relabelGate_rev_cnotLow :
   have hneg : ¬ (2 - 0 : ℕ) < 2 - 2 := by norm_num
   have h1 : (2 - 2 : ℕ) = 0 := rfl
   have h2 : (2 - 0 : ℕ) = 2 := rfl
-  simp [relabelGate, hneg, swapConjEntries_cnotLow_eq_cnotHigh, h1, h2]
+  simp [relabelGate, swapConjEntries_cnotLow_eq_cnotHigh, h2]
 
 /-- The reversed CNOT gate stays well-formed on three qubits. -/
 theorem relabelGate_rev_cnotLow_wellFormed

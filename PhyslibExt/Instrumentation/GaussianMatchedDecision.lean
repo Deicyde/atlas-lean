@@ -457,26 +457,26 @@ private lemma fin_one_stat_zero :
     matchedStatistic (toLp 2 ![(1:ℝ)]) (toLp 2 ![0]) !![(1:ℝ)] (toLp 2 ![0]) = 0 := by
   simp only [matchedStatistic]
   rw [fin_one_inv]
-  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_one, WithLp.ofLp_toLp, Pi.sub_apply]
+  simp [dotProduct, Matrix.mulVec]
 
 /-- Statistic of the `n = 1` fixture at `y = -2`. -/
 private lemma fin_one_stat_neg_two :
     matchedStatistic (toLp 2 ![(1:ℝ)]) (toLp 2 ![0]) !![(1:ℝ)] (toLp 2 ![-2]) = -2 := by
   simp only [matchedStatistic]
   rw [fin_one_inv]
-  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_one, WithLp.ofLp_toLp, Pi.sub_apply]
+  simp [dotProduct, Matrix.mulVec]
 
 /-- Signal energy of the `n = 1` fixture. -/
 private lemma fin_one_energy_one :
     ofLp (toLp 2 ![(1:ℝ)]) ⬝ᵥ !![(1:ℝ)]⁻¹ *ᵥ ofLp (toLp 2 ![(1:ℝ)]) = 1 := by
   rw [fin_one_inv]
-  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_one, WithLp.ofLp_toLp]
+  simp [dotProduct, Matrix.mulVec]
 
 /-- Null energy of the `n = 1` fixture. -/
 private lemma fin_one_energy_zero :
     ofLp (toLp 2 ![0]) ⬝ᵥ !![(1:ℝ)]⁻¹ *ᵥ ofLp (toLp 2 ![0]) = 0 := by
   rw [fin_one_inv]
-  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_one, WithLp.ofLp_toLp]
+  simp [dotProduct, Matrix.mulVec]
 
 /-- Threshold of the `n = 1` fixture. -/
 private lemma fin_one_threshold :
@@ -554,14 +554,14 @@ private lemma fin_two_Rinv :
 private lemma fin_two_E1 :
     ofLp (toLp 2 ![(1:ℝ), 1]) ⬝ᵥ !![(2:ℝ), 1; 1, 2]⁻¹ *ᵥ ofLp (toLp 2 ![(1:ℝ), 1]) = 2/3 := by
   rw [fin_two_Rinv]
-  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two, WithLp.ofLp_toLp]
+  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two]
   norm_num
 
 /-- Null energy of the `n = 2` fixture. -/
 private lemma fin_two_E0 :
     ofLp (toLp 2 ![0, 0]) ⬝ᵥ !![(2:ℝ), 1; 1, 2]⁻¹ *ᵥ ofLp (toLp 2 ![0, 0]) = 0 := by
   rw [fin_two_Rinv]
-  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two, WithLp.ofLp_toLp]
+  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two]
 
 /-- Threshold of the `n = 2` fixture. -/
 private lemma fin_two_threshold :
@@ -579,7 +579,7 @@ private lemma fin_two_stat_true :
       (toLp 2 ![1, 1]) = 2/3 := by
   simp only [matchedStatistic]
   rw [fin_two_Rinv]
-  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two, WithLp.ofLp_toLp, Pi.sub_apply]
+  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two]
   norm_num
 
 /-- Statistic of the `n = 2` fixture at `(1, 0)`. -/
@@ -588,7 +588,7 @@ private lemma fin_two_stat_tie :
       (toLp 2 ![1, 0]) = 1/3 := by
   simp only [matchedStatistic]
   rw [fin_two_Rinv]
-  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two, WithLp.ofLp_toLp, Pi.sub_apply]
+  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two]
   norm_num
 
 /-- Statistic of the `n = 2` fixture at `(0, 0)`. -/
@@ -597,7 +597,7 @@ private lemma fin_two_stat_false :
       (toLp 2 ![0, 0]) = 0 := by
   simp only [matchedStatistic]
   rw [fin_two_Rinv]
-  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two, WithLp.ofLp_toLp, Pi.sub_apply]
+  simp [dotProduct, Matrix.mulVec, Fin.sum_univ_two]
 
 /-- **`n = 2`, non-diagonal covariance, all three branches.** `R = [[2, 1], [1, 2]]`,
 `s0 = 0`, `s1 = (1, 1)`, equal priors, zero-one costs: `R⁻¹ s1 = (1/3, 1/3)`, the statistic is

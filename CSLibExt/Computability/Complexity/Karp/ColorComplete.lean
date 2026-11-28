@@ -102,7 +102,7 @@ theorem isPolyTime_reduceCol : IsPolyTime reduceCol := by
   have h := TokThen.isPolyTime_out emitColor [.T, .O, .N, .R, .D, .E, .A, .P, .F, .U, .X, .B, .W]
     (by decide) (fun k => by cases k <;> decide)
     (Polynomial.C 500 * (Polynomial.X + 1) ^ 4 + Polynomial.C 2 * Polynomial.X + Polynomial.C 3)
-    (fun n => by simp [emitColor]; omega)
+    (fun n => by simp; omega)
   rwa [show TokThen.out emitColor = reduceCol from funext out_emitColor] at h
 
 theorem satDec_polyManyOneRed_col3Dec : PolyManyOneRed satDec col3Dec :=

@@ -180,7 +180,7 @@ private theorem mem_of_lookup_eq_some {α : Type u} {β : Type v}
       by_cases hk : key = k'
       · subst k'
         have hb : (key == key) = true := by simp
-        simp [List.lookup, hb] at h
+        simp [List.lookup] at h
         cases h
         exact List.mem_cons_self
       · have hb : (key == k') = false := by simp [hk]

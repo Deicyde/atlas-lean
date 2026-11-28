@@ -19,7 +19,7 @@ example : (predict (1 : Matrix (Fin 1) (Fin 1) ℝ) 1 ⟨0, 1⟩).cov = 2 := by
 
 -- Observing it directly with noise variance 2 gives the gain `2 / (2 + 2) = 1 / 2`.
 example : gain (1 : Matrix (Fin 1) (Fin 1) ℝ) !![2] ⟨0, !![2]⟩ 0 0 = 1 / 2 := by
-  simp [gain, mul_apply]
+  simp [gain]
   norm_num
 
 -- One exact filter step for a two-dimensional state observed through one coordinate.

@@ -527,7 +527,7 @@ theorem protocol_correct {F : Type*} [Field F] {Party : Type*} [Fintype Party]
     intro i j hij
     exact Subtype.ext (params.point_injective hij)
   have hcard : Fintype.card ↥(Finset.univ : Finset Party) = Fintype.card Party := by
-    simp [Fintype.card_coe]
+    simp
   have hle : params.threshold + 1 ≤ Fintype.card ↥(Finset.univ : Finset Party) := by
     rw [hcard]
     have hlt := params.threshold_lt_card

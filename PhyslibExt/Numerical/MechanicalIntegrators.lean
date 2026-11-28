@@ -98,7 +98,7 @@ lemma symplecticEulerMatrix_transpose_mul {m k h : ℝ} (hm : m ≠ 0) :
   apply Matrix.ext
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp [symplecticEulerMatrix, Matrix.mul_apply, Matrix.transpose_apply,
+    simp [symplecticEulerMatrix, Matrix.mul_apply,
       Matrix.of_apply, Fin.sum_univ_two] <;>
     field_simp <;>
     ring

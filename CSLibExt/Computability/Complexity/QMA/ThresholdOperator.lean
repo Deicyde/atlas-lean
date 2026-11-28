@@ -104,7 +104,7 @@ private theorem star_dotProduct_mulVec_adjoint {n : Type*} [Fintype n]
     conv_lhs => rw [← hA']
     rw [Matrix.conjTranspose_apply]
   simp only [Matrix.mulVec, dotProduct, Pi.star_apply, map_sum, map_mul,
-    Finset.mul_sum, Finset.sum_mul]
+    Finset.mul_sum]
   simp only [starRingEnd_apply, star_star]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl

@@ -94,7 +94,7 @@ def chainDTMC : DTMC (Fin 3) where
     · intro s t
       fin_cases s <;> fin_cases t <;> norm_num
     · intro s
-      fin_cases s <;> simp [Fin.sum_univ_three]
+      fin_cases s <;> simp
 
 /-- The half/half branch reaches the target with probability `1/2`. -/
 theorem reachProb_branch :

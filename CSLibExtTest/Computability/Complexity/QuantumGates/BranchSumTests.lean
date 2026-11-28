@@ -102,7 +102,7 @@ theorem branchState_zero_work_phase_example :
       simp only [pow_zero] at h
       omega
     have hw : w = 0 := Fin.ext hw0
-    simp [zeroState, basisState, qNumOf, hw]
+    simp [zeroState, hw]
   have hstar : ∀ z : ℂ, (starRingEnd ℂ z * z).re = Complex.normSq z := by
     intro z
     rw [← Complex.normSq_eq_conj_mul_self, Complex.ofReal_re]

@@ -93,7 +93,7 @@ theorem ofKraus_singleton_id :
         rfl
       have hId2 : ∀ X, MatrixMap.of_kraus K2 K2 X = X := by
         intro X
-        simp only [MatrixMap.of_kraus, LinearMap.sum_apply, Finset.sum_apply, hK2_def]
+        simp only [MatrixMap.of_kraus, LinearMap.sum_apply, hK2_def]
         rw [Finset.sum_eq_single (0, 0)]
         · simp
         · intro b _ hb

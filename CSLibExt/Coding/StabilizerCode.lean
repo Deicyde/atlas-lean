@@ -619,7 +619,7 @@ private theorem trace_pauli_eq_zero_of_ne {n : ℕ} (A B : Fin n → ZMod 2)
     (h : A ≠ 0 ∨ B ≠ 0) : (pauli A B).trace = 0 := by
   classical
   have htr : (pauli A B).trace = ∑ v, (if v = v + A then sign (B ⬝ᵥ v) else 0) := by
-    simp only [Matrix.trace, Matrix.diag, Matrix.diag_apply, pauli, Matrix.of_apply]
+    simp only [Matrix.trace, Matrix.diag, pauli, Matrix.of_apply]
   have hcase : ∀ A' : Fin n → ZMod 2, A' ≠ 0 →
       (∑ v, (if v = v + A' then sign (B ⬝ᵥ v) else 0)) = 0 := by
     intro A' hA'

@@ -105,8 +105,8 @@ theorem inducedPair_filterMap_fst {k : ℕ} {A : MSAlignment k α} {i j : Fin k}
   cases hi : col i with
   | none =>
       cases hj : col j with
-      | none => simp [hi, hj]
-      | some b => simp [hi, hj]
+      | none => simp [hi]
+      | some b => simp [hi]
   | some a => simp [hi]
 
 /-- **Letters of the second row of an induced alignment.** For a multiple alignment $A$ of $k$
@@ -122,9 +122,9 @@ theorem inducedPair_filterMap_snd {k : ℕ} {A : MSAlignment k α} {i j : Fin k}
   cases hi : col i with
   | none =>
       cases hj : col j with
-      | none => simp [hi, hj]
-      | some b => simp [hi, hj]
-  | some a => simp [hi]
+      | none => simp [hj]
+      | some b => simp [hj]
+  | some a => simp
 
 /-- **Induced pairwise alignments are valid.** Let $A$ be a valid multiple alignment of sequences
 $s_0, \dots, s_{k-1}$. Then for all rows $i, j < k$, the pairwise alignment induced by $A$ on rows

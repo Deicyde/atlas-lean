@@ -89,7 +89,7 @@ computable in polynomial time. -/
 theorem isPolyTime_reduce3 : IsPolyTime reduce3 := by
   have h := TokThen.isPolyTime_out emit3 emit3Ks (by decide) (fun k => by cases k <;> decide)
     (Polynomial.C 8 * (Polynomial.X + 1) ^ 2 + Polynomial.C 2 * Polynomial.X + Polynomial.C 3)
-    (fun n => by simp [emit3]; omega)
+    (fun n => by simp; omega)
   rwa [show TokThen.out emit3 = reduce3 from funext out_emit3] at h
 
 /-- **SAT reduces to 3SAT.** The decision problem SAT, which accepts exactly the bit strings that

@@ -207,16 +207,14 @@ example : IsPassivePipeFlow (![0, 0] : Fin 2 → Fin 2) ![1, 1]
     fin_cases v <;> simp [incidence_mulVec, Finset.sum_filter, Fin.sum_univ_two]
   · funext e
     fin_cases e <;>
-      simp [Matrix.mulVec, dotProduct, incidenceMatrix,
-        Fin.sum_univ_two]
+      simp
   · intro e
     fin_cases e <;> norm_num
   · funext v
     fin_cases v <;> simp [incidence_mulVec, Finset.sum_filter, Fin.sum_univ_two]
   · funext e
     fin_cases e <;>
-      simp [Matrix.mulVec, dotProduct, incidenceMatrix,
-        Fin.sum_univ_two]
+      simp
   · intro e
     fin_cases e <;> norm_num
   · simp

@@ -189,7 +189,7 @@ theorem asgStationary_detailed_balance (σ : ℝ) (k : ℕ) :
     | succ k =>
       by_cases hk : k + 1 + 1 = 1
       · omega
-      · simp [asgStationary, hk]
+      · simp [asgStationary]
   · cases k with
     | zero => simp [asgStationary, hσ]
     | succ k =>

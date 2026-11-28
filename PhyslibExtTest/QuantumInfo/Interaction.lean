@@ -33,9 +33,9 @@ def acceptAllPOVM (d : Type*) [Fintype d] [DecidableEq d] : POVM Bool d where
     cases b with
     | false => simpa using le_refl (0 : HermitianMat _ _)
     | true =>
-      simp [HermitianMat.zero_le_iff]
+      simp
   normalized := by
-    simp [Fintype.sum_bool]
+    simp
 
 /-- A constant verifier that accepts everything in zero messages has
 value `1` at every prover workspace, including the memoryless workspace

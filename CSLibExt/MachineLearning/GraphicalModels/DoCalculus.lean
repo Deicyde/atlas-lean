@@ -125,7 +125,7 @@ private theorem condRatio_of_condIndep {α : Type*} [Fintype α] [DecidableEq α
   have e1 : ((Y : Set (Fin n)) ∪ (Z : Set (Fin n)) ∪ ((T ∪ W' : Finset (Fin n)) : Set (Fin n))) =
       ((((Y ∪ Z ∪ W') ∪ T : Finset (Fin n))) : Set (Fin n)) := by
     ext i
-    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe, Finset.mem_union]
+    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe]
     tauto
   have e2 : (((T ∪ W' : Finset (Fin n))) : Set (Fin n)) =
       (((W' ∪ T : Finset (Fin n))) : Set (Fin n)) := by
@@ -133,12 +133,12 @@ private theorem condRatio_of_condIndep {α : Type*} [Fintype α] [DecidableEq α
   have e3 : ((Y : Set (Fin n)) ∪ ((T ∪ W' : Finset (Fin n)) : Set (Fin n))) =
       ((((Y ∪ W') ∪ T : Finset (Fin n))) : Set (Fin n)) := by
     ext i
-    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe, Finset.mem_union]
+    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe]
     tauto
   have e4 : ((Z : Set (Fin n)) ∪ ((T ∪ W' : Finset (Fin n)) : Set (Fin n))) =
       ((((Z ∪ W') ∪ T : Finset (Fin n))) : Set (Fin n)) := by
     ext i
-    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe, Finset.mem_union]
+    simp only [Finset.coe_union, Set.mem_union, Finset.mem_coe]
     tauto
   rw [e1, e3, e4, e2] at h
   simp only [habs] at h
@@ -940,7 +940,7 @@ private lemma switchNet_r3_edge_zero_succ {α : Type*} [DecidableEq α] {n : ℕ
     · rw [Finset.mem_map] at hmap
       obtain ⟨e', -, he'eq⟩ := hmap
       have hcc := congrArg Fin.val he'eq
-      simp [Fin.coe_succEmb, Fin.val_succ, Fin.val_zero] at hcc
+      simp [Fin.coe_succEmb, Fin.val_succ] at hcc
     · by_cases hjT : j ∈ T
       · exact hjT
       · rw [ite_eq_right hjT] at hzero

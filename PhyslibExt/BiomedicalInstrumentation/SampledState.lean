@@ -55,7 +55,7 @@ lemma sampledMap_apply {n m k : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
     sampledMap A H t x = fun j => H *ᵥ
       ((NormedSpace.exp (t j • A) : Matrix (Fin n) (Fin n) ℝ) *ᵥ x) := by
   funext j
-  simp [sampledMap, Matrix.mulVecLin_apply]
+  simp [sampledMap]
 
 /-- **Sampled-state observability criterion.** For known dynamics
 `A`, output matrix `H`, and fixed sampling times `t j`, the stacked

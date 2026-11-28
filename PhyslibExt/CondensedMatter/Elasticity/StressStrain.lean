@@ -397,7 +397,7 @@ lemma rotationMatrix2_transpose_mul (θ : ℝ) :
   unfold rotationMatrix2
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
     first | linear_combination Real.cos_sq_add_sin_sq θ | ring
 
 /-- The 2D rotation matrix is orthogonal: `R * Rᵀ = 1`. -/
@@ -406,7 +406,7 @@ lemma rotationMatrix2_mul_transpose (θ : ℝ) :
   unfold rotationMatrix2
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply] <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
     first | linear_combination Real.cos_sq_add_sin_sq θ | ring
 
 /-- 2D stress after rotating the axes by `θ`: `σ₂' = R θ * σ₂ * (R θ)ᵀ`. -/
@@ -422,8 +422,7 @@ lemma rotatedStress2_00 (σx σy τ θ : ℝ) :
   have hexpand : rotatedStress2 !![σx, τ; τ, σy] θ 0 0
       = σx * Real.cos θ ^ 2 + 2 * τ * Real.cos θ * Real.sin θ
         + σy * Real.sin θ ^ 2 := by
-    simp [rotatedStress2, rotationMatrix2, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.transpose_apply]
+    simp [rotatedStress2, rotationMatrix2, Matrix.mul_apply, Fin.sum_univ_two]
     ring
   rw [hexpand, Real.cos_two_mul', Real.sin_two_mul]
   have hcs := Real.cos_sq_add_sin_sq θ
@@ -437,8 +436,7 @@ lemma rotatedStress2_11 (σx σy τ θ : ℝ) :
   have hexpand : rotatedStress2 !![σx, τ; τ, σy] θ 1 1
       = σx * Real.sin θ ^ 2 - 2 * τ * Real.cos θ * Real.sin θ
         + σy * Real.cos θ ^ 2 := by
-    simp [rotatedStress2, rotationMatrix2, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.transpose_apply]
+    simp [rotatedStress2, rotationMatrix2, Matrix.mul_apply, Fin.sum_univ_two]
     ring
   rw [hexpand, Real.cos_two_mul', Real.sin_two_mul]
   have hcs := Real.cos_sq_add_sin_sq θ
@@ -451,8 +449,7 @@ lemma rotatedStress2_01 (σx σy τ θ : ℝ) :
   have hexpand : rotatedStress2 !![σx, τ; τ, σy] θ 0 1
       = -(σx - σy) * Real.cos θ * Real.sin θ
         + τ * (Real.cos θ ^ 2 - Real.sin θ ^ 2) := by
-    simp [rotatedStress2, rotationMatrix2, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.transpose_apply]
+    simp [rotatedStress2, rotationMatrix2, Matrix.mul_apply, Fin.sum_univ_two]
     ring
   rw [hexpand, Real.cos_two_mul', Real.sin_two_mul]
   ring

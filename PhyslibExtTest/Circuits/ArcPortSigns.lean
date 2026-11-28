@@ -154,13 +154,13 @@ lemma path_kvl :
 lemma path_reversed_current :
     Function.update (![5, 5] : Fin 2 → ℝ) 0 (-(![5, 5] : Fin 2 → ℝ) 0) = ![-5, 5] := by
   ext e
-  fin_cases e <;> simp [Function.update_apply]
+  fin_cases e <;> simp
 
 /-- The path voltage after flipping branch `0`. -/
 lemma path_reversed_voltage :
     Function.update (![2, 1] : Fin 2 → ℝ) 0 (-(![2, 1] : Fin 2 → ℝ) 0) = ![-2, 1] := by
   ext e
-  fin_cases e <;> simp [Function.update_apply]
+  fin_cases e <;> simp
 
 /-- Reversing branch `0` of the path together with its current keeps the
 injection `5`, `0`, `-5`, while branch `1` keeps current `5`. -/

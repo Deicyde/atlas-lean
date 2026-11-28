@@ -1162,7 +1162,7 @@ private theorem poc_aux_coord (p : CfLaw) (hp : IsCfLaw p) (i j k : Bool) :
         (poc_aux_cond p true (i, j) * poc_aux_cond p false y)) =
         poc_aux_margX p true * poc_aux_cond p true (i, j) *
           (∑ y : Bool × Bool, poc_aux_cond p false y) := by
-      simp only [mul_assoc, mul_comm (poc_aux_cond p false _) _,
+      simp only [mul_assoc,
         ← Finset.mul_sum]
     rw [hfacT, poc_aux_cond_sum p hp false, mul_one]
     exact poc_aux_marg_cond p hp i j true

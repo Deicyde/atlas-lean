@@ -228,7 +228,7 @@ theorem gapRunCost_succ (gapOpen gapExtend : ℤ) (prev cur : GapState) (k : ℕ
     simp [gapCost, gapRunCost]
     ring
   · have hne : ¬ (k + 1 = 0) := by omega
-    simp [gapCost, gapRunCost, hprev, hne]
+    simp [gapCost, gapRunCost, hprev]
 
 /-- Aligning `[]` against `ys` is a single gap run in `ys`. -/
 private theorem gotohAux_nil_left : ∀ (m : ℕ) (ys : List α) (prev : GapState),
@@ -336,8 +336,8 @@ theorem isAlignment_cons_match {a b : α} {A : Alignment α} {xs ys : List α}
     rcases List.mem_cons.mp hc with rfl | hc
     · simp
     · exact h1 c hc
-  · simp [List.filterMap_cons, h2]
-  · simp [List.filterMap_cons, h3]
+  · simp [h2]
+  · simp [h3]
 
 /-- **Prepending a column with a gap in the second sequence.** If $A$ is a valid alignment of
 sequences $x$ and $y$, then for every element $a$, the alignment obtained by prepending to $A$ the
@@ -351,8 +351,8 @@ theorem isAlignment_cons_gapX {a : α} {A : Alignment α} {xs ys : List α}
     rcases List.mem_cons.mp hc with rfl | hc
     · simp
     · exact h1 c hc
-  · simp [List.filterMap_cons, h2]
-  · simp [List.filterMap_cons, h3]
+  · simp [h2]
+  · simp [h3]
 
 /-- **Prepending a column with a gap in the first sequence.** If $A$ is a valid alignment of
 sequences $x$ and $y$, then for every element $b$, the alignment obtained by prepending to $A$ the
@@ -366,8 +366,8 @@ theorem isAlignment_cons_gapY {b : α} {A : Alignment α} {xs ys : List α}
     rcases List.mem_cons.mp hc with rfl | hc
     · simp
     · exact h1 c hc
-  · simp [List.filterMap_cons, h2]
-  · simp [List.filterMap_cons, h3]
+  · simp [h2]
+  · simp [h3]
 
 /-- One DP step on two nonempty sequences, in terms of the three continuation values. -/
 private theorem gotohAux_cons_cons (a b : α) (xs ys : List α) (prev : GapState) :

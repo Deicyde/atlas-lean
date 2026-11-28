@@ -405,7 +405,7 @@ example : IdentifiableOnAffine (!![1, 0] : Matrix (Fin 1) (Fin 2) ℝ)
       (!![1, 0] : Matrix (Fin 1) (Fin 2) ℝ)
       (!![1; 0] : Matrix (Fin 2) (Fin 1) ℝ) ![5, 7] _ ?_ ?_ ?_).mpr ?_
   · intro ξ
-    exact ⟨ξ, by simp [Matrix.mulVecLin_apply]⟩
+    exact ⟨ξ, by simp⟩
   · intro v hv
     obtain ⟨ξ, hξ⟩ := hv
     exact ⟨ξ, by simpa [Matrix.mulVecLin_apply] using hξ⟩

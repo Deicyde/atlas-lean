@@ -45,12 +45,12 @@ def flowsheet2 : Flowsheet (Fin 2) (Fin 1) where
     intro s u t
     fin_cases u
     · simp only [Fin.sum_univ_two]
-      simp [f01, f10]
+      simp
       norm_num
       have h := (hasDerivAt_id (x := t)).const_mul (c := (2 : ℝ))
       simpa using h
     · simp only [Fin.sum_univ_two]
-      simp [f01, f10]
+      simp
       norm_num
       exact hasDerivAt_id (x := t)
 
@@ -66,10 +66,10 @@ def recycle2 : Flowsheet (Fin 2) (Fin 1) where
     intro s u t
     fin_cases u
     · simp only [Fin.sum_univ_two]
-      simp [f01, f10, n01, n10]
+      simp
       exact hasDerivAt_const (x := t) (c := 4)
     · simp only [Fin.sum_univ_two]
-      simp [f01, f10, n01, n10]
+      simp
       exact hasDerivAt_const (x := t) (c := 7)
 
 example : HasDerivAt (fun t => ∑ u : Fin 2, flowsheet2.holdup 0 u t) 3 0 := by
@@ -79,7 +79,7 @@ example : HasDerivAt (fun t => ∑ u : Fin 2, flowsheet2.holdup 0 u t) 3 0 := by
         flowsheet2.generation 0 u 0)) = 3 := by
     show (∑ u : Fin 2, ((if u = 0 then (5:ℝ) else 0) - (if u = 1 then (2:ℝ) else 0) + 0)) = 3
     simp only [Fin.sum_univ_two]
-    simp [f01, f10]
+    simp
     norm_num
   rwa [hval] at hb
 
@@ -108,7 +108,7 @@ example :
         flowsheet2.generation 0 u 0)) = 3 := by
   show (∑ u : Fin 2, ((if u = 0 then (5:ℝ) else 0) - (if u = 1 then (2:ℝ) else 0) + 0)) = 3
   simp only [Fin.sum_univ_two]
-  simp [f01, f10]
+  simp
   norm_num
 
 /-- The reversed-edge flowsheet: internal flow `3` now runs from unit `1`
@@ -125,11 +125,11 @@ def flowsheet2rev : Flowsheet (Fin 2) (Fin 1) where
     intro s u t
     fin_cases u
     · simp only [Fin.sum_univ_two]
-      simp [f01, f10]
+      simp
       norm_num
       exact hasDerivAt_id (x := t)
     · simp only [Fin.sum_univ_two]
-      simp [f01, f10]
+      simp
       norm_num
       have h := (hasDerivAt_id (x := t)).const_mul (c := (2 : ℝ))
       simpa using h
@@ -141,7 +141,7 @@ example : HasDerivAt (fun t => ∑ u : Fin 2, flowsheet2rev.holdup 0 u t) 3 0 :=
         flowsheet2rev.generation 0 u 0)) = 3 := by
     show (∑ u : Fin 2, ((if u = 1 then (5:ℝ) else 0) - (if u = 0 then (2:ℝ) else 0) + 0)) = 3
     simp only [Fin.sum_univ_two]
-    simp [f01, f10]
+    simp
     norm_num
   rwa [hval] at hb
 

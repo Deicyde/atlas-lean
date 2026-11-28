@@ -27,7 +27,7 @@ example :
       (∑ i ∈ Finset.range 1, if (fun _ : ℕ => (1:ℝ)) i ≤ t then (fun _ : ℕ => (5:ℝ)) i else 0))
     (A0 := (0:ℝ)) (k := (0:ℝ)) (T := (2:ℝ))
     (m := 1) (fun _ : ℕ => (1:ℝ)) (fun _ : ℕ => (5:ℝ))
-    (by intro i hi; simp [Finset.mem_range] at hi; subst hi; norm_num)
+    (by intro i hi; simp at hi; subst hi; norm_num)
     (fun _ => by simp)
   simpa using h
 

@@ -336,18 +336,17 @@ private theorem med_aux_pos_supp (k : Fin 4) :
     exact med_aux_duple_supp _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num)
   have s1 : (med_aux_posNoise 1).weights.support = ({true, false} : Finset Bool) := by
-    simp only [med_aux_posNoise, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.tail_cons]
+    simp only [med_aux_posNoise, Matrix.cons_val_zero, Matrix.cons_val_one]
     unfold fair
     exact med_aux_duple_supp _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num)
   have s2 : (med_aux_posNoise 2).weights.support = ({true, false} : Finset Bool) := by
-    simp only [med_aux_posNoise, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    simp only [med_aux_posNoise, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons]
     exact med_aux_duple_supp _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num)
   have s3 : (med_aux_posNoise 3).weights.support = ({true, false} : Finset Bool) := by
-    simp only [med_aux_posNoise, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    simp only [med_aux_posNoise,
       Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
     exact med_aux_duple_supp _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by norm_num)
@@ -400,28 +399,27 @@ private theorem med_aux_pos_wt (u : (k : Fin 4) → Bool) :
     simp only [med_aux_posNoise, Matrix.cons_val_zero]
     unfold fair
     rw [StdSimplex.weights_duple]
-    cases b <;> simp [Finsupp.add_apply, Finsupp.single_apply] <;> norm_num
+    cases b <;> simp [Finsupp.add_apply] <;> norm_num
   have w1 : ∀ b : Bool, (med_aux_posNoise 1).weights b = 1 / 2 := by
     intro b
-    simp only [med_aux_posNoise, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      Matrix.tail_cons]
+    simp only [med_aux_posNoise, Matrix.cons_val_zero, Matrix.cons_val_one]
     unfold fair
     rw [StdSimplex.weights_duple]
-    cases b <;> simp [Finsupp.add_apply, Finsupp.single_apply] <;> norm_num
+    cases b <;> simp [Finsupp.add_apply] <;> norm_num
   have w2 : ∀ b : Bool, (med_aux_posNoise 2).weights b =
       if b = true then (1 / 4 : ℝ) else 3 / 4 := by
     intro b
-    simp only [med_aux_posNoise, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    simp only [med_aux_posNoise, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons]
     rw [StdSimplex.weights_duple]
-    cases b <;> simp [Finsupp.add_apply, Finsupp.single_apply] <;> norm_num
+    cases b <;> simp [Finsupp.add_apply] <;> norm_num
   have w3 : ∀ b : Bool, (med_aux_posNoise 3).weights b =
       if b = true then (1 / 3 : ℝ) else 2 / 3 := by
     intro b
-    simp only [med_aux_posNoise, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    simp only [med_aux_posNoise,
       Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
     rw [StdSimplex.weights_duple]
-    cases b <;> simp [Finsupp.add_apply, Finsupp.single_apply] <;> norm_num
+    cases b <;> simp [Finsupp.add_apply] <;> norm_num
   unfold noiseWeight
   rw [Fin.prod_univ_four, w0, w1, w2, w3]
 
@@ -462,7 +460,7 @@ private theorem med_aux_pos_hXY_TT : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -474,7 +472,7 @@ private theorem med_aux_pos_hXY_TF : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -486,7 +484,7 @@ private theorem med_aux_pos_hXY_FT : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -498,7 +496,7 @@ private theorem med_aux_pos_hXY_FF : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -510,7 +508,7 @@ private theorem med_aux_pos_hcross_TT : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve1,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve1,
       med_aux_pos_cf2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -522,7 +520,7 @@ private theorem med_aux_pos_hcross_TF : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve1,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve1,
       med_aux_pos_cf2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -534,7 +532,7 @@ private theorem med_aux_pos_hcross_FT : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve1,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve1,
       med_aux_pos_cf2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -546,7 +544,7 @@ private theorem med_aux_pos_hcross_FF : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve1,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve1,
       med_aux_pos_cf2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -558,7 +556,7 @@ private theorem med_aux_pos_hXZ : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_cf2, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -585,7 +583,7 @@ private theorem med_aux_pos_hZY_TT_T (a b c1 : Bool) :
             (c1, fun _ => true)) := by
   cases a <;> cases b <;> cases c1 <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -612,7 +610,7 @@ private theorem med_aux_pos_hZY_TT_F (a b c1 : Bool) :
             (c1, fun _ => false)) := by
   cases a <;> cases b <;> cases c1 <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -639,7 +637,7 @@ private theorem med_aux_pos_hZY_TF_T (a b c1 : Bool) :
             (c1, fun _ => true)) := by
   cases a <;> cases b <;> cases c1 <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -666,7 +664,7 @@ private theorem med_aux_pos_hZY_TF_F (a b c1 : Bool) :
             (c1, fun _ => false)) := by
   cases a <;> cases b <;> cases c1 <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -693,7 +691,7 @@ private theorem med_aux_pos_hZY_FT_T (a b c1 : Bool) :
             (c1, fun _ => true)) := by
   cases a <;> cases b <;> cases c1 <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -720,7 +718,7 @@ private theorem med_aux_pos_hZY_FT_F (a b c1 : Bool) :
             (c1, fun _ => false)) := by
   cases a <;> cases b <;> cases c1 <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -747,7 +745,7 @@ private theorem med_aux_pos_hZY_FF_T (a b c1 : Bool) :
             (c1, fun _ => true)) := by
   cases a <;> cases b <;> cases c1 <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -774,7 +772,7 @@ private theorem med_aux_pos_hZY_FF_F (a b c1 : Bool) :
             (c1, fun _ => false)) := by
   cases a <;> cases b <;> cases c1 <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -785,14 +783,14 @@ private theorem med_aux_pos_PosW : med_aux_PosW med_aux_posControl med_aux_posNo
     unfold noiseProb
     rw [med_aux_pos16]
     beta_reduce
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_fCeq]
     norm_num
   · simp only [lawProb_inducedLaw]
     unfold noiseProb
     rw [med_aux_pos16]
     beta_reduce
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_fCeq]
     norm_num
 
@@ -800,7 +798,7 @@ private theorem med_aux_pos_PosZ : med_aux_PosZ med_aux_posControl med_aux_posNo
   intro w z
   rcases med_aux_pos_Wcases w with rfl | rfl <;> cases z <;>
     simp only [lawProb_inducedLaw] <;> unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -866,7 +864,7 @@ example : med_aux_posControl.nde med_aux_posNoise 0 2 3 boolVal true false = -1 
   unfold nde noiseExpect
   rw [med_aux_pos16]
   beta_reduce
-  simp [med_aux_sum16, med_aux_pos_wt, FiniteSCM.nestedCounterfactual, med_aux_pos_cf2,
+  simp [med_aux_pos_wt, FiniteSCM.nestedCounterfactual, med_aux_pos_cf2,
     med_aux_pos_cf23, med_aux_pos_cf3, boolVal]
   norm_num
 
@@ -943,7 +941,7 @@ private theorem med_aux_pos_formW_T : (∑ z : Bool,
   unfold noiseExpect noiseProb
   rw [med_aux_pos16]
   beta_reduce
-  simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+  simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
     med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_solve3, med_aux_pos_fCeq, boolVal]
   norm_num
 
@@ -965,7 +963,7 @@ private theorem med_aux_pos_formW_F : (∑ z : Bool,
   unfold noiseExpect noiseProb
   rw [med_aux_pos16]
   beta_reduce
-  simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+  simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
     med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_solve3, med_aux_pos_fCeq, boolVal]
   norm_num
 
@@ -999,8 +997,8 @@ example :
   unfold noiseExpect noiseProb
   rw [med_aux_pos16]
   beta_reduce
-  simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
-    med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_solve3, med_aux_empty_Etrue, boolVal]
+  simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
+    med_aux_pos_solve2, med_aux_pos_solve3, med_aux_empty_Etrue, boolVal]
   norm_num
 
 /-- The additive linear mediation model as a `FiniteSCM` on `ℝ` with real noise:
@@ -1223,7 +1221,7 @@ private theorem med_aux_pos_hXZ_T : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_cf2, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -1235,7 +1233,7 @@ private theorem med_aux_pos_hcross_TT_xT : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve1,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve1,
       med_aux_pos_cf2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -1247,7 +1245,7 @@ private theorem med_aux_pos_hcross_TF_xT : NoiseCondIndep med_aux_posNoise
   intro a b c
   rcases med_aux_pos_Wcases c with rfl | rfl <;> cases a <;> cases b <;>
     unfold noiseProb <;> rw [med_aux_pos16] <;> beta_reduce <;>
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve1,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve1,
       med_aux_pos_cf2, med_aux_pos_cf23, med_aux_pos_fCeq] <;>
     norm_num
 
@@ -1258,14 +1256,14 @@ private theorem med_aux_pos_PosW_T : med_aux_PosW med_aux_posControl med_aux_pos
     unfold noiseProb
     rw [med_aux_pos16]
     beta_reduce
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_fCeq]
     norm_num
   · simp only [lawProb_inducedLaw]
     unfold noiseProb
     rw [med_aux_pos16]
     beta_reduce
-    simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+    simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
       med_aux_pos_solve1, med_aux_pos_fCeq]
     norm_num
 /-- Positive control for the NIE identification theorem: its independence and positivity
@@ -1357,7 +1355,7 @@ example :
   unfold noiseExpect noiseProb
   rw [med_aux_pos16]
   beta_reduce
-  simp [Finset.sum_filter, med_aux_sum16, med_aux_pos_wt, med_aux_pos_solve0,
+  simp [Finset.sum_filter, med_aux_pos_wt, med_aux_pos_solve0,
     med_aux_pos_solve1, med_aux_pos_solve2, med_aux_pos_solve3, med_aux_pos_fCeq, boolVal]
   norm_num
 

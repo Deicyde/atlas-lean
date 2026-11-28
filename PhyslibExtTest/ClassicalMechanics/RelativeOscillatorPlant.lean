@@ -75,8 +75,7 @@ example {m c k u v p a : ℝ} :
   funext i
   fin_cases i
   simp [baseExcitedPlant, ControlTheory.StateSpaceCoeffs.ofMatrix_C_apply,
-    ControlTheory.StateSpaceCoeffs.ofMatrix_D_apply, baseExcitedC, baseExcitedD,
-    Matrix.mulVec, dotProduct]
+    ControlTheory.StateSpaceCoeffs.ofMatrix_D_apply, baseExcitedC, baseExcitedD]
 
 /-- The `toMatrix` round trip recovers the four plant matrices. -/
 example {m c k : ℝ} :

@@ -917,9 +917,9 @@ private theorem med_aux_noiseExpect_if_eq_sum (μ : (k : Fin n) → StdSimplex �
           intro y0 _
           by_cases hy : Y u = y0
           · have htrue : (Y u = y0 ∧ E u) := ⟨hy, hE⟩
-            simp [htrue, hy]
+            simp [htrue]
           · have hfalse : ¬ (Y u = y0 ∧ E u) := fun h => hy h.1
-            simp [hfalse, hy]
+            simp [hy]
         · have hL : noiseWeight μ u * (if E u then g (Y u) else 0) = 0 := by
             simp [hE]
           have hR : (∑ y0 : α, (if Y u = y0 ∧ E u then noiseWeight μ u * g y0 else 0)) = 0 := by
@@ -3053,7 +3053,7 @@ private theorem med_aux_pi_univ :
     Fintype.piFinset (fun k : Fin 4 => (noise k).weights.support) = Finset.univ := by
   simp only [noise, med_aux_unif_support]
   ext u
-  simp [Fintype.mem_piFinset]
+  simp
 
 private theorem med_aux_inducedLaw (wMech : Bool → Bool × Bool → Bool)
     (hW1 : ∀ (x b : Bool),
@@ -3205,8 +3205,8 @@ private theorem med_aux_probs (P : (Fin 4 → Bool) → ℝ)
     ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
     simp only [lawProb, hP, Finset.sum_filter, med_aux_eval16, med_aux_cproj0,
       med_aux_cproj1, med_aux_cproj2, med_aux_cproj3, Fintype.sum_bool, med_aux_J,
-      med_aux_T1, med_aux_Txor, boolVal, and_true, true_and, and_false, false_and,
-      ite_true, ite_false] <;>
+      med_aux_T1, med_aux_Txor, boolVal, and_true, true_and,
+      ite_true] <;>
     norm_num
 
 /-- In both kites the unadjusted formula (P01, eq. (17)) is `1/20` and the `W`-adjusted formula

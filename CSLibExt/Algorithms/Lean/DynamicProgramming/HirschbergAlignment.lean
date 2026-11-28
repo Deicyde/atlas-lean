@@ -114,18 +114,18 @@ private theorem exists_split_filterMap_snd (A : Alignment α) (m : ℕ)
       | none =>
           have hlen : (List.filterMap Prod.snd ((c1, none) :: A')).length
               = (A'.filterMap Prod.snd).length := by
-            simp [List.filterMap_cons]
+            simp
           obtain ⟨A1, A2, hA, h1, h2⟩ := ih m (by rw [hlen] at hm; exact hm)
           refine ⟨(c1, none) :: A1, A2, ?_, ?_, ?_⟩
           · simp [hA]
-          · simp only [List.filterMap_cons, List.length_cons]
+          · simp only [List.filterMap_cons]
             omega
           · rw [hlen]
             exact h2
       | some b =>
           have hlen : (List.filterMap Prod.snd ((c1, some b) :: A')).length
               = (A'.filterMap Prod.snd).length + 1 := by
-            simp [List.filterMap_cons]
+            simp
           cases m with
           | zero =>
               refine ⟨[], (c1, some b) :: A', by simp, by simp, ?_⟩
@@ -155,18 +155,18 @@ private theorem exists_split_filterMap_fst (A : Alignment α) (m : ℕ)
       | none =>
           have hlen : (List.filterMap Prod.fst ((none, c2) :: A')).length
               = (A'.filterMap Prod.fst).length := by
-            simp [List.filterMap_cons]
+            simp
           obtain ⟨A1, A2, hA, h1, h2⟩ := ih m (by rw [hlen] at hm; exact hm)
           refine ⟨(none, c2) :: A1, A2, ?_, ?_, ?_⟩
           · simp [hA]
-          · simp only [List.filterMap_cons, List.length_cons]
+          · simp only [List.filterMap_cons]
             omega
           · rw [hlen]
             exact h2
       | some a =>
           have hlen : (List.filterMap Prod.fst ((some a, c2) :: A')).length
               = (A'.filterMap Prod.fst).length + 1 := by
-            simp [List.filterMap_cons]
+            simp
           cases m with
           | zero =>
               refine ⟨[], (some a, c2) :: A', by simp, by simp, ?_⟩
@@ -417,7 +417,7 @@ theorem nwScore_singleton_singleton (a b : α) :
   have e := nwScore_eq σ gap a b [] []
   have h00 : nwScore σ gap [] [] = 0 := rfl
   rw [e]
-  simp [h00, nwScore_nil_left, nwScore_nil_right, max_idem]
+  simp [h00, nwScore_nil_left, nwScore_nil_right]
 
 /-- **Base-case alignment for Hirschberg.** Fix a substitution score $\sigma$ assigning an
 integer to each pair of letters and an integer gap score $g$, and write a column as a pair

@@ -1358,7 +1358,7 @@ private theorem surgery_count_X {α : Type*} {n : ℕ} (b : BayesNet α n)
                   have hj : b.junctionCount Z (T[k + 1] :: d1 :: D'').reverse [e] = 0 := by
                     have h1 : b.junctionCount Z (T[k + 1] :: d1 :: D'').reverse [e] =
                         (if b.BlockedAt Z d1 T[k + 1] e then 1 else 0) := by
-                      simp [junctionCount, hArev]
+                      simp [junctionCount]
                     rw [h1, ite_eq_right (hunb1 e)]
                   have hcountB : b.blockedCount Z [e] = 0 := by simp [blockedCount]
                   rw [hB] at happ hL1
@@ -1385,7 +1385,7 @@ private theorem surgery_count_X {α : Type*} {n : ℕ} (b : BayesNet α n)
                         (e :: nxt :: rest) =
                         (if b.BlockedAt Z d1 T[k + 1] e then 1 else 0) +
                           (if b.BlockedAt Z T[k + 1] e nxt then 1 else 0) := by
-                      simp [junctionCount, hArev]
+                      simp [junctionCount]
                     rw [h1, ite_eq_right (hunb1 e), he, hnxt]
                     simp
                   by_cases h11 : b.BlockedAt Z T[k + 1] T[k + 2] T[k + 3]

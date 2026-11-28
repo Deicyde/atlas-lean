@@ -213,84 +213,64 @@ private lemma seg_c1 (t : ℝ) (a b : plane) :
 -- Point coordinates.
 
 private lemma s0 : s 0 = -1 := by
-  simp only [s, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [s, PiLp.toLp_apply, Matrix.cons_val_zero]
 
 private lemma s1 : s 1 = 1 / 2 := by
-  simp only [s, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [s, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private lemma t0 : t 0 = 4 := by
-  simp only [t, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [t, PiLp.toLp_apply, Matrix.cons_val_zero]
 
 private lemma t1 : t 1 = 1 / 2 := by
-  simp only [t, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [t, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private lemma cBotL0 : cBotL 0 = 0 := by
-  simp only [cBotL, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [cBotL, PiLp.toLp_apply, Matrix.cons_val_zero]
 
 private lemma cBotL1 : cBotL 1 = 0 := by
-  simp only [cBotL, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [cBotL, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private lemma B0 : B 0 = 1 := by
-  simp only [B, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [B, PiLp.toLp_apply, Matrix.cons_val_zero]
 
 private lemma B1 : B 1 = 0 := by
-  simp only [B, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [B, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private lemma C0 : C 0 = 1 := by
-  simp only [C, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [C, PiLp.toLp_apply, Matrix.cons_val_zero]
 
 private lemma C1 : C 1 = 1 := by
-  simp only [C, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [C, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private lemma cTopL0 : cTopL 0 = 0 := by
-  simp only [cTopL, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [cTopL, PiLp.toLp_apply, Matrix.cons_val_zero]
 
 private lemma cTopL1 : cTopL 1 = 1 := by
-  simp only [cTopL, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [cTopL, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private lemma E0 : E 0 = 2 := by
-  simp only [E, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [E, PiLp.toLp_apply, Matrix.cons_val_zero]
 
 private lemma E1 : E 1 = 0 := by
-  simp only [E, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [E, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private lemma cBotR0 : cBotR 0 = 3 := by
-  simp only [cBotR, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [cBotR, PiLp.toLp_apply, Matrix.cons_val_zero]
 
 private lemma cBotR1 : cBotR 1 = 0 := by
-  simp only [cBotR, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [cBotR, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private lemma cTopR0 : cTopR 0 = 3 := by
-  simp only [cTopR, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [cTopR, PiLp.toLp_apply, Matrix.cons_val_zero]
 
 private lemma cTopR1 : cTopR 1 = 1 := by
-  simp only [cTopR, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [cTopR, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 private lemma Q0 : Q 0 = 2 := by
-  simp only [Q, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [Q, PiLp.toLp_apply, Matrix.cons_val_zero]
 
 private lemma Q1 : Q 1 = 1 := by
-  simp only [Q, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.tail_cons]
+  simp only [Q, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
 
 -- The open squares lie in the interior of the union.
 
@@ -469,17 +449,16 @@ theorem not_adj_s_B : ¬ VisAdj (coord .s) (coord .B) := by
     show ((1 - 3/5) • VisibilityInstance.s + (3/5) • B) i
       = (WithLp.toLp 2 ![1/5, 1/5] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, s0, s1, B0, B1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, s0, s1, B0, B1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![1/5, 1/5] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inl ?_
-    simp only [open1, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open1]
     show (0:ℝ) < 1/5 ∧ (1/5:ℝ) < 1 ∧ (0:ℝ) < 1/5 ∧ (1/5:ℝ) < 1
     norm_num
   exact hG hI
@@ -495,17 +474,16 @@ theorem not_adj_s_C : ¬ VisAdj (coord .s) (coord .C) := by
     show ((1 - 3/5) • VisibilityInstance.s + (3/5) • C) i
       = (WithLp.toLp 2 ![1/5, 4/5] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, s0, s1, C0, C1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, s0, s1, C0, C1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![1/5, 4/5] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inl ?_
-    simp only [open1, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open1]
     show (0:ℝ) < 1/5 ∧ (1/5:ℝ) < 1 ∧ (0:ℝ) < 4/5 ∧ (4/5:ℝ) < 1
     norm_num
   exact hG hI
@@ -521,17 +499,16 @@ theorem not_adj_s_E : ¬ VisAdj (coord .s) (coord .E) := by
     show ((1 - 2/5) • VisibilityInstance.s + (2/5) • E) i
       = (WithLp.toLp 2 ![1/5, 3/10] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, s0, s1, E0, E1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, s0, s1, E0, E1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![1/5, 3/10] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inl ?_
-    simp only [open1, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open1]
     show (0:ℝ) < 1/5 ∧ (1/5:ℝ) < 1 ∧ (0:ℝ) < 3/10 ∧ (3/10:ℝ) < 1
     norm_num
   exact hG hI
@@ -548,17 +525,16 @@ theorem not_adj_s_F : ¬ VisAdj (coord .s) (coord .F) := by
     show ((1 - 3/10) • VisibilityInstance.s + (3/10) • VisibilityInstance.cBotR) i
       = (WithLp.toLp 2 ![1/5, 7/20] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, s0, s1, cBotR0, cBotR1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, s0, s1, cBotR0, cBotR1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![1/5, 7/20] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inl ?_
-    simp only [open1, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open1]
     show (0:ℝ) < 1/5 ∧ (1/5:ℝ) < 1 ∧ (0:ℝ) < 7/20 ∧ (7/20:ℝ) < 1
     norm_num
   exact hG hI
@@ -575,17 +551,16 @@ theorem not_adj_s_P : ¬ VisAdj (coord .s) (coord .P) := by
     show ((1 - 3/10) • VisibilityInstance.s + (3/10) • VisibilityInstance.cTopR) i
       = (WithLp.toLp 2 ![1/5, 13/20] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, s0, s1, cTopR0, cTopR1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, s0, s1, cTopR0, cTopR1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![1/5, 13/20] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inl ?_
-    simp only [open1, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open1]
     show (0:ℝ) < 1/5 ∧ (1/5:ℝ) < 1 ∧ (0:ℝ) < 13/20 ∧ (13/20:ℝ) < 1
     norm_num
   exact hG hI
@@ -601,17 +576,16 @@ theorem not_adj_s_Q : ¬ VisAdj (coord .s) (coord .Q) := by
     show ((1 - 2/5) • VisibilityInstance.s + (2/5) • Q) i
       = (WithLp.toLp 2 ![1/5, 7/10] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, s0, s1, Q0, Q1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, s0, s1, Q0, Q1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![1/5, 7/10] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inl ?_
-    simp only [open1, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open1]
     show (0:ℝ) < 1/5 ∧ (1/5:ℝ) < 1 ∧ (0:ℝ) < 7/10 ∧ (7/10:ℝ) < 1
     norm_num
   exact hG hI
@@ -628,17 +602,16 @@ theorem not_adj_s_t : ¬ VisAdj (coord .s) (coord .t) := by
     show ((1 - 3/10) • VisibilityInstance.s + (3/10) • VisibilityInstance.t) i
       = (WithLp.toLp 2 ![1/2, 1/2] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, s0, s1, t0, t1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, s0, s1, t0, t1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![1/2, 1/2] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inl ?_
-    simp only [open1, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open1]
     show (0:ℝ) < 1/2 ∧ (1/2:ℝ) < 1 ∧ (0:ℝ) < 1/2 ∧ (1/2:ℝ) < 1
     norm_num
   exact hG hI
@@ -655,17 +628,16 @@ theorem not_adj_A_t : ¬ VisAdj (coord .A) (coord .t) := by
     show ((1 - 3/5) • VisibilityInstance.cBotL + (3/5) • VisibilityInstance.t) i
       = (WithLp.toLp 2 ![12/5, 3/10] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, cBotL0, cBotL1, t0, t1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, cBotL0, cBotL1, t0, t1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![12/5, 3/10] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inr ?_
-    simp only [open2, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open2]
     show (2:ℝ) < 12/5 ∧ (12/5:ℝ) < 3 ∧ (0:ℝ) < 3/10 ∧ (3/10:ℝ) < 1
     norm_num
   exact hG hI
@@ -682,17 +654,16 @@ theorem not_adj_B_t : ¬ VisAdj (coord .B) (coord .t) := by
     show ((1 - 1/2) • B + (1/2) • VisibilityInstance.t) i
       = (WithLp.toLp 2 ![5/2, 1/4] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, B0, B1, t0, t1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, B0, B1, t0, t1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![5/2, 1/4] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inr ?_
-    simp only [open2, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open2]
     show (2:ℝ) < 5/2 ∧ (5/2:ℝ) < 3 ∧ (0:ℝ) < 1/4 ∧ (1/4:ℝ) < 1
     norm_num
   exact hG hI
@@ -709,17 +680,16 @@ theorem not_adj_C_t : ¬ VisAdj (coord .C) (coord .t) := by
     show ((1 - 1/2) • C + (1/2) • VisibilityInstance.t) i
       = (WithLp.toLp 2 ![5/2, 3/4] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, C0, C1, t0, t1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, C0, C1, t0, t1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![5/2, 3/4] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inr ?_
-    simp only [open2, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open2]
     show (2:ℝ) < 5/2 ∧ (5/2:ℝ) < 3 ∧ (0:ℝ) < 3/4 ∧ (3/4:ℝ) < 1
     norm_num
   exact hG hI
@@ -736,17 +706,16 @@ theorem not_adj_D_t : ¬ VisAdj (coord .D) (coord .t) := by
     show ((1 - 3/5) • VisibilityInstance.cTopL + (3/5) • VisibilityInstance.t) i
       = (WithLp.toLp 2 ![12/5, 7/10] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, cTopL0, cTopL1, t0, t1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, cTopL0, cTopL1, t0, t1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![12/5, 7/10] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inr ?_
-    simp only [open2, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open2]
     show (2:ℝ) < 12/5 ∧ (12/5:ℝ) < 3 ∧ (0:ℝ) < 7/10 ∧ (7/10:ℝ) < 1
     norm_num
   exact hG hI
@@ -763,17 +732,16 @@ theorem not_adj_E_t : ¬ VisAdj (coord .E) (coord .t) := by
     show ((1 - 2/5) • E + (2/5) • VisibilityInstance.t) i
       = (WithLp.toLp 2 ![14/5, 1/5] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, E0, E1, t0, t1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, E0, E1, t0, t1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![14/5, 1/5] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inr ?_
-    simp only [open2, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open2]
     show (2:ℝ) < 14/5 ∧ (14/5:ℝ) < 3 ∧ (0:ℝ) < 1/5 ∧ (1/5:ℝ) < 1
     norm_num
   exact hG hI
@@ -790,17 +758,16 @@ theorem not_adj_Q_t : ¬ VisAdj (coord .Q) (coord .t) := by
     show ((1 - 2/5) • Q + (2/5) • VisibilityInstance.t) i
       = (WithLp.toLp 2 ![14/5, 4/5] : plane) i
     fin_cases i <;>
-      simp only [Fin.mk_zero, Fin.mk_one, PiLp.toLp_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.tail_cons, seg_c0, seg_c1, Q0, Q1, t0, t1] <;>
+      simp only [Fin.mk_zero, Fin.mk_one,
+        Matrix.cons_val_zero, Matrix.cons_val_one,
+        seg_c0, seg_c1, Q0, Q1, t0, t1] <;>
       norm_num
   have hG := hsub hmem
   have hI : WithLp.toLp 2 ![14/5, 4/5] ∈
       interior (VisibilityInstance.O1 ∪ VisibilityInstance.O2) := by
     apply openUnion_sub_interior
     refine Or.inr ?_
-    simp only [open2, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.tail_cons]
+    simp only [open2]
     show (2:ℝ) < 14/5 ∧ (14/5:ℝ) < 3 ∧ (0:ℝ) < 4/5 ∧ (4/5:ℝ) < 1
     norm_num
   exact hG hI

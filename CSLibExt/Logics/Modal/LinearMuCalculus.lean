@@ -1033,73 +1033,67 @@ theorem linearMuParseFuel_tokens : ∀ (φ : LinearMuFormula ℕ) (rest : List �
     intro rest fuel hfuel
     cases fuel with
     | zero =>
-      simp only [linearMuTokens, List.length_cons, List.length_nil,
+      simp only [linearMuTokens, List.length_cons,
         List.length_append] at hfuel; omega
     | succ fuel' =>
       have hφ : (linearMuTokens φ).length ≤ fuel' := by
-        simp only [linearMuTokens, List.length_cons, List.length_nil,
+        simp only [linearMuTokens, List.length_cons,
           List.length_append] at hfuel; omega
       have hψ : (linearMuTokens ψ).length ≤ fuel' := by
-        simp only [linearMuTokens, List.length_cons, List.length_nil,
+        simp only [linearMuTokens, List.length_cons,
           List.length_append] at hfuel; omega
       unfold linearMuParseFuel
       simp only [linearMuTokens, Nat.unpair_pair, List.cons_append, List.append_assoc,
-        List.nil_append, ihφ, ihψ, hφ, hψ]
+        ihφ, ihψ, hφ, hψ]
   | or φ ψ ihφ ihψ =>
     intro rest fuel hfuel
     cases fuel with
     | zero =>
-      simp only [linearMuTokens, List.length_cons, List.length_nil,
+      simp only [linearMuTokens, List.length_cons,
         List.length_append] at hfuel; omega
     | succ fuel' =>
       have hφ : (linearMuTokens φ).length ≤ fuel' := by
-        simp only [linearMuTokens, List.length_cons, List.length_nil,
+        simp only [linearMuTokens, List.length_cons,
           List.length_append] at hfuel; omega
       have hψ : (linearMuTokens ψ).length ≤ fuel' := by
-        simp only [linearMuTokens, List.length_cons, List.length_nil,
+        simp only [linearMuTokens, List.length_cons,
           List.length_append] at hfuel; omega
       unfold linearMuParseFuel
       simp only [linearMuTokens, Nat.unpair_pair, List.cons_append, List.append_assoc,
-        List.nil_append, ihφ, ihψ, hφ, hψ]
+        ihφ, ihψ, hφ, hψ]
   | next φ ih =>
     intro rest fuel hfuel
     cases fuel with
     | zero =>
-      simp only [linearMuTokens, List.length_cons, List.length_nil,
-        List.length_append] at hfuel; omega
+      simp only [linearMuTokens, List.length_cons] at hfuel; omega
     | succ fuel' =>
       have hφ : (linearMuTokens φ).length ≤ fuel' := by
-        simp only [linearMuTokens, List.length_cons, List.length_nil,
-          List.length_append] at hfuel; omega
+        simp only [linearMuTokens, List.length_cons] at hfuel; omega
       unfold linearMuParseFuel
-      simp only [linearMuTokens, Nat.unpair_pair, List.cons_append, List.append_assoc,
-        List.nil_append, ih, hφ]
+      simp only [linearMuTokens, Nat.unpair_pair, List.cons_append,
+        ih, hφ]
   | mu φ ih =>
     intro rest fuel hfuel
     cases fuel with
     | zero =>
-      simp only [linearMuTokens, List.length_cons, List.length_nil,
-        List.length_append] at hfuel; omega
+      simp only [linearMuTokens, List.length_cons] at hfuel; omega
     | succ fuel' =>
       have hφ : (linearMuTokens φ).length ≤ fuel' := by
-        simp only [linearMuTokens, List.length_cons, List.length_nil,
-          List.length_append] at hfuel; omega
+        simp only [linearMuTokens, List.length_cons] at hfuel; omega
       unfold linearMuParseFuel
-      simp only [linearMuTokens, Nat.unpair_pair, List.cons_append, List.append_assoc,
-        List.nil_append, ih, hφ]
+      simp only [linearMuTokens, Nat.unpair_pair, List.cons_append,
+        ih, hφ]
   | nu φ ih =>
     intro rest fuel hfuel
     cases fuel with
     | zero =>
-      simp only [linearMuTokens, List.length_cons, List.length_nil,
-        List.length_append] at hfuel; omega
+      simp only [linearMuTokens, List.length_cons] at hfuel; omega
     | succ fuel' =>
       have hφ : (linearMuTokens φ).length ≤ fuel' := by
-        simp only [linearMuTokens, List.length_cons, List.length_nil,
-          List.length_append] at hfuel; omega
+        simp only [linearMuTokens, List.length_cons] at hfuel; omega
       unfold linearMuParseFuel
-      simp only [linearMuTokens, Nat.unpair_pair, List.cons_append, List.append_assoc,
-        List.nil_append, ih, hφ]
+      simp only [linearMuTokens, Nat.unpair_pair, List.cons_append,
+        ih, hφ]
 
 /-- Decoding inverts token encoding. -/
 theorem linearMuDecodeList_tokens (φ : LinearMuFormula ℕ) :

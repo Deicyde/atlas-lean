@@ -306,11 +306,11 @@ theorem lits_run (hlk : LookupSpec lk l0 a b) (es : List Ent) (R : List Sym)
             Ls.any fun l => liveVal es (encodeNat l.1) == l.2)] = update (update St .T R) .F
             [.bit (s || (l :: Ls).any fun l => liveVal es (encodeNat l.1) == l.2)] := by
         funext k
-        cases k <;> simp [hSt₄, hSt₃, hSt₂, hSt₁, hT, hP, hV, hrest, Bool.or_assoc, ← hval]
+        cases k <;> simp [hSt₄, hSt₃, hSt₂, hSt₁, hP, hV, hrest, Bool.or_assoc, ← hval]
       rw [hfin] at h
       refine h.mono ?_
       simp only [List.length_cons, List.flatMap_cons, List.length_append, litRev_length,
-        List.length_reverse, List.length_map]
+        List.length_reverse]
       nlinarith
 
 theorem clRev_head (C : CNFClause) (rest : List Sym) : (clRev C ++ rest).head? = some .cl := rfl

@@ -104,8 +104,8 @@ example : (![(5 / 3 : ℝ)] ⊕ᵥ ![(-1 / 3 : ℝ)]) ⬝ᵥ
     = (14 : ℝ) / 3 := by
   simp only [dotProduct, Matrix.mulVec, Fintype.sum_sum_type, Fin.sum_univ_one,
     Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.fromBlocks_apply₂₁,
-    Matrix.fromBlocks_apply₂₂, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, Matrix.transpose_apply, Matrix.cons_val_fin_one, Sum.elim_inl,
+    Matrix.fromBlocks_apply₂₂,
+    Matrix.transpose_apply, Matrix.cons_val_fin_one, Sum.elim_inl,
     Sum.elim_inr]
   norm_num
 
@@ -127,7 +127,7 @@ example : (![(5 / 3 : ℝ)] ⊕ᵥ ![(-5 / 6 : ℝ)]) ⬝ᵥ
       ext i j
       fin_cases i <;> fin_cases j <;> simp [Matrix.fromBlocks, Matrix.transpose_apply])
     ![(5 / 3 : ℝ)] ![(-5 / 6 : ℝ)]
-    (by ext i; fin_cases i; simp [Matrix.mulVec, dotProduct]; norm_num)
+    (by ext i; fin_cases i; simp; norm_num)
 
 /-- Relabeling fixture with two interior nodes swapped:
 `A = 3`, `B = [1, 2]`, `D = [[2, 1], [1, 3]]` relabeled by the swap

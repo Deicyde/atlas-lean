@@ -41,7 +41,7 @@ theorem designMatrix_transpose_mul (φ : ℕ → n → ℝ) (t : ℕ) :
     (designMatrix φ t)ᵀ * designMatrix φ t =
       ∑ k ∈ Finset.range t, vecMulVec (φ k) (φ k) := by
   ext i j
-  simp only [mul_apply, transpose_apply, designMatrix, of_apply, Matrix.sum_apply,
+  simp only [designMatrix, Matrix.sum_apply,
     vecMulVec_apply]
   exact Fin.sum_univ_eq_sum_range (fun k => φ k i * φ k j) t
 

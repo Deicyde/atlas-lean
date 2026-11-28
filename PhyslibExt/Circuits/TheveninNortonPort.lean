@@ -328,7 +328,7 @@ lemma kronOnePort_interiorSource_example (jS : ℝ) :
       (1 : Matrix (Fin 1) (Fin 1) ℝ) 0 0 := by rw [hmul]
   have hLHS : ((!![2] : Matrix (Fin 1) (Fin 1) ℝ) * (!![2] : Matrix (Fin 1) (Fin 1) ℝ)⁻¹) 0 0 =
       2 * (((!![2] : Matrix (Fin 1) (Fin 1) ℝ)⁻¹) 0 0) := by
-    simp [mul_apply, Finset.univ_unique]
+    simp
   rw [hLHS] at h00
   have hRHS : (1 : Matrix (Fin 1) (Fin 1) ℝ) 0 0 = 1 := by simp
   rw [hRHS] at h00

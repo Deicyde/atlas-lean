@@ -99,7 +99,7 @@ lemma vectorPotential_separableGuidePotential (c : SpeedOfLight) (a : ℝ → �
       WithLp.toLp 2 ![0, a (p 0) * f t.val (p 2), 0] := by
   ext i
   fin_cases i <;> simp [ElectromagneticPotential.vectorPotential, timeSlice_apply,
-    separableGuidePotential_apply, symm_apply, c.pos.ne']
+    separableGuidePotential_apply, c.pos.ne']
 
 private lemma basis_apply (μ j : Fin 3) : (Space.basis μ : Space) j = if j = μ then 1 else 0 := by
   rw [← Space.basis.repr_symm_single]
@@ -178,7 +178,7 @@ lemma magneticField_separableGuidePotential (c : SpeedOfLight) (a : ℝ → ℝ)
       fun q => WithLp.toLp 2 ![0, a (q 0) * f t.val (q 2), 0] :=
     funext (vectorPotential_separableGuidePotential c a f t)
   have hd := space_deriv_mul a (f t.val) p ha hf
-  ext i; fin_cases i <;> simp [ElectromagneticPotential.magneticField, e, Space.curl, hd, space_deriv_zero,
+  ext i; fin_cases i <;> simp [ElectromagneticPotential.magneticField, e, Space.curl, hd,
     mul_comm]
 
 /-- The Euclidean identification of `Lorentz.Vector` as a continuous linear equivalence. -/
@@ -290,6 +290,6 @@ lemma unconvertedPotential_electricField (c : SpeedOfLight) (a : ℝ → ℝ) (f
   · ext i; fin_cases i <;> simp; ring
   · funext s q; simp [ElectromagneticPotential.scalarPotential, timeSlice_apply]
   · intro s; ext i; fin_cases i <;>
-      simp [ElectromagneticPotential.vectorPotential, timeSlice_apply, symm_apply]
+      simp [ElectromagneticPotential.vectorPotential, timeSlice_apply]
 
 end PhyslibExt.Electromagnetism.SeparableGuidePotential

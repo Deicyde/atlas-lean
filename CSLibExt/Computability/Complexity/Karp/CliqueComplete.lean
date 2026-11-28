@@ -132,7 +132,7 @@ theorem isPolyTime_reduceClique : IsPolyTime reduceClique := by
   have h := TokThen.isPolyTime_out emitClique [.T, .O, .A, .B, .D, .E, .X, .C, .N] (by decide)
     (fun k => by cases k <;> decide)
     (Polynomial.C 8 * (Polynomial.X + 1) ^ 3 + Polynomial.C 2 * Polynomial.X + Polynomial.C 3)
-    (fun n => by simp [emitClique]; omega)
+    (fun n => by simp; omega)
   rwa [show TokThen.out emitClique = reduceClique from funext out_emitClique] at h
 
 theorem satDec_polyManyOneRed_cliqueDec : PolyManyOneRed satDec cliqueDec :=

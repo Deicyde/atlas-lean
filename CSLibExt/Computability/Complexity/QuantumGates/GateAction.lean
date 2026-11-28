@@ -484,7 +484,7 @@ theorem applyGate_controlledGate {N c t : ℕ} {U : Matrix (Fin 2) (Fin 2) GRat}
       exact fiber_sum htN s (fun b t0 => complexOfGRatMatrix U (qBit t s.val) b * ψ t0)
     · have hc0 : qBit c s.val = 0 := by
         generalize e1 : qBit c s.val = v1
-        fin_cases v1 <;> simp_all [hc1, e1]
+        fin_cases v1 <;> simp_all
       rw [applyGate_eq_gateMatrix_mulVec hg]
       simp [Matrix.mulVec, dotProduct]
       simp [hc1]
@@ -547,7 +547,7 @@ theorem applyGate_controlledGate {N c t : ℕ} {U : Matrix (Fin 2) (Fin 2) GRat}
   · by_cases ht_lt : t < c
     · have hcN : c < N := by
         unfold controlledGate at h2N
-        simp [hc_lt, ht_lt] at h2N
+        simp [hc_lt] at h2N
         exact h2N
       have htN : t < N := by omega
       have hct_ne : c ≠ t := by omega
@@ -607,7 +607,7 @@ theorem applyGate_controlledGate {N c t : ℕ} {U : Matrix (Fin 2) (Fin 2) GRat}
         exact fiber_sum htN s (fun b t0 => complexOfGRatMatrix U (qBit t s.val) b * ψ t0)
       · have hc0 : qBit c s.val = 0 := by
           generalize e1 : qBit c s.val = v1
-          fin_cases v1 <;> simp_all [hc1, e1]
+          fin_cases v1 <;> simp_all
         rw [applyGate_eq_gateMatrix_mulVec hg]
         simp [Matrix.mulVec, dotProduct]
         simp [hc1]

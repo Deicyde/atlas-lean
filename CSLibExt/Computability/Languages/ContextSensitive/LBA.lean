@@ -406,7 +406,7 @@ theorem lbaGrammar_contextSensitive : IsContextSensitive M.lbaGrammar := by
         · obtain hgen | hact := List.mem_append.mp hr
           · rw [genRules, List.mem_flatMap] at hgen
             obtain ⟨a, -, hgen⟩ := hgen
-            simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false]
+            simp only [List.mem_cons, List.not_mem_nil, or_false]
               at hgen
             rcases hgen with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
               simp [Symbol.isNonterminal]
@@ -450,7 +450,7 @@ theorem lbaGrammar_contextSensitive : IsContextSensitive M.lbaGrammar := by
       | right => simp at hleft
   · rw [convRules, List.mem_flatMap] at hconv
     obtain ⟨⟨a, cur, bnd⟩, -, hconv⟩ := hconv
-    simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false] at hconv
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hconv
     rcases hconv with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp [Symbol.isNonterminal]
 
 /-! ### Configurations as sentential forms -/
@@ -1184,7 +1184,7 @@ theorem derives_encodeCfg_step {w : List Γ} {c c' : LBAConfig Q Γ}
           have hget : (c.tape.set c.head b')[c.head]? = some b' :=
             List.getElem?_set_self hhead
           rw [hget]
-          simp [LBAMove.moveHead, Option.join_some, show c.head ≠ c.head + 1 by omega]
+          simp [LBAMove.moveHead, Option.join_some]
         · by_cases hieq1 : i = c.head + 1
           · subst hieq1
             rw [List.getElem_set_self]
@@ -1193,9 +1193,9 @@ theorem derives_encodeCfg_step {w : List Γ} {c c' : LBAConfig Q Γ}
                 (c.tape[c.head + 1]?).join := by
               have hne : c.head + 1 ≠ c.head := by omega
               rw [List.getElem?_set]
-              simp [hne]
+              simp
             rw [htape_i]
-            simp [hieq, show c.head + 1 = LBAMove.right.moveHead c.head by
+            simp [show c.head + 1 = LBAMove.right.moveHead c.head by
               simp [LBAMove.moveHead]]
           · rw [List.getElem_set_of_ne (Ne.symm hieq1), List.getElem_set_of_ne (Ne.symm hieq)]
             rw [hgetNew hi']
@@ -1204,7 +1204,7 @@ theorem derives_encodeCfg_step {w : List Γ} {c c' : LBAConfig Q Γ}
               rw [List.getElem?_set]
               simp [Ne.symm hieq]
             rw [htape_i]
-            simp [hieq, hieq1, show i ≠ LBAMove.right.moveHead c.head by
+            simp [hieq, show i ≠ LBAMove.right.moveHead c.head by
               simp [LBAMove.moveHead]; omega]
     rw [hset]
     apply derives_set_two (hi := by rw [hlen']; omega)
@@ -1250,7 +1250,7 @@ theorem derives_encodeCfg_step {w : List Γ} {c c' : LBAConfig Q Γ}
           have hget : (c.tape.set c.head b')[c.head]? = some b' :=
             List.getElem?_set_self hhead
           rw [hget]
-          simp [LBAMove.moveHead, Option.join_some, hpos, show c.head ≠ c.head - 1 by omega]
+          simp [LBAMove.moveHead, Option.join_some, show c.head ≠ c.head - 1 by omega]
         · by_cases hieq1 : i = c.head - 1
           · subst hieq1
             rw [List.getElem_set_of_ne (by omega : c.head ≠ c.head - 1),
@@ -1260,10 +1260,10 @@ theorem derives_encodeCfg_step {w : List Γ} {c c' : LBAConfig Q Γ}
                 (c.tape[c.head - 1]?).join := by
               have hne : c.head - 1 ≠ c.head := by omega
               rw [List.getElem?_set]
-              simp [hne, Ne.symm hne]
+              simp [Ne.symm hne]
             rw [htape_i]
             simp [show c.head - 1 = LBAMove.left.moveHead c.head by
-              simp [LBAMove.moveHead, hpos]]
+              simp [LBAMove.moveHead]]
           · rw [List.getElem_set_of_ne (Ne.symm hieq),
               List.getElem_set_of_ne (Ne.symm hieq1)]
             rw [hgetNew hi']
@@ -1272,8 +1272,8 @@ theorem derives_encodeCfg_step {w : List Γ} {c c' : LBAConfig Q Γ}
               rw [List.getElem?_set]
               simp [Ne.symm hieq]
             rw [htape_i]
-            simp [hieq, hieq1, show i ≠ LBAMove.left.moveHead c.head by
-              simp [LBAMove.moveHead, hpos]; omega]
+            simp [hieq, show i ≠ LBAMove.left.moveHead c.head by
+              simp [LBAMove.moveHead]; omega]
     rw [hset]
     apply derives_set_two' (i := c.head - 1) (j := c.head)
       (hi := by rw [hlen']; omega) (hj := by omega)

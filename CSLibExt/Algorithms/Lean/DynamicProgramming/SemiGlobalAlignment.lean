@@ -151,7 +151,7 @@ def overlapPairs (xs ys : List α) : List (List α × List α) :=
 theorem mem_overlapPairs {xs' ys' xs ys : List α} :
     (xs', ys') ∈ overlapPairs xs ys ↔
       (xs' <:+ xs ∧ ys' <+: ys) ∨ (xs' <+: xs ∧ ys' <:+ ys) := by
-  simp [overlapPairs, List.mem_append, List.mem_product, List.mem_tails, List.mem_inits]
+  simp [overlapPairs, List.mem_append, List.mem_tails, List.mem_inits]
 
 /-- **Overlap alignment score.** Given a substitution score $\sigma$ and a gap score $g$, the
 overlap score of sequences $s$ and $t$ is the maximum, with floor $0$, of the Needleman–Wunsch

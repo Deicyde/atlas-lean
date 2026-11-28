@@ -139,7 +139,7 @@ private theorem gateMatrix_xGate01_1_0 : gateMatrix 2 xGate01 1 0 = 1 := by
     intro k hk0 hk1
     simp only [xGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, xGate01]
+  simp only [gateMatrix, xGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -152,7 +152,7 @@ private theorem gateMatrix_xGate01_1_1 : gateMatrix 2 xGate01 1 1 = 0 := by
     intro k hk0 hk1
     simp only [xGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, xGate01]
+  simp only [gateMatrix, xGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -165,7 +165,7 @@ private theorem gateMatrix_xGate01_1_2 : gateMatrix 2 xGate01 1 2 = 0 := by
     intro k hk0 hk1
     simp only [xGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, xGate01]
+  simp only [gateMatrix, xGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -178,7 +178,7 @@ private theorem gateMatrix_xGate01_1_3 : gateMatrix 2 xGate01 1 3 = 0 := by
     intro k hk0 hk1
     simp only [xGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, xGate01]
+  simp only [gateMatrix, xGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -191,7 +191,7 @@ private theorem gateMatrix_xGate01_0_0 : gateMatrix 2 xGate01 0 0 = 0 := by
     intro k hk0 hk1
     simp only [xGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, xGate01]
+  simp only [gateMatrix, xGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -204,7 +204,7 @@ private theorem gateMatrix_xGate01_2_0 : gateMatrix 2 xGate01 2 0 = 0 := by
     intro k hk0 hk1
     simp only [xGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, xGate01]
+  simp only [gateMatrix, xGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -217,7 +217,7 @@ private theorem gateMatrix_xGate01_3_0 : gateMatrix 2 xGate01 3 0 = 0 := by
     intro k hk0 hk1
     simp only [xGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, xGate01]
+  simp only [gateMatrix, xGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -231,7 +231,7 @@ private theorem gateMatrix_omegaGate01_0_0 :
     intro k hk0 hk1
     simp only [omegaGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, omegaGate01]
+  simp only [gateMatrix, omegaGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -245,7 +245,7 @@ private theorem gateMatrix_omegaGate01_1_0 :
     intro k hk0 hk1
     simp only [omegaGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, omegaGate01]
+  simp only [gateMatrix, omegaGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -258,7 +258,7 @@ private theorem gateMatrix_omegaGate01_2_0 : gateMatrix 2 omegaGate01 2 0 = 0 :=
     intro k hk0 hk1
     simp only [omegaGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, omegaGate01]
+  simp only [gateMatrix, omegaGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -271,7 +271,7 @@ private theorem gateMatrix_omegaGate01_3_0 : gateMatrix 2 omegaGate01 3 0 = 0 :=
     intro k hk0 hk1
     simp only [omegaGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, omegaGate01]
+  simp only [gateMatrix, omegaGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -285,7 +285,7 @@ private theorem gateMatrix_omegaGate01_1_1 :
     intro k hk0 hk1
     simp only [omegaGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, omegaGate01]
+  simp only [gateMatrix, omegaGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -298,7 +298,7 @@ private theorem gateMatrix_omegaGate01_1_2 : gateMatrix 2 omegaGate01 1 2 = 0 :=
     intro k hk0 hk1
     simp only [omegaGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, omegaGate01]
+  simp only [gateMatrix, omegaGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,
@@ -311,7 +311,7 @@ private theorem gateMatrix_omegaGate01_1_3 : gateMatrix 2 omegaGate01 1 3 = 0 :=
     intro k hk0 hk1
     simp only [omegaGate01] at hk0 hk1
     fin_cases k <;> simp_all
-  simp only [gateMatrix, ite_eq_left hagree, omegaGate01]
+  simp only [gateMatrix, omegaGate01]
   simp only [Cslib.Complexity.Classes.QuantumGates.matrixOfEntries_entriesOf]
   norm_num [qBit, Cslib.Complexity.Classes.QuantumGates.complexOfGRatMatrix,
     Cslib.Complexity.Classes.QuantumGates.onLow,

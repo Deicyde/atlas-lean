@@ -29,7 +29,7 @@ open Polynomial Cslib.CodingTheory CRC
 /-- The CRC-3 generator `X^3 + X + 1`. -/
 noncomputable def g : (ZMod 2)[X] := X ^ 3 + X + 1
 
-theorem coeff_g_zero : g.coeff 0 = 1 := by simp [g, coeff_X, coeff_one]
+theorem coeff_g_zero : g.coeff 0 = 1 := by simp [g, coeff_X]
 
 theorem coeff_g_three : g.coeff 3 = 1 := by simp [g, coeff_X, coeff_one]
 

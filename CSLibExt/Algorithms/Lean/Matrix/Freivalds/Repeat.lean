@@ -98,7 +98,7 @@ theorem freivaldsRepeat_accept_iff {n k : Nat}
       simp only [TimeM.ret_bind, ih]
       cases accepted <;> simp [repeatStep]
   rw [freivaldsRepeat, returned]
-  simp [List.all_eq_true, List.forall_mem_ofFn_iff]
+  simp [List.all_eq_true]
 
 /-- **Completeness of the repeated Freivalds test on fixed seeds.** Let $A$, $B$, $C$ be
 $n \times n$ matrices over $\mathbb{Z}/2$ with $AB = C$. Then for every $k$, including $k = 0$,

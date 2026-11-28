@@ -217,7 +217,7 @@ theorem lOne_commutators (hbar : ℝ) :
     rw [pow_two]
     exact Complex.I_mul_I
   refine ⟨?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j
-  all_goals simp [Ring.lie_def, lOneLx, lOneLy, lOneLz, Matrix.mul_apply,
+  all_goals simp [Ring.lie_def, lOneLx, lOneLy, lOneLz,
     Matrix.sub_apply, Matrix.smul_apply, Fin.sum_univ_three,
     Matrix.cons_val_zero, Matrix.cons_val_one]
   all_goals (try field_simp [hs0])
@@ -248,8 +248,8 @@ theorem lOne_casimir (hbar : ℝ) :
   have h12 : (1 : Fin 3) ≠ 2 := by decide
   ext i j
   fin_cases i <;> fin_cases j
-  all_goals simp [lOneLx, lOneLy, lOneLz, Matrix.add_apply, Matrix.mul_apply,
-    Matrix.smul_apply, Matrix.one_apply, Fin.sum_univ_three,
+  all_goals simp [lOneLx, lOneLy, lOneLz, Matrix.add_apply,
+    Matrix.smul_apply,
     Matrix.cons_val_zero, Matrix.cons_val_one, pow_two, h10, h20, h21, h01,
     h02, h12]
   all_goals (try field_simp [hs0])
@@ -500,7 +500,7 @@ theorem l1_Lz_eigenvalues (hbar : ℝ) :
   have h12 : (1 : Fin 3) ≠ 2 := by decide
   refine ⟨?_, ?_, ?_⟩ <;> ext k <;>
     simp only [Matrix.mulVec, dotProduct] <;> fin_cases k <;>
-    simp [lOneLz, Matrix.smul_apply, Pi.smul_apply, Pi.zero_apply,
+    simp [lOneLz, Matrix.smul_apply, Pi.smul_apply,
       Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
       Pi.single_eq_same, Pi.single_eq_of_ne, h10, h20, h21, h01, h02, h12,
       smul_eq_mul] <;>
@@ -509,7 +509,7 @@ theorem l1_Lz_eigenvalues (hbar : ℝ) :
 /-- At the north pole, `Y_10 = sqrt 3 * Y_00`. -/
 lemma sphericalHarmonic10_at_pole (φ : ℝ) :
     sphericalHarmonic10 0 φ = Real.sqrt 3 * sphericalHarmonic00 0 φ := by
-  simp only [sphericalHarmonic10, sphericalHarmonic00, Real.cos_zero, mul_one]
+  simp only [sphericalHarmonic10, sphericalHarmonic00, Real.cos_zero]
   rw [Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 3)]
   push_cast
   ring
@@ -635,7 +635,7 @@ lemma hydrogenRadial_deriv_1s (r : ℝ) :
   · have h1 := (hasDerivAt_id r).neg
     have h2 := h1.exp
     have h3 := h2.const_mul 2
-    simp only [hydrogenRadial10, hydrogenRadial10']
+    simp only [hydrogenRadial10']
     convert h3 using 1
     · funext y
       simp only [hydrogenRadial10, Pi.neg_apply, id_eq] <;> ring
@@ -644,7 +644,7 @@ lemma hydrogenRadial_deriv_1s (r : ℝ) :
   · have h1 := (hasDerivAt_id r).neg
     have h2 := h1.exp
     have h3 := h2.const_mul (-2)
-    simp only [hydrogenRadial10', hydrogenRadial10]
+    simp only [hydrogenRadial10]
     convert h3 using 1
     · funext y
       simp only [hydrogenRadial10', Pi.neg_apply, id_eq] <;> ring
@@ -666,7 +666,7 @@ lemma hydrogenRadial_deriv_2s (r : ℝ) :
     have hhalf := hneg.mul hhalfconst
     have hexp := hhalf.exp
     have hfin := hcm.mul hexp
-    simp only [hydrogenRadial20, hydrogenRadial20', div_eq_mul_inv]
+    simp only [hydrogenRadial20', div_eq_mul_inv]
     convert hfin using 1
     · funext y
       simp only [hydrogenRadial20, div_eq_mul_inv, Pi.mul_apply, Pi.sub_apply,
@@ -684,7 +684,7 @@ lemma hydrogenRadial_deriv_2s (r : ℝ) :
     have h2const : HasDerivAt (fun _ : ℝ => (2 : ℝ)) 0 r := hasDerivAt_const _ _
     have hsub := hhalf2.sub h2const
     have hfin := hce.mul hsub
-    simp only [hydrogenRadial20', hydrogenRadial20'', div_eq_mul_inv]
+    simp only [hydrogenRadial20'', div_eq_mul_inv]
     convert hfin using 1
     · funext y
       simp only [hydrogenRadial20', div_eq_mul_inv, Pi.mul_apply, Pi.sub_apply,
@@ -705,7 +705,7 @@ lemma hydrogenRadial_deriv_2p (r : ℝ) :
     have hhalf := hneg.mul hhalfconst
     have hexp := hhalf.exp
     have hfin := hcm.mul hexp
-    simp only [hydrogenRadial21, hydrogenRadial21', div_eq_mul_inv]
+    simp only [hydrogenRadial21', div_eq_mul_inv]
     convert hfin using 1
     · funext y
       simp only [hydrogenRadial21, div_eq_mul_inv, Pi.mul_apply, Pi.neg_apply,
@@ -723,7 +723,7 @@ lemma hydrogenRadial_deriv_2p (r : ℝ) :
     have h1const : HasDerivAt (fun _ : ℝ => (1 : ℝ)) 0 r := hasDerivAt_const _ _
     have hsub := h1const.sub hhalf2
     have hfin := hce.mul hsub
-    simp only [hydrogenRadial21', hydrogenRadial21'', div_eq_mul_inv]
+    simp only [hydrogenRadial21'', div_eq_mul_inv]
     convert hfin using 1
     · funext y
       simp only [hydrogenRadial21', div_eq_mul_inv, Pi.mul_apply, Pi.sub_apply,

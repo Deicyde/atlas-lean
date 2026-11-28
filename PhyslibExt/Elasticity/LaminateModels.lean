@@ -181,7 +181,7 @@ lemma stressMap_mulVec_stressVoigt (θ : ℝ) {σ : Matrix (Fin 2) (Fin 2) ℝ} 
   fin_cases i <;>
     simp [stressMap, stressVoigt, rotatedStress2, rotationMatrix2, Matrix.mulVec, Matrix.vecMul,
       dotProduct, Fin.sum_univ_three, Matrix.cons_val_two, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.transpose_apply, hσ10] <;>
+      hσ10] <;>
     ring
 
 /-- The strain map gives material engineering components: for a symmetric plane strain `ε`,
@@ -197,7 +197,7 @@ lemma strainMap_mulVec_strainVoigt (θ : ℝ) {ε : Matrix (Fin 2) (Fin 2) ℝ} 
   fin_cases i <;>
     simp [strainMap, strainVoigt, rotationMatrix2, Matrix.mulVec, Matrix.vecMul, dotProduct,
       Fin.sum_univ_three, Matrix.cons_val_two, Matrix.mul_apply, Fin.sum_univ_two,
-      Matrix.transpose_apply, hε10] <;>
+      hε10] <;>
     ring
 
 /-! ## C. Work duality -/
@@ -207,8 +207,7 @@ lemma stressMap_transpose_mul_strainMap (θ : ℝ) : (stressMap θ)ᵀ * strainM
   have h := Real.cos_sq_add_sin_sq θ
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [stressMap, strainMap, Matrix.mul_apply, Fin.sum_univ_three, Matrix.cons_val_two,
-      Matrix.transpose_apply] <;>
+    simp [stressMap, strainMap, Matrix.mul_apply, Fin.sum_univ_three, Matrix.cons_val_two] <;>
     try ring1
   all_goals linear_combination (Real.cos θ ^ 2 + Real.sin θ ^ 2 + 1) * h
 
@@ -256,7 +255,7 @@ lemma stressMap_mulVec_eq_iff_eq_globalStiffness (Q Qg : Matrix (Fin 3) (Fin 3) 
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [stressMap, strainMap, Matrix.mul_apply, Fin.sum_univ_three,
-        Matrix.cons_val_two, Matrix.transpose_apply] <;>
+        Matrix.cons_val_two] <;>
       try ring1
     all_goals linear_combination (Real.cos θ ^ 2 + Real.sin θ ^ 2 + 1) * hcs
   constructor

@@ -161,7 +161,7 @@ private theorem caseC_exactSlopes_solve :
     simp [supportedStiffness, continuousBeamStiffness,
       continuousBeamLoadVector, supportInjection, spanOneGather,
       spanTwoGather, beamStiffness, uniformLoadVector, Matrix.mulVec,
-      dotProduct, Matrix.mul_apply, Matrix.transpose_apply,
+      dotProduct, Matrix.mul_apply,
       Fin.sum_univ_six, Fin.sum_univ_four, Fin.sum_univ_three] <;>
     norm_num
 

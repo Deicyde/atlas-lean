@@ -178,7 +178,7 @@ def clusterDesign (m : ℕ) : Matrix (Fin m) (Fin 1) ℝ :=
 theorem phenCov_cluster_apply (m : ℕ) (σc2 σw2 : ℝ) (k l : Fin m) :
     phenCov (clusterDesign m) (σc2 • 1) (σw2 • 1) k l =
       σc2 + (if k = l then σw2 else 0) := by
-  simp [phenCov, clusterDesign, Matrix.mul_apply, Matrix.transpose_apply,
+  simp [phenCov, clusterDesign, Matrix.mul_apply,
     Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.of_apply]
 
 /-- **The Gaussian cluster response is a random-intercept model.** Indexing the `m` rows by

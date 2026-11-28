@@ -75,14 +75,14 @@ example :
   have hR : (!![(2 : ℝ), 1; 1, 2] : Matrix (Fin 2) (Fin 2) ℝ).PosDef := by
     refine Matrix.PosDef.of_dotProduct_mulVec_pos (by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.IsHermitian, Matrix.conjTranspose]) ?_
+      fin_cases i <;> fin_cases j <;> simp [Matrix.conjTranspose]) ?_
     intro x hx
     have hne : x 0 ≠ 0 ∨ x 1 ≠ 0 := by
       by_contra h
       push_neg at h
       exact hx (funext fun i => by fin_cases i <;> simp [h.1, h.2])
     simp only [star_trivial, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.of_apply,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one]
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     rcases hne with h0 | h1
     · nlinarith [sq_nonneg (x 0 + x 1), sq_nonneg (x 0), sq_pos_of_ne_zero h0]
     · nlinarith [sq_nonneg (x 0 + x 1), sq_nonneg (x 1), sq_pos_of_ne_zero h1]
@@ -100,14 +100,14 @@ example :
   have hR : (!![(2 : ℝ), 1; 1, 2] : Matrix (Fin 2) (Fin 2) ℝ).PosDef := by
     refine Matrix.PosDef.of_dotProduct_mulVec_pos (by
       ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.IsHermitian, Matrix.conjTranspose]) ?_
+      fin_cases i <;> fin_cases j <;> simp [Matrix.conjTranspose]) ?_
     intro x hx
     have hne : x 0 ≠ 0 ∨ x 1 ≠ 0 := by
       by_contra h
       push_neg at h
       exact hx (funext fun i => by fin_cases i <;> simp [h.1, h.2])
     simp only [star_trivial, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.of_apply,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_fin_one]
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
     rcases hne with h0 | h1
     · nlinarith [sq_nonneg (x 0 + x 1), sq_nonneg (x 0), sq_pos_of_ne_zero h0]
     · nlinarith [sq_nonneg (x 0 + x 1), sq_nonneg (x 1), sq_pos_of_ne_zero h1]
@@ -115,7 +115,7 @@ example :
       WithLp.toLp 2 ![0, 0] := by
     intro hcon
     have h := congrFun (congrArg WithLp.ofLp hcon) 0
-    simp [WithLp.ofLp_toLp] at h
+    simp at h
   have hw : (![1, 0] : Fin 2 → ℝ) ≠ 0 := by
     intro hcon
     have h := congrFun hcon 0

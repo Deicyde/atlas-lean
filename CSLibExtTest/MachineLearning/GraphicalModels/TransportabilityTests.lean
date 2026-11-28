@@ -327,9 +327,9 @@ theorem ce1_formula : transportRhs ce1 {1} {2} {0} = 29 / 50 := by
   simp only [marginal_coe, Finset.sum_filter, expand8,
     BayesNet.joint_mutilateSet, Fin.prod_univ_three]
   simp only [BayesNet.joint_eq_prod, Fin.prod_univ_three] at *
-  simp [ce1, DomainPair.source, DomainPair.target, BayesNet.mutilateSet,
+  simp [ce1, DomainPair.source, DomainPair.target,
     ce1TargetCpt, confoundedNet, BayesNet.paVal, coin_true, coin_false,
-    Convexity.StdSimplex.weights_single, Matrix.cons_val_zero,
+    Matrix.cons_val_zero,
     Matrix.cons_val_one, Function.updateFinset_def]
   norm_num
 
@@ -594,7 +594,7 @@ theorem ce2b_target : targetEffect ce2b {0} {2} = 3 / 10 := by
   rw [expand8]
   simp only [BayesNet.joint_mutilateSet, Fin.prod_univ_three]
   simp [ce2b, ce2bDiagram, DomainPair.target, ce2bTargetCpt, ce2bSourceCpt,
-    chainPa, BayesNet.paVal, coin_true, coin_false,
+    BayesNet.paVal, coin_true, coin_false,
     Matrix.cons_val_zero, Matrix.cons_val_one]
   norm_num
 
@@ -610,9 +610,9 @@ theorem ce2b_formula : transportRhs ce2b {0} {2} {1} = 1 / 2 := by
     BayesNet.joint_mutilateSet, Fin.prod_univ_three]
   simp only [BayesNet.joint_eq_prod, Fin.prod_univ_three] at *
   simp [ce2b, ce2bDiagram, DomainPair.source, DomainPair.target,
-    BayesNet.mutilateSet, ce2bSourceCpt, ce2bTargetCpt, chainPa,
+    ce2bSourceCpt, ce2bTargetCpt, chainPa,
     BayesNet.paVal, coin_true, coin_false,
-    Convexity.StdSimplex.weights_single, Matrix.cons_val_zero,
+    Matrix.cons_val_zero,
     Matrix.cons_val_one, Function.updateFinset_def]
   norm_num
 
@@ -758,9 +758,9 @@ theorem ce3_formula : transportRhs ce3 {1} {2} {0} = 0 := by
   simp only [marginal_coe, Finset.sum_filter, expand8,
     BayesNet.joint_mutilateSet, Fin.prod_univ_three]
   simp only [BayesNet.joint_eq_prod] at *
-  simp [ce3, DomainPair.source, DomainPair.target, BayesNet.mutilateSet,
+  simp [ce3, DomainPair.source, DomainPair.target,
     BayesNet.paVal, ce3SourceCpt, ce3TargetCpt, coin_true, coin_false,
-    Convexity.StdSimplex.weights_single, Matrix.cons_val_zero,
+    Matrix.cons_val_zero,
     Matrix.cons_val_one, Function.updateFinset_def]
 
 /-- **The transport formula fails without overlap.** In `ce3` every other hypothesis of
@@ -830,9 +830,9 @@ theorem pi1_formula : transportRhs pi1 {1} {2} {0} = 29 / 50 := by
   simp only [marginal_coe, Finset.sum_filter, expand8,
     BayesNet.joint_mutilateSet, Fin.prod_univ_three]
   simp only [BayesNet.joint_eq_prod, Fin.prod_univ_three] at *
-  simp [pi1, DomainPair.source, DomainPair.target, BayesNet.mutilateSet,
+  simp [pi1, DomainPair.source, DomainPair.target,
     pi1TargetCpt, confoundedNet, BayesNet.paVal, coin_true, coin_false,
-    Convexity.StdSimplex.weights_single, Matrix.cons_val_zero,
+    Matrix.cons_val_zero,
     Matrix.cons_val_one, Function.updateFinset_def]
   norm_num
 

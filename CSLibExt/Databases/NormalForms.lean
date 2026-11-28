@@ -641,7 +641,7 @@ theorem synthesize_dependencyPreserving {F : Finset (FD A)} {G : List (FD A)}
   have hgG : g ∈ G := List.mem_toFinset.mp hg
   have hmem : g ∈ projectFDs F (g.lhs ∪ g.rhs) := by
     refine Finset.mem_image.mpr ⟨(g.lhs, g.rhs), Finset.mem_filter.mpr ⟨?_, hG.1 g hg⟩, rfl⟩
-    simp [Finset.subset_union_left, Finset.subset_union_right]
+    simp
   have hl : projectFDs F (g.lhs ∪ g.rhs) ∈ (synthesize G K).map (projectFDs F) :=
     List.mem_map.mpr ⟨_, List.mem_cons_of_mem _ (List.mem_map.mpr ⟨g, hgG, rfl⟩), rfl⟩
   revert hl

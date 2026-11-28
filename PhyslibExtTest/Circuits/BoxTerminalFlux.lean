@@ -186,7 +186,7 @@ example : ∑ f : Fin 6, boxOutwardFlux 0 1 (fun x => -(1 / 3 : ℝ) • x) f = 
   have hrate := hasDerivAt_enclosedCharge 0 1 (fun s _ => s) (fun _ _ => 1)
     continuous_fst continuous_const (fun s _ => hasDerivAt_id s) 0
   have h1 : (∫ _ in Set.Icc (0 : Fin 3 → ℝ) 1, (1 : ℝ)) = 1 := by
-    simp [setIntegral_const, Measure.real, Real.volume_Icc_pi]
+    simp [Measure.real, Real.volume_Icc_pi]
   rw [h1] at hrate
   have := hbal.unique hrate
   linarith

@@ -1004,8 +1004,8 @@ lemma lattice_ne_cP_cF (a : ℝ) (ha : 0 < a) :
   obtain ⟨m, hm⟩ := ((simpleCubic a ha).mem_lattice_iff _).mp hmem
   have h0 := congrArg (fun x => x.ofLp 0) hm
   simp [latticeVector_apply, primitiveVector, WithLp.ofLp_toLp, simpleCubic,
-    faceCenteredCubic, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
-    Matrix.col_apply, Matrix.one_apply] at h0
+    faceCenteredCubic, Matrix.mulVec, dotProduct,
+    Matrix.one_apply] at h0
   have h0' : a * ((m 0 : ℤ) : ℝ) = a / 2 := by linear_combination h0
   exact int_mul_ne_div_two a ha.ne' (m 0) h0'
 
@@ -1020,8 +1020,8 @@ lemma lattice_ne_cP_cI (a : ℝ) (ha : 0 < a) :
   obtain ⟨m, hm⟩ := ((simpleCubic a ha).mem_lattice_iff _).mp hmem
   have h0 := congrArg (fun x => x.ofLp 0) hm
   simp [latticeVector_apply, primitiveVector, WithLp.ofLp_toLp, simpleCubic,
-    bodyCenteredCubic, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
-    Matrix.col_apply, Matrix.one_apply] at h0
+    bodyCenteredCubic, Matrix.mulVec, dotProduct,
+    Matrix.one_apply] at h0
   have h0' : a * ((m 0 : ℤ) : ℝ) = a / 2 := by linear_combination h0
   exact int_mul_ne_div_two a ha.ne' (m 0) h0'
 
@@ -1036,7 +1036,7 @@ lemma lattice_ne_tP_tI (a c : ℝ) (ha : 0 < a) (hc : 0 < c) :
   obtain ⟨m, hm⟩ := ((tetragonalP a c ha hc).mem_lattice_iff _).mp hmem
   have h0 := congrArg (fun x => x.ofLp 0) hm
   simp [latticeVector_apply, primitiveVector, WithLp.ofLp_toLp, tetragonalP, tetragonalI,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.col_apply] at h0
+    dotProduct, Fin.sum_univ_three] at h0
   have h0' : a * ((m 0 : ℤ) : ℝ) = a / 2 := by linear_combination h0
   exact int_mul_ne_div_two a ha.ne' (m 0) h0'
 
@@ -1051,7 +1051,7 @@ lemma lattice_ne_oP_oC (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
   obtain ⟨m, hm⟩ := ((orthorhombicP a b c ha hb hc).mem_lattice_iff _).mp hmem
   have h0 := congrArg (fun x => x.ofLp 0) hm
   simp [latticeVector_apply, primitiveVector, WithLp.ofLp_toLp, orthorhombicP, orthorhombicC,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.col_apply] at h0
+    dotProduct, Fin.sum_univ_three] at h0
   have h0' : a * ((m 0 : ℤ) : ℝ) = a / 2 := by linear_combination h0
   exact int_mul_ne_div_two a ha.ne' (m 0) h0'
 
@@ -1066,7 +1066,7 @@ lemma lattice_ne_oP_oI (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
   obtain ⟨m, hm⟩ := ((orthorhombicP a b c ha hb hc).mem_lattice_iff _).mp hmem
   have h0 := congrArg (fun x => x.ofLp 0) hm
   simp [latticeVector_apply, primitiveVector, WithLp.ofLp_toLp, orthorhombicP, orthorhombicI,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.col_apply] at h0
+    dotProduct, Fin.sum_univ_three] at h0
   have h0' : a * ((m 0 : ℤ) : ℝ) = a / 2 := by linear_combination h0
   exact int_mul_ne_div_two a ha.ne' (m 0) h0'
 
@@ -1081,7 +1081,7 @@ lemma lattice_ne_oP_oF (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) :
   obtain ⟨m, hm⟩ := ((orthorhombicP a b c ha hb hc).mem_lattice_iff _).mp hmem
   have h0 := congrArg (fun x => x.ofLp 0) hm
   simp [latticeVector_apply, primitiveVector, WithLp.ofLp_toLp, orthorhombicP, orthorhombicF,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.col_apply] at h0
+    dotProduct, Fin.sum_univ_three] at h0
   have h0' : a * ((m 0 : ℤ) : ℝ) = a / 2 := by linear_combination h0
   exact int_mul_ne_div_two a ha.ne' (m 0) h0'
 
@@ -1152,7 +1152,7 @@ lemma lattice_ne_mP_mC (a b c β : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
   have h2 := congrArg (fun x => x.ofLp 2) hm
   have h0 := congrArg (fun x => x.ofLp 0) hm
   simp [latticeVector_apply, primitiveVector, WithLp.ofLp_toLp, monoclinicP, monoclinicC,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_three, Matrix.col_apply] at h2 h0
+    dotProduct, Fin.sum_univ_three] at h2 h0
   have hm2 : m 2 = 0 := by
     rcases h2 with (h | h)
     · rcases h with hc0 | hsin0

@@ -115,7 +115,7 @@ example : Cslib.CodingTheory.CRC.encode crc3Generator (messagePoly [true, false,
     rw [hgL]
     simp only [hi, ite_true]
     interval_cases i <;>
-      simp [crc3Generator, Polynomial.coeff_add, Polynomial.coeff_X_pow,
+      simp [crc3Generator, Polynomial.coeff_X_pow,
         Polynomial.coeff_X, Polynomial.coeff_one] <;> decide
   rw [encode_eq_messagePoly_shift_add_finalRegister crc3Generator 3 hg hr,
     h1, final_register_crc3_payload_101]

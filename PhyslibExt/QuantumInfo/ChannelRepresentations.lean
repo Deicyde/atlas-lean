@@ -93,7 +93,7 @@ lemma kraus_sum_eq_one_of_isTracePreserving {dIn dOut : Type*}
   have hPhi : ∀ X : Matrix dIn dIn ℂ,
       (MatrixMap.of_kraus K K) X = ∑ k, K k * X * (K k).conjTranspose := by
     intro X
-    simp [MatrixMap.of_kraus, Matrix.sum_apply, Matrix.mul_apply]
+    simp [MatrixMap.of_kraus]
   have h : ∀ X : Matrix dIn dIn ℂ,
       (((∑ k, (K k).conjTranspose * (K k))) * X).trace = (1 * X).trace := by
     intro X
@@ -126,7 +126,7 @@ def ofKraus {dIn dOut : Type*} [Fintype dIn] [Fintype dOut] [DecidableEq dIn]
   TP := by
     intro X
     have hPhi : (MatrixMap.of_kraus K K) X = ∑ k, K k * X * (K k).conjTranspose := by
-      simp [MatrixMap.of_kraus, Matrix.sum_apply, Matrix.mul_apply]
+      simp [MatrixMap.of_kraus]
     rw [hPhi]
     have hkey : (∑ k, K k * X * (K k).conjTranspose).trace =
         (((∑ k, (K k).conjTranspose * (K k))) * X).trace := by

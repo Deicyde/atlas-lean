@@ -175,7 +175,7 @@ theorem mem_branchAddresses_iff (t : CGTree) (u a : List Bool) :
       simp only [CGTree.branchAddresses_node, Finset.mem_insert, Finset.mem_union]
       constructor
       · rintro (rfl | hl | hr)
-        · exact ⟨[], by simp [CGTree.branchAddresses_node], by simp⟩
+        · exact ⟨[], by simp, by simp⟩
         · obtain ⟨c, hc, hac⟩ := (ihl (u ++ [false]) a).mp hl
           refine ⟨[false] ++ c, ?_, by rw [hac, List.append_assoc]⟩
           exact Or.inr (Or.inl ((ihl ([] ++ [false]) ([false] ++ c)).mpr ⟨c, hc, by simp⟩))
@@ -243,7 +243,7 @@ theorem mem_activeAddresses_iff (t : CGTree) (u a : List Bool) :
       simp only [CGTree.activeAddresses_node, Finset.mem_insert, Finset.mem_union]
       constructor
       · rintro (rfl | hl | hr)
-        · exact ⟨[], by simp [CGTree.activeAddresses_node], by simp⟩
+        · exact ⟨[], by simp, by simp⟩
         · obtain ⟨c, hc, hac⟩ := (ihl (u ++ [false]) a).mp hl
           refine ⟨[false] ++ c, ?_, by rw [hac, List.append_assoc]⟩
           exact Or.inr (Or.inl ((ihl ([] ++ [false]) ([false] ++ c)).mpr ⟨c, hc, by simp⟩))
@@ -393,7 +393,7 @@ private theorem not_mem_active_of_leaf_helper (t : CGTree) :
       rcases ha with ha | ha
       · obtain ⟨c, hc, hac⟩ := (mem_leafAddresses_iff l ([] ++ [false]) a).mp ha
         rcases hcon with hcon | hcon | hcon
-        · simp [hac, List.append_assoc] at hcon
+        · simp [hac] at hcon
         · obtain ⟨d, hd, had⟩ := (mem_activeAddresses_iff l ([] ++ [false]) (a ++ b)).mp hcon
           rw [hac] at had
           have had2 : ([] ++ [false]) ++ (c ++ b) = ([] ++ [false]) ++ d := by
@@ -413,7 +413,7 @@ private theorem not_mem_active_of_leaf_helper (t : CGTree) :
           exact left_right_append_ne [] (c ++ b) d had2
       · obtain ⟨c, hc, hac⟩ := (mem_leafAddresses_iff r ([] ++ [true]) a).mp ha
         rcases hcon with hcon | hcon | hcon
-        · simp [hac, List.append_assoc] at hcon
+        · simp [hac] at hcon
         · obtain ⟨d, hd, had⟩ := (mem_activeAddresses_iff l ([] ++ [false]) (a ++ b)).mp hcon
           rw [hac] at had
           have had2 : ([] ++ [true]) ++ (c ++ b) = ([] ++ [false]) ++ d := by
@@ -691,7 +691,7 @@ theorem treeCylinder_node (l r : CGTree) :
       have htrans : l.branchAssignment ([] ++ [false]) a = l.branchAssignment [] c := by
         rw [hac]
         exact branchAssignment_append l ([] ++ [false]) c
-      have haddr : [false] ++ c = a := by simp [hac, List.append_assoc]
+      have haddr : [false] ++ c = a := by simp [hac]
       have eL' : ω ([false] ++ c) = l.branchAssignment [] c := eL
       rw [haddr] at eL'
       rw [eL', ← htrans, ← hagree]
@@ -703,7 +703,7 @@ theorem treeCylinder_node (l r : CGTree) :
       have htrans : r.branchAssignment ([] ++ [true]) a = r.branchAssignment [] c := by
         rw [hac]
         exact branchAssignment_append r ([] ++ [true]) c
-      have haddr : [true] ++ c = a := by simp [hac, List.append_assoc]
+      have haddr : [true] ++ c = a := by simp [hac]
       have eR' : ω ([true] ++ c) = r.branchAssignment [] c := eR
       rw [haddr] at eR'
       rw [eR', ← htrans, ← hagree]

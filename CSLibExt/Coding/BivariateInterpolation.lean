@@ -333,12 +333,12 @@ theorem exists_bivariate_interpolant_mvPolynomial (F : Type*) [Field F]
       induction p using Polynomial.induction_on' with
       | add p q hp hq =>
         intro e
-        simp [map_add, hp, hq, Polynomial.coeff_add]
+        simp [map_add, hp, hq]
       | monomial n a =>
         intro e
         induction a using Polynomial.induction_on' with
         | add p q hp hq =>
-          simp [map_add, Polynomial.coeff_add, hp, hq]
+          simp [map_add, hp, hq]
         | monomial m r =>
           have houter : (monomial n) ((monomial m) r : F[X])
               = C ((monomial m) r) * X ^ n := by

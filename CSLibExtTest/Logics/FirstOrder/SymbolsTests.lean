@@ -56,8 +56,7 @@ example : termSymbols mixedTerm =
     {Sum.inl ⟨2, false⟩, Sum.inl ⟨0, false⟩, Sum.inl ⟨1, true⟩} := by
   apply Set.ext
   intro s
-  simp [mixedTerm, constant, termSymbols, Fin.exists_fin_two, Fin.exists_fin_one,
-    or_assoc]
+  simp [mixedTerm, constant, termSymbols, Fin.exists_fin_two]
 
 example : formulaSymbols (.falsum : symbolLanguage.BoundedFormula ℕ 2) = ∅ := rfl
 
@@ -72,7 +71,7 @@ example : formulaSymbols relation =
   apply Set.ext
   intro s
   simp [relation, mixedTerm, constant, formulaSymbols, termSymbols,
-    Fin.exists_fin_two, Fin.exists_fin_one, or_assoc]
+    Fin.exists_fin_two]
 
 example : formulaSymbols quantified =
     {Sum.inr ⟨1, false⟩, Sum.inl ⟨2, false⟩, Sum.inl ⟨0, false⟩,
@@ -80,19 +79,19 @@ example : formulaSymbols quantified =
   apply Set.ext
   intro s
   simp [quantified, relation, equality, mixedTerm, constant, formulaSymbols,
-    termSymbols, Fin.exists_fin_two, Fin.exists_fin_one, or_assoc, or_left_comm, or_comm]
+    termSymbols, Fin.exists_fin_two, or_assoc, or_left_comm, or_comm]
 
 /-- A relation with the right name but the wrong arity is absent. -/
 example : (Sum.inr ⟨2, false⟩ : symbolLanguage.Symbols) ∉ formulaSymbols quantified := by
   simp [quantified, relation, equality, mixedTerm, constant, formulaSymbols,
-    termSymbols, Fin.exists_fin_two, Fin.exists_fin_one]
+    termSymbols, Fin.exists_fin_two]
   intro h
   cases congrArg Sigma.fst h
 
 /-- A function symbol does not also contribute a relation symbol. -/
 example : (Sum.inr ⟨0, false⟩ : symbolLanguage.Symbols) ∉ formulaSymbols quantified := by
   simp [quantified, relation, equality, mixedTerm, constant, formulaSymbols,
-    termSymbols, Fin.exists_fin_two, Fin.exists_fin_one]
+    termSymbols, Fin.exists_fin_two]
   intro h
   cases congrArg Sigma.fst h
 

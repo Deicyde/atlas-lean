@@ -123,15 +123,15 @@ private theorem bucketize_apply {n : Nat} (edges : List (Edge n))
             (by simpa using edge.source.isLt))[edge.source] = _
           simp [Array.getElem_set_self, Vector.get]
         rw [hget]
-        simp [List.filter_cons, List.reverse_cons]
+        simp [List.reverse_cons]
       · have h2 : (edge.source : Nat) ≠ (vertex : Nat) := Fin.val_ne_of_ne h
         have hget : (acc.set edge.source (edge :: acc.get edge.source)).get vertex =
             acc.get vertex := by
           show (acc.toArray.set (edge.source : Nat) (edge :: acc.get edge.source)
             (by simpa using edge.source.isLt))[vertex] = _
-          simp [Array.getElem_set, h2, Vector.get]
+          simp [h2, Vector.get]
         rw [hget]
-        simp [List.filter_cons, h]
+        simp [h]
 
 /-- The outgoing bucket preserves the original filtered occurrence list exactly. -/
 private theorem bucketize_eq {n : Nat} (edges : List (Edge n)) (vertex : Fin n) :
