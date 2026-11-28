@@ -108,7 +108,7 @@ theorem card_boxDoubled (𝒜 ℬ : Finset (Finset α)) :
 theorem boxFamily_eq_image_collapse_boxDoubled (𝒜 ℬ : Finset (Finset α)) :
     𝒜 ○ ℬ = (boxDoubled 𝒜 ℬ).image (fun U => U.image (Sum.elim id id)) := by
   ext U
-  simp only [mem_disjSups, sup_eq_union, mem_image, mem_boxDoubled]
+  simp only [mem_disjSups, mem_image, mem_boxDoubled]
   constructor
   · rintro ⟨S, hS, T, hT, hd, rfl⟩
     exact ⟨dbl S T, ⟨S, hS, T, hT, hd, rfl⟩, image_collapse_dbl S T⟩

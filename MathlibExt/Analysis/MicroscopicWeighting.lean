@@ -173,7 +173,7 @@ private lemma eventually_nonsingular :
     by_cases h : i = j
     · simp [kernel, Matrix.one_apply, h, steps_self]
     · have hn := (steps_bounds h).1
-      simp [kernel, one_apply, h, zero_pow (show steps i j ≠ 0 by omega)]
+      simp [kernel, h, zero_pow (show steps i j ≠ 0 by omega)]
   have hP : P.det ≠ 0 := by
     intro h
     simpa [h, hzero] using eval_det 0

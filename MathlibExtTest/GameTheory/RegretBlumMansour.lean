@@ -39,7 +39,7 @@ theorem t1_stationary : IsStationaryPlay qId pU := by
     refine ⟨?_, ?_⟩
     · intro a
       fin_cases j <;> fin_cases a <;> simp [qId]
-    · fin_cases j <;> simp [qId, Fin.sum_univ_two]
+    · fin_cases j <;> simp [qId]
   · intro t
     rw [isSimplex_iff]
     refine ⟨?_, ?_⟩

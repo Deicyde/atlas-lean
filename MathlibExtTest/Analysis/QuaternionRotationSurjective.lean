@@ -23,7 +23,7 @@ example : ∃ u : unitary ℍ, rotMatrix (u : ℍ) = !![1, 0, 0; 0, -1, 0; 0, 0,
     · rw [Matrix.mem_orthogonalGroup_iff']
       ext a b
       fin_cases a <;> fin_cases b <;>
-        simp [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three]
+        simp [Matrix.mul_apply, Fin.sum_univ_three]
     · simp [Matrix.det_fin_three]
   obtain ⟨u, hu⟩ := unitaryHomSpecialOrthogonalGroup_surjective ⟨_, hmem⟩
   exact ⟨u, Subtype.ext_iff.mp hu⟩

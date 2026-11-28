@@ -574,7 +574,7 @@ theorem orderedProd_none_none : ∀ {k : ℕ} (A : Fin k → Matrix (Option (Fin
     NoReturn (orderedProd A act) ∧
       orderedProd A act none none = ∏ j, if act j then 1 + A j none none else 1
   | 0, A, act, _, _ => by
-    refine ⟨fun c => ?_, ?_⟩ <;> simp [orderedProd_zero, one_apply]
+    refine ⟨fun c => ?_, ?_⟩ <;> simp [orderedProd_zero]
   | k + 1, A, act, _, hA => by
     obtain ⟨ih₁, ih₂⟩ := orderedProd_none_none (fun i : Fin k => A i.castSucc)
       (fun i => act i.castSucc) fun j => hA _

@@ -188,19 +188,19 @@ example : att testUniform testTreated testY0 testY1 = 3 / 2
   have oT0 : observed testTreated testY0 testY1 0 = 3 := by
     have h0c : (0 : Fin 4) ∉ testTreatedᶜ := by simpa using m0
     simp only [observed, Pi.add_apply, Set.indicator_of_mem m0 (f := testY1),
-      Set.indicator_of_notMem h0c (f := testY0), add_zero, zero_add, y10]
+      Set.indicator_of_notMem h0c (f := testY0), add_zero, y10]
   have oT1 : observed testTreated testY0 testY1 1 = 3 := by
     have h1c : (1 : Fin 4) ∉ testTreatedᶜ := by simpa using m1
     simp only [observed, Pi.add_apply, Set.indicator_of_mem m1 (f := testY1),
-      Set.indicator_of_notMem h1c (f := testY0), add_zero, zero_add, y11]
+      Set.indicator_of_notMem h1c (f := testY0), add_zero, y11]
   have oT2 : observed testTreated testY0 testY1 2 = 0 := by
     have h2c : (2 : Fin 4) ∈ testTreatedᶜ := by simpa using m2
     simp only [observed, Pi.add_apply, Set.indicator_of_notMem m2 (f := testY1),
-      Set.indicator_of_mem h2c (f := testY0), add_zero, zero_add, y02]
+      Set.indicator_of_mem h2c (f := testY0), add_zero, y02]
   have oT3 : observed testTreated testY0 testY1 3 = 1 := by
     have h3c : (3 : Fin 4) ∈ testTreatedᶜ := by simpa using m3
     simp only [observed, Pi.add_apply, Set.indicator_of_notMem m3 (f := testY1),
-      Set.indicator_of_mem h3c (f := testY0), add_zero, zero_add, y03]
+      Set.indicator_of_mem h3c (f := testY0), zero_add, y03]
   have intT_sub : ∫ ω, (testY1 ω - testY0 ω) ∂testUniform[|testTreated] = 3 / 2 := by
     have hInt : Integrable (fun ω => testY1 ω - testY0 ω) testUniform[|testTreated] :=
       MeasureTheory.Integrable.of_finite

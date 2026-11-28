@@ -114,7 +114,7 @@ theorem identity_geometric_bound :
       Real.sin (Real.pi / 2 / 2) ^ 2 : ℝ)) : ℂ)) = (1 : ℂ) := by
     rw [hbound_eq]
     simp
-  simp only [hbound_eq, hcast] at hmain
+  simp only [hbound_eq] at hmain
   exact hmain
 
 /-- Equal zero operators have a common kernel vector, so no positive

@@ -123,7 +123,7 @@ private theorem trace_one_bit (k : ℕ) :
   have hcard := card_bitstring k
   have h : Matrix.trace (1 : Matrix (Fin k → ZMod 2) (Fin k → ZMod 2) ℂ)
       = (Fintype.card (Fin k → ZMod 2) : ℂ) := by
-    simp [Matrix.trace, Matrix.diag_apply, Matrix.one_apply]
+    simp [Matrix.trace, Matrix.diag_apply]
   rw [h, hcard]
   norm_cast
 

@@ -61,7 +61,7 @@ example :
         (Matrix.diagonal (fun _ : Fin 1 => (3 : ℝ)))
         (Matrix.diagonal (fun _ : Fin 1 => (5 : ℝ)))
         (Matrix.diagonal (fun _ : Fin 1 => (7 : ℝ))) 0 0 = 67 / 5 := by
-  simp [riccatiStep, Matrix.mul_apply, Fin.sum_univ_one]
+  simp [riccatiStep]
   norm_num
 
 #print axioms posDef_R_add_transpose_mul_mul

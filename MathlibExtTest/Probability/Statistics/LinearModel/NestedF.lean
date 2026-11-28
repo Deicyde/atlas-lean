@@ -29,7 +29,7 @@ def yₙ : Fin 3 → ℝ := ![0, 0, 1]
 theorem hXX : Xₙᵀ * Xₙ = !![3, 3; 3, 5] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Xₙ, Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply,
+    simp [Xₙ, Matrix.mul_apply, Fin.sum_univ_three,
       Matrix.of_apply] <;>
     norm_num
 
@@ -37,7 +37,7 @@ theorem hX0X0 : X₀ₙᵀ * X₀ₙ = !![3] := by
   ext i j
   fin_cases i
   fin_cases j
-  simp [X₀ₙ, Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply,
+  simp [X₀ₙ, Matrix.mul_apply, Fin.sum_univ_three,
     Matrix.of_apply]
   norm_num
 
@@ -122,7 +122,7 @@ theorem hols : olsMatrix Xₙ = !![5/6, 1/3, -1/6; -1/2, 0, 1/2] := by
   rw [olsMatrix_eq, hXX, hinv]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Xₙ, Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply,
+    simp [Xₙ, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.of_apply] <;>
     norm_num
 
@@ -131,7 +131,7 @@ theorem hols0 : olsMatrix X₀ₙ = !![1/3, 1/3, 1/3] := by
   ext i j
   fin_cases i
   fin_cases j <;>
-    simp [X₀ₙ, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply]
+    simp [X₀ₙ, Matrix.mul_apply, Matrix.of_apply]
 
 theorem hβ : olsEstimator Xₙ yₙ = ![-1/6, 1/2] := by
   show olsMatrix Xₙ *ᵥ yₙ = ![-1/6, 1/2]

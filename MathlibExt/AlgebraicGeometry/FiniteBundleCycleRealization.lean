@@ -126,7 +126,7 @@ def cycleProjection (z : G.RelativeGenerator) :
       rw [L.base_eq]
       simp only [affineVector, Category.assoc]
       rw [Over.w (frameMap A S φ (nativeFrameOver A S φ)), S.base_eq]
-      simp only [Category.assoc, Iso.inv_hom_id_assoc]
+      simp only [Iso.inv_hom_id_assoc]
       rw [← Category.assoc (S.total.lift (cycleBase G L z) (sumSection G L z)),
         S.total.lift_over (cycleBase G L z) (sumSection G L z)]
       have h := pullback.condition (f := relativeBase G z) (g := L.projection.left)

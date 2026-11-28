@@ -241,7 +241,7 @@ public def loadingColumn {ι : Type*} (l : ι → ℝ) : Matrix ι (Fin 1) ℝ :
 public theorem loadingColumn_mul_transpose {ι : Type*} (l : ι → ℝ) :
     loadingColumn l * (loadingColumn l)ᵀ = Matrix.vecMulVec l l := by
   ext i j
-  simp [loadingColumn, Matrix.mul_apply, Matrix.transpose_apply,
+  simp [loadingColumn, Matrix.mul_apply,
     Matrix.vecMulVec_apply, Matrix.of_apply]
 
 /-- The observation `X = Λ F + μ + E` of the one-factor loading model is

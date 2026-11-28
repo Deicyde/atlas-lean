@@ -181,20 +181,20 @@ example : (BitVec.ofNat 3 3).monicModulus = X ^ 3 + X + 1 := by
     BitVec.coeff_toPolynomial]
   by_cases h0 : i = 0
   · subst i
-    simp [coeff_add, Polynomial.coeff_X, Polynomial.coeff_one]
+    simp [Polynomial.coeff_X]
   by_cases h1 : i = 1
   · subst i
-    simp [coeff_add, Polynomial.coeff_X, Polynomial.coeff_one]
+    simp [Polynomial.coeff_X, Polynomial.coeff_one]
   by_cases h2 : i = 2
   · subst i
-    simp [coeff_add, Polynomial.coeff_X, Polynomial.coeff_one]
+    simp [Polynomial.coeff_X, Polynomial.coeff_one]
   by_cases h3 : i = 3
   · subst i
-    simp [coeff_add, Polynomial.coeff_X, Polynomial.coeff_one]
+    simp [Polynomial.coeff_X, Polynomial.coeff_one]
   have hi : 3 ≤ i := by omega
   have h1' : 1 ≠ i := Ne.symm h1
   rw [BitVec.getLsbD_of_ge _ _ hi]
-  simp [coeff_add, Polynomial.coeff_X, Polynomial.coeff_one, h0, h1', h3]
+  simp [Polynomial.coeff_X, Polynomial.coeff_one, h0, h1', h3]
 
 example : (BitVec.ofNat 3 3).monicModulus.Monic :=
   BitVec.monicModulus_monic _

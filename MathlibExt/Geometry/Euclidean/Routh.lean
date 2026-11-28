@@ -189,13 +189,13 @@ theorem routh :
     intro s t h
     have h1 : s * u.ofLp 0 + t * v.ofLp 0 = 0 := by
       have h1' := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => El w 0) h
-      simp only [map_add, Pi.add_apply, map_smul, Pi.smul_apply, map_zero,
-        Pi.zero_apply, smul_eq_mul, hElapp] at h1'
+      simp only [
+        hElapp] at h1'
       exact h1'
     have h2 : s * u.ofLp 1 + t * v.ofLp 1 = 0 := by
       have h2' := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => El w 1) h
-      simp only [map_add, Pi.add_apply, map_smul, Pi.smul_apply, map_zero,
-        Pi.zero_apply, smul_eq_mul, hElapp] at h2'
+      simp only [
+        hElapp] at h2'
       exact h2'
     have hdetMne : u.ofLp 0 * v.ofLp 1 - u.ofLp 1 * v.ofLp 0 ≠ 0 := by
       rw [← hdetM, ← hdetf]; exact hdetne
@@ -375,9 +375,9 @@ theorem routh :
       rw [hbi 1]; exact LinearEquiv.apply_symm_apply _ _
     constructor
     · rw [← hElapp, map_add, map_smul, map_smul, e0, e1]
-      simp [Pi.add_apply, Pi.smul_apply, Pi.single_apply]
+      simp [Pi.add_apply, Pi.smul_apply]
     · rw [← hElapp, map_add, map_smul, map_smul, e0, e1]
-      simp [Pi.add_apply, Pi.smul_apply, Pi.single_apply]
+      simp [Pi.add_apply, Pi.smul_apply]
   set Mg : Matrix (Fin 2) (Fin 2) ℝ :=
     !![(q' - p').ofLp 0, (r' - p').ofLp 0;
        (q' - p').ofLp 1, (r' - p').ofLp 1] with hMg

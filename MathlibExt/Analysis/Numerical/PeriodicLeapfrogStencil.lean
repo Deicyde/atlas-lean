@@ -289,7 +289,7 @@ theorem dPlusAdjoint_eq_neg_dMinus {N : ℕ} (h : ℝ) :
   rw [hsum, Finset.sum_congr rfl (fun j _ => by rw [hentry j, hterm j]), ← Finset.sum_mul,
     Finset.sum_sub_distrib, h1, h2]
   show (u (periodicPred k) - u k) * h⁻¹ = -(dMinus h u k)
-  simp only [dMinus, Pi.neg_apply, div_eq_mul_inv]
+  simp only [dMinus, div_eq_mul_inv]
   ring
 
 /-- `-D₋` is a weighted adjoint of `D₊` (summation by parts on the periodic grid). -/

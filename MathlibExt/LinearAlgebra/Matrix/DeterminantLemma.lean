@@ -97,7 +97,7 @@ private theorem det_eq_det_add_sum_updateRow (A : Matrix n n R) (u v : n → R)
           simp [hi]
         · rw [updateRow_ne hj, updateRow_ne hj, updateRow_self]
           by_cases hjS : j ∈ S
-          · simp [hjS, add_apply, vecMulVec_apply]
+          · simp [hjS, vecMulVec_apply]
           · simp [hjS]
     rw [hM, det_updateRow_add, updateRow_eq_self, det_updateRow_smul, hrow, ih,
       Finset.sum_insert hi]

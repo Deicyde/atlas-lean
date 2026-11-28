@@ -126,7 +126,7 @@ private theorem integral_nat_eq_tsum_prob
     have hfi : ∫⁻ ω, ‖(T ω : ℝ)‖ₑ ∂μ < ⊤ := hT_int.2
     rw [show (fun ω => ‖(T ω : ℝ)‖ₑ) = (fun ω => (T ω : ℝ≥0∞)) from ?_] at hfi
     · exact hfi.ne
-    · ext ω; simp [enorm]
+    · ext ω; simp
 
 /-- Rewrite a finite sum `∑_{i < n} f i` as an infinite tsum with indicator weights. -/
 private theorem sum_range_eq_tsum_ite (f : ℕ → ℝ) (n : ℕ) :
@@ -253,7 +253,7 @@ private theorem summability_condition
   have h_rewrite : ∀ n a, ‖(if n < T a then X n a else 0)‖ₑ =
       Set.indicator {ω | n < T ω} (fun ω => ‖X n ω‖ₑ) a := by
     intro n a; simp only [Set.indicator_apply, Set.mem_ofPred_eq]
-    split_ifs with h <;> simp [enorm]
+    split_ifs with h <;> simp
   simp_rw [h_rewrite]
   have hmeas : ∀ n, MeasurableSet {ω : Ω | n < T ω} := fun n => hT_meas measurableSet_Ioi
   simp_rw [lintegral_indicator (hmeas _)]
@@ -264,7 +264,7 @@ private theorem summability_condition
     · exact hX_int.2.ne
     · rw [tsum_measure_gt_eq_lintegral hT_meas]
       have hfi : ∫⁻ ω, ‖(T ω : ℝ)‖ₑ ∂μ < ⊤ := hT_int.2
-      rw [show (fun ω => ‖(T ω : ℝ)‖ₑ) = (fun ω => (T ω : ℝ≥0∞)) from by ext ω; simp [enorm]]
+      rw [show (fun ω => ‖(T ω : ℝ)‖ₑ) = (fun ω => (T ω : ℝ≥0∞)) from by ext ω; simp]
         at hfi
       exact hfi.ne
   exact ne_top_of_le_ne_top hbound_ne_top (ENNReal.tsum_le_tsum key)

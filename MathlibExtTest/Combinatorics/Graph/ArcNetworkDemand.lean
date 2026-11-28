@@ -81,8 +81,7 @@ example :
       rw [hempty, Finset.sum_empty, ite_eq_right hw]
   funext v
   rw [incidenceMatrix_mulVec_edgeVolume_of_demand hwalk hdem]
-  fin_cases v <;> simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons] <;> norm_num [Prod.mk.injEq, Fin.ext_iff]
+  fin_cases v <;> simp only [Fin.sum_univ_three] <;> norm_num [Prod.mk.injEq, Fin.ext_iff]
 
 /-- Rejection: on the network with arcs `0 : 0 → 1`, `1 : 0 → 1`, `2 : 1 → 2` only, the
 pair `(2, 0)` is unreachable, hence unserved by the routes `[0, 2]`, `[1, 2]`, and unit

@@ -255,7 +255,7 @@ theorem survivalProd_eq_law_eosLift_map (q : List Token → PMF (Option Token))
       have hshift : (fun p : List (Option Token) => eosLift q (Option.some a :: p))
           = eosLift (fun p : List Token => q (a :: p)) := by
         funext p
-        simp [eosLift, List.filterMap_cons]
+        simp [eosLift]
       rw [hshift, ih]
       have he0 : eosLift q [] = q [] := rfl
       rw [he0]
@@ -335,7 +335,7 @@ theorem terminatedMass_eq_law_eosLift
       have hshift : (fun p : List (Option Token) => eosLift q (Option.some a :: p))
           = eosLift (fun p : List Token => q (a :: p)) := by
         funext p
-        simp [eosLift, List.filterMap_cons]
+        simp [eosLift]
       rw [hshift, ih]
       have he0 : eosLift q [] = q [] := rfl
       rw [he0]

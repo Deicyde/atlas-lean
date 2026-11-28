@@ -244,13 +244,13 @@ theorem unbiased_mul_eq_one {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     have h_eq : (X *ᵥ β) l = ∑ j', X l j' * β j' := by
       simp [Matrix.mulVec, dotProduct]
     rw [h_eq, hβ]
-    simp [Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ,
+    simp [Pi.single_apply, mul_ite, mul_one, mul_zero, Finset.mem_univ,
       eq_comm]
   simp_rw [h_Xβ] at h_coord
   have h_AX : (A * X) i j = ∑ l, A i l * X l j := by
     simp [Matrix.mul_apply]
   have h_one : (1 : Matrix k k ℝ) i j = β i := by
-    simp [hβ, Pi.single_apply, Matrix.one_apply, eq_comm]
+    simp [hβ, Pi.single_apply, Matrix.one_apply]
   rw [h_AX, h_one]
   exact h_coord
 

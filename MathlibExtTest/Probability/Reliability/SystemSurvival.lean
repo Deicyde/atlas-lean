@@ -36,8 +36,8 @@ noncomputable def boolFair : MeasureTheory.Measure Bool :=
 
 instance : MeasureTheory.IsProbabilityMeasure boolFair := by
   refine ⟨?_⟩
-  simp [boolFair, MeasureTheory.Measure.add_apply,
-    MeasureTheory.Measure.smul_apply, ENNReal.inv_two_add_inv_two]
+  simp [boolFair,
+    ENNReal.inv_two_add_inv_two]
 
 /-- The stated lifetime has survival `1 / 2` at level 1. -/
 example : boolFair.real {ω | (1 : ℝ) < (fun ω : Bool => if ω then 2 else 0) ω}
@@ -47,8 +47,7 @@ example : boolFair.real {ω | (1 : ℝ) < (fun ω : Bool => if ω then 2 else 0)
     ext ω
     cases ω <;> simp
   rw [hset, MeasureTheory.measureReal_def]
-  simp [boolFair, MeasureTheory.Measure.add_apply,
-    MeasureTheory.Measure.smul_apply]
+  simp [boolFair]
 
 /-- Union bound for the stated lifetime family. -/
 example : boolFair.real {ω | ∃ i < 2, (1 : ℝ)
@@ -99,15 +98,15 @@ lemma coordLaw_survival (j : Fin 2) :
     MeasureTheory.Measure.pi_pi, Fin.prod_univ_two]
   by_cases hj : j = 0
   · subst hj
-    simp [boolFair, MeasureTheory.Measure.add_apply,
-      MeasureTheory.Measure.smul_apply, ENNReal.inv_two_add_inv_two]
+    simp [boolFair,
+      ENNReal.inv_two_add_inv_two]
   · have hj1 : j = 1 := by
       fin_cases j
       · simp at hj
       · rfl
     subst hj1
-    simp [boolFair, MeasureTheory.Measure.add_apply,
-      MeasureTheory.Measure.smul_apply, ENNReal.inv_two_add_inv_two]
+    simp [boolFair,
+      ENNReal.inv_two_add_inv_two]
 
 /-- The padded coordinate lifetimes are mutually independent:
 indices `0` and `1` read independent coordinates, and every later
@@ -156,7 +155,7 @@ lemma padLifetime_indepFun :
         · have hi2 : 2 ≤ i := by omega
           have hmem : (0 : ℝ) ∈ A i := hbad i hi hi2
           ext ω
-          simp [padLifetime, h0, h1, hi2, hmem]
+          simp [padLifetime, h0, h1, hmem]
     have hInter : (⋂ i ∈ s, padLifetime i ⁻¹' A i)
         = ⋂ i ∈ s.filter (fun i => i < 2),
           padLifetime i ⁻¹' A i := by
@@ -252,7 +251,7 @@ lemma padLifetime_indepFun :
       have hinter : (⋂ i ∈ ({0} : Finset ℕ), padLifetime i ⁻¹' A i)
           = padLifetime 0 ⁻¹' A 0 := by
         ext ω
-        simp [Set.mem_iInter]
+        simp
       rw [hinter, Finset.prod_singleton]
     · have hfilt : s.filter (fun i => i < 2) = {1} := by
         ext i
@@ -270,7 +269,7 @@ lemma padLifetime_indepFun :
       have hinter : (⋂ i ∈ ({1} : Finset ℕ), padLifetime i ⁻¹' A i)
           = padLifetime 1 ⁻¹' A 1 := by
         ext ω
-        simp [Set.mem_iInter]
+        simp
       rw [hinter, Finset.prod_singleton]
     · have hfilt : s.filter (fun i => i < 2) = ∅ := by
         ext i

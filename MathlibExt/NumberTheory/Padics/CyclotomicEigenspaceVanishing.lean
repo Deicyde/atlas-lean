@@ -1135,7 +1135,7 @@ lemma taylor_prod_X_sub_C (r : Ω) (s : Multiset Ω) :
   rw [taylor_multiset_prod, Multiset.map_map, Multiset.map_map]
   congr 1
   refine Multiset.map_congr rfl fun a _ => ?_
-  simp only [Function.comp_apply, map_sub, taylor_X, taylor_C, C_sub]
+  simp only [Function.comp_apply, map_sub, taylor_X, taylor_C]
   ring
 
 lemma hasseDeriv_map {R S : Type*} [CommSemiring R] [CommSemiring S] (φ : R →+* S) (k : ℕ)

@@ -93,7 +93,7 @@ private theorem lTensor_δ_δ
     induction z using TensorProduct.induction_on with
     | zero => simp
     | add x y hx hy => simp only [add_tmul, map_add, hx, hy]
-    | tmul b n' => simp [ι_apply]
+    | tmul b n' => simp
   simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.rTensor_tmul,
       LinearMap.lTensor_tmul,
     TensorProduct.assoc_tmul, TensorProduct.comm_tmul, TensorProduct.assoc_symm_tmul] at h

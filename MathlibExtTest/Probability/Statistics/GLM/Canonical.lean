@@ -209,7 +209,7 @@ example : logisticCumulant.glmScore unitDispersion X₀ 0 ![1, 0] 0 = ![0, -1 / 
   ext j
   fin_cases j <;>
     simp [CanonicalCumulant.glmScore, logisticCumulant, X₀, glmPredictor_apply, Matrix.mulVec,
-      dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail] <;> norm_num
+      dotProduct, Matrix.vecHead, Matrix.vecTail] <;> norm_num
 
 /-- Logistic instance Hessian, computed by unfolding the generic `glmHessian` and the instance at
 `β = 0`: weights `σ(0)(1 - σ(0)) = 1/4`, so `H = -(1/4) Xᵀ X`. -/
@@ -235,7 +235,7 @@ example : poissonCumulant.glmScore unitDispersion X₀ 0 ![2, 0] 0 = ![0, -1] :=
   ext j
   fin_cases j <;>
     simp [CanonicalCumulant.glmScore, poissonCumulant, X₀, glmPredictor_apply, Matrix.mulVec,
-      dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail]
+      dotProduct, Matrix.vecHead, Matrix.vecTail]
   norm_num
 
 /-- Poisson instance Hessian, computed by unfolding the generic `glmHessian` and the instance at

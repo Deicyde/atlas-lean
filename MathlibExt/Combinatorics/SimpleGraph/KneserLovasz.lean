@@ -233,7 +233,7 @@ private theorem knTop_insert {n : ℕ} (σ : Finset (Finset (Bool × Fin n)))
   classical
   have h : (insert v σ).sup id = id v ⊔ σ.sup id := Finset.sup_insert
   have h2 : id v ⊔ σ.sup id = v ∪ knTop σ := by
-    simp [knTop, Finset.sup_eq_union]
+    simp [knTop]
   unfold knTop
   rw [h]
   exact h2

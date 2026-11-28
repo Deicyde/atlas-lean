@@ -116,7 +116,7 @@ example : spectralRadius ℂ (N.map (algebraMap ℝ ℂ)) ≤ 1 :=
 -- Its eigenvalues `1` and `1/2` are real, but it is not symmetric, so the eigenvalue theorem for
 -- positive semidefinite matrices does not apply to it.
 example : (N - 1).det = 0 ∧ (N - (1 / 2 : ℝ) • 1).det = 0 := by
-  constructor <;> simp [N, det_fin_two, one_apply]
+  constructor <;> simp [N, det_fin_two]
 
 example : ¬ N.IsHermitian := by
   intro h
@@ -136,7 +136,7 @@ example : spectralRadius ℂ (C.map (algebraMap ℝ ℂ)) ≤ 1 :=
 -- roots of `1 + μ + μ²` are nonreal. A generic matrix example, not a statement about any
 -- particular application.
 example (μ : ℝ) : (C - μ • 1).det = 1 - μ ^ 3 := by
-  simp [C, det_fin_three, one_apply]
+  simp [C, det_fin_three]
   ring
 
 example (μ : ℝ) : 1 + μ + μ ^ 2 ≠ 0 := by nlinarith [sq_nonneg (2 * μ + 1)]

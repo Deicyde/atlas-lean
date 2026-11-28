@@ -77,12 +77,12 @@ theorem diffInGroupMeans_observed_eq_att_add_selectionBias {Ω : Type*} [Measura
     intro ω hω
     have hωTc : ω ∉ Tᶜ := by simpa using hω
     simp only [observed, Pi.add_apply, Set.indicator_of_mem hω (f := Y₁),
-      Set.indicator_of_notMem hωTc (f := Y₀), add_zero, zero_add]
+      Set.indicator_of_notMem hωTc (f := Y₀), add_zero]
   have hptTc : ∀ ω ∈ Tᶜ, observed T Y₀ Y₁ ω = Y₀ ω := by
     intro ω hω
     have hωT : ω ∉ T := by simpa using hω
     simp only [observed, Pi.add_apply, Set.indicator_of_notMem hωT (f := Y₁),
-      Set.indicator_of_mem hω (f := Y₀), add_zero, zero_add]
+      Set.indicator_of_mem hω (f := Y₀), zero_add]
   have hsetT : ∫ ω in T, observed T Y₀ Y₁ ω ∂μ = ∫ ω in T, Y₁ ω ∂μ :=
     MeasureTheory.setIntegral_congr_fun (f := _) (g := _) hT hptT
   have hsetTc : ∫ ω in Tᶜ, observed T Y₀ Y₁ ω ∂μ = ∫ ω in Tᶜ, Y₀ ω ∂μ :=

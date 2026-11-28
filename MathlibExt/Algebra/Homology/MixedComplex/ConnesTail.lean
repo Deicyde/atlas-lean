@@ -934,7 +934,7 @@ theorem connesTailNatIso_cell (p q : ℕ) (hpq : p ≤ q) :
     _ = (s.inv ≫ iS) ≫ πj ≫ f ≫ e.hom := by simp only [Category.assoc]
     _ = t.inv ≫ iT := h
     _ = s.inv ≫ (s.hom ≫ t.inv ≫ iT) := by
-      simp only [Category.assoc, Iso.inv_hom_id_assoc]
+      simp only [Iso.inv_hom_id_assoc]
 
 /-- The tail isomorphism expressed in integer chain degrees. -/
 def connesTailIso :
@@ -1214,7 +1214,7 @@ theorem connesBoundaryLiftX₂_d (n : ℕ) :
       rw [M.connesSummandι_d_zero_degree 0 1 2 1 rfl rfl rfl]
   | succ n =>
       rw [M.connesSummandι_d 0 n (n + 2) (n + 3) (n + 2) rfl (by omega) (Nat.zero_add _)]
-      simp only [Preadditive.comp_add, Category.assoc,
+      simp only [Preadditive.comp_add,
         HomologicalComplex.iCycles_d_assoc, zero_comp, add_zero]
 
 /-- The image of the middle lift in the original column-zero cokernel. -/

@@ -317,12 +317,12 @@ noncomputable def c0PairingLin (a : lp (fun _ : ι => 𝕜) 1) : c0 𝕜 ι →�
   map_add' x y := by
     rw [← Summable.tsum_add (summable_c0Pairing a x) (summable_c0Pairing a y)]
     refine tsum_congr fun i => ?_
-    simp [ZeroAtInftyContinuousMap.coe_add, mul_add]
+    simp [mul_add]
   map_smul' c x := by
     simp only [RingHom.id_apply, smul_eq_mul]
     rw [← tsum_mul_left]
     refine tsum_congr fun i => ?_
-    simp [ZeroAtInftyContinuousMap.coe_smul, Pi.smul_apply, smul_eq_mul]
+    simp [smul_eq_mul]
     ring
 
 /-- **Value of the functional of an $\ell^1$ sequence on $c_0$.** Let $\mathbb{K}$ be

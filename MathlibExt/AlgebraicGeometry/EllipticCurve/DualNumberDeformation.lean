@@ -79,10 +79,10 @@ public theorem exists_ne_zero_forall_equation_dualNumber_iff
       rw [WeierstrassCurve.Affine.equation_iff', hiff]
       simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
         WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, TrivSqZeroExt.algebraMap_eq_inl,
-        TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_sub, TrivSqZeroExt.fst_mul, TrivSqZeroExt.fst_pow,
+        TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_sub, TrivSqZeroExt.fst_mul,
         TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_sub, TrivSqZeroExt.snd_mul, TrivSqZeroExt.fst_inl,
-        TrivSqZeroExt.snd_inl, smul_eq_mul, op_smul_eq_mul, pow_succ, pow_zero, one_mul, mul_zero,
-        zero_mul, add_zero, zero_add]
+        TrivSqZeroExt.snd_inl, smul_eq_mul, op_smul_eq_mul, pow_succ, pow_zero, one_mul,
+        zero_mul, add_zero]
       constructor
       · rintro ⟨-, h2⟩; linear_combination h2
       · intro h2

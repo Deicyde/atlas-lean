@@ -278,7 +278,7 @@ omit C in theorem action_smul (X Y : SmoothObject) (n : ℤ) (a : Correspondence
     action D @P S X Y n (r • a) = r • action D @P S X Y n a := by
   ext x
   simp only [action, LinearMap.comp_apply, LinearMap.smul_apply]
-  simp [BettiRealization.cupRight, BettiRealization.cup, map_smul, Linear.smul_comp]
+  simp [BettiRealization.cupRight, BettiRealization.cup, map_smul]
 
 instance bettiFunctorLinear (n : ℤ) : (bettiFunctor D @P S n).Linear ℚ where
   map_smul {X Y} a r := by

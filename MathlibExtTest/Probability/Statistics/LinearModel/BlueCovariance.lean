@@ -56,15 +56,14 @@ theorem ols_X₀ : olsMatrix X₀ = !![1 / 3, 1 / 3, 1 / 3] := by
   fin_cases i <;> fin_cases j
   · show ((!![1/3] : Matrix (Fin 1) (Fin 1) ℝ) * X₀ᵀ) 0 0 = !![1/3,1/3,1/3] 0 0
     simp only [X₀, Matrix.mul_apply, Fin.sum_univ_one, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
       Matrix.transpose_apply, Matrix.of_apply, mul_one]
   · show ((!![1/3] : Matrix (Fin 1) (Fin 1) ℝ) * X₀ᵀ) 0 1 = !![1/3,1/3,1/3] 0 1
     simp only [X₀, Matrix.mul_apply, Fin.sum_univ_one, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
+      Matrix.cons_val_one,
       Matrix.transpose_apply, Matrix.of_apply, mul_one]
   · show ((!![1/3] : Matrix (Fin 1) (Fin 1) ℝ) * X₀ᵀ) 0 2 = !![1/3,1/3,1/3] 0 2
     simp only [X₀, Matrix.mul_apply, Fin.sum_univ_one, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
+      Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons,
       Matrix.transpose_apply, Matrix.of_apply, mul_one]
 
 theorem diff_eq : A₀ * A₀ᵀ - olsMatrix X₀ * (olsMatrix X₀)ᵀ

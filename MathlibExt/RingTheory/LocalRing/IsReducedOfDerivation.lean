@@ -96,7 +96,7 @@ private theorem derivation_aeval {k : Type*} [Field k] {A : Type*} [CommRing A]
     (F : MvPolynomial (Fin n) k) :
     D (aeval x F) = ∑ j, aeval x (pderiv j F) * D (x j) := by
   induction F using MvPolynomial.induction_on with
-  | C c => simp [pderiv_C]
+  | C c => simp
   | add p q hp hq =>
     simp only [map_add, hp, hq, add_mul, Finset.sum_add_distrib]
   | mul_X p j hp =>
@@ -107,7 +107,7 @@ private theorem derivation_aeval {k : Type*} [Field k] {A : Type*} [CommRing A]
     · rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by ring
     · rw [Finset.sum_eq_single j]
-      · simp [pderiv_X_self]
+      · simp
       · intro i _ hij
         simp [pderiv_X_of_ne (Ne.symm hij)]
       · simp

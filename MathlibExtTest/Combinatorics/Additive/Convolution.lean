@@ -61,4 +61,4 @@ example : ∑ k ∈ Finset.range (1 + 1),
     (by intro i hi; simp [show i ≠ 0 by omega])
     (by intro j hj; simp [show j ≠ 0 by omega])
   rw [h]
-  simp [Finset.sum_range_succ]
+  simp

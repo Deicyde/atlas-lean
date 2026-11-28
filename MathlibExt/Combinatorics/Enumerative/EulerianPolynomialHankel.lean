@@ -157,7 +157,7 @@ private theorem ehd_eulerStep_coeff_succ (m k : ℕ) (A : Polynomial ℤ) :
       Polynomial.X * (Polynomial.X * Polynomial.derivative A) by ring]
   cases k with
   | zero =>
-      simp [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_derivative]
+      simp [Polynomial.coeff_derivative]
       ring
   | succ k =>
       simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_sub,
@@ -173,7 +173,7 @@ private theorem ehd_eulerStep_coeff_zero (m : ℕ) (A : Polynomial ℤ) :
   rw [show Polynomial.X * (1 - Polynomial.X) * Polynomial.derivative A =
     Polynomial.X * Polynomial.derivative A -
       Polynomial.X * (Polynomial.X * Polynomial.derivative A) by ring]
-  simp [Polynomial.coeff_add, Polynomial.coeff_sub]
+  simp
 
 private theorem ehd_poly_succ (m : ℕ) :
     ehd_poly (m + 1) = (1 + Polynomial.C (m : ℤ) * Polynomial.X) * ehd_poly m +

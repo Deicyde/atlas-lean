@@ -102,7 +102,7 @@ example :
       norm_num
   · intro h
     have h00 := congrFun (congrFun h 0) 0
-    simp [gridProd, List.range_succ, List.map_append, List.prod_append, Matrix.mul_apply,
+    simp [gridProd, List.range_succ, Matrix.mul_apply,
       Fin.sum_univ_two] at h00
 
 /-- A non-grid-aligned horizon: constant `A = !![2, 0; 0, 0]`, `t = 5 / 4`, `M = 2` gives

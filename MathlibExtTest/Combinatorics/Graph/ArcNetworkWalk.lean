@@ -133,7 +133,7 @@ example :
       IsArcWalk (![0, 0, 1, 2] : Fin 4 → Fin 3) (![1, 1, 2, 0] : Fin 4 → Fin 3) 0 2
         ((![([0, 2] : List (Fin 4)), [1, 2]]) p) := by
     rw [Fin.forall_fin_two]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     constructor <;>
       · refine ⟨by simp, ?_, ?_, ?_⟩
         · intro e he

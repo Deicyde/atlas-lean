@@ -42,7 +42,7 @@ public theorem coeff_partitionPolynomial {n : ℕ} (lam : Nat.Partition n) (j : 
     induction t using Multiset.induction with
     | empty => simp
     | cons b t ih =>
-      simp [Multiset.map_cons, Multiset.sum_cons, Polynomial.coeff_add,
+      simp [Multiset.map_cons, Multiset.sum_cons,
         Polynomial.coeff_X_pow, Multiset.count_cons, ih, add_comm]
   simpa [partitionPolynomial] using key lam.parts
 

@@ -53,7 +53,7 @@ private theorem tied_other_bids :
   · rintro ⟨i, hi, rfl⟩
     fin_cases i
     · exact absurd rfl hi.1
-    · simp [Matrix.cons_val_one, Matrix.head_cons]
+    · simp [Matrix.cons_val_one]
     · simp [Matrix.cons_val_two, Matrix.head_cons]
   · rintro (rfl | rfl)
     · exact ⟨1, by norm_num, by norm_num [Matrix.cons_val_one, Matrix.head_cons]⟩

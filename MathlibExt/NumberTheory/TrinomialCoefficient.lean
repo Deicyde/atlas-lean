@@ -48,7 +48,7 @@ theorem trinomialCoefficient_zero_zero : trinomialCoefficient 0 0 = 1 := by
 /-- The trinomial coefficient `T(1, 1)` is `1`. -/
 theorem trinomialCoefficient_one_one : trinomialCoefficient 1 1 = 1 := by
   unfold trinomialCoefficient
-  simp [pow_one, Polynomial.coeff_add, Polynomial.coeff_one, Polynomial.coeff_X,
+  simp [pow_one, Polynomial.coeff_one, Polynomial.coeff_X,
     Polynomial.coeff_X_pow]
 
 /-- **Absorption identity for trinomial coefficients.** Write $\binom{n}{k}_2$ for the

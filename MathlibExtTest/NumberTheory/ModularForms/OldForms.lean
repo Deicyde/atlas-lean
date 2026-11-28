@@ -89,7 +89,7 @@ example : CuspForm.rescaleLin (M := 2) (d := 2) (by norm_num) 12 discrGamma0One 
     have hq2 : Function.Periodic.qParam 1 ((ModularForm.heckeDiagMatrix 2 • τ : ℍ) : ℂ)
         = (Function.Periodic.qParam 1 (τ : ℂ)) ^ 2 := by
       rw [ModularForm.coe_heckeDiagMatrix_smul (show (2 : ℕ) ≠ 0 by norm_num)]
-      simp only [Function.Periodic.qParam, Nat.cast_ofNat, div_one, pow_two,
+      simp only [Function.Periodic.qParam, Nat.cast_ofNat, pow_two,
         ← Complex.exp_add]
       congr 1
       ring

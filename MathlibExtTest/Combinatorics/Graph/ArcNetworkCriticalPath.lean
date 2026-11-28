@@ -101,7 +101,7 @@ example : ∃ τ : Fin 2 → ℕ,
         exact absurd (h2.1 b (by simp)) (by decide : (1 : Fin 2) ≠ 0)
   have h1 : τ 1 = 7 := by
     rw [← hsum]
-    simp [List.map_const, List.sum_replicate, hlen]
+    simp [hlen]
   exact ⟨τ, hτ, hτ0, h1, fun τ' hτ' => by simpa using hτ'.add_sum_map_le oneArcWalk⟩
 
 /-- The closed-walk premise cannot be dropped: the one-event loop of duration `1` admits no

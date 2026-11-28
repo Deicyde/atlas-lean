@@ -62,7 +62,7 @@ public theorem chain_cov (b ψ₁ ψ₂ : ℝ) :
   rw [chain_inv]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.transpose_apply,
+    simp [Matrix.mul_apply,
       Matrix.vecMul_apply_eq_sum]
   all_goals ring
 

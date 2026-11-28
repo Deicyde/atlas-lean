@@ -66,7 +66,7 @@ private lemma mszGol_coeff (lam : ℕ) (P : Polynomial ℝ) (j : ℕ) (hj : j �
     by_cases hjj : j = j'
     · subst hjj
       simp [hj]
-    · simp [hjj, hj, Ne.symm hjj]
+    · simp [hjj, hj]
 
 private lemma msz_X_mul_deriv_X_pow (n : ℕ) :
     (Polynomial.X : Polynomial ℝ) * Polynomial.derivative (Polynomial.X ^ n) =

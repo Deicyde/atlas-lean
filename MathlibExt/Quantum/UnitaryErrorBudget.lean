@@ -157,10 +157,10 @@ private theorem norm_circuitProd_sub_le {R : Type*} [NormedRing R] {T : ℕ}
     · subst hT
       have hu0 : circuitProd u = u 0 := by
         simp [circuitProd, List.ofFn_succ, List.ofFn_zero, List.reverse_cons,
-          List.reverse_nil, List.prod_append, List.prod_cons, List.prod_nil]
+          List.reverse_nil, List.prod_cons, List.prod_nil]
       have hv0 : circuitProd v = v 0 := by
         simp [circuitProd, List.ofFn_succ, List.ofFn_zero, List.reverse_cons,
-          List.reverse_nil, List.prod_append, List.prod_cons, List.prod_nil]
+          List.reverse_nil, List.prod_cons, List.prod_nil]
       rw [hu0, hv0, Fin.sum_univ_succ]
       exact le_add_of_nonneg_right
         (Finset.sum_nonneg fun i _ => norm_nonneg _)

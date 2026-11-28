@@ -334,7 +334,7 @@ private theorem span_norm_tmul_eq_maximalIdeal {A B : Type*} [CommRing A] [CommR
   let Φ : L ⊗[A] B →ₐ[L] K :=
     Algebra.TensorProduct.lift (Algebra.ofId L K) χₐ fun _ _ => mul_comm _ _
   have hΦ : ∀ (l : L) (b : B), Φ (l ⊗ₜ b) = θ l * χ b := fun l b => by
-    simp only [Φ, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
+    simp only [Φ]
     rfl
   have hΦsurj : Function.Surjective Φ.toLinearMap := fun k => by
     obtain ⟨l, hl⟩ := hθsurj k

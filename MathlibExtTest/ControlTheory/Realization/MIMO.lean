@@ -17,14 +17,14 @@ open Polynomial Matrix ControlTheory
 -- theorem applies to it.
 example : RatMatrix.IsProper (0 : Matrix (Fin 2) (Fin 2) (RatFunc ℝ)) := by
   intro i j
-  simp [RatMatrix.IsProper]
+  simp
 
 example : ∃ (D : Matrix (Fin 2) (Fin 2) ℝ) (N : Matrix (Fin 2) (Fin 2) ℝ[X])
     (d : ℝ[X]), d.Monic ∧ (∀ i j, (N i j).degree < d.degree) ∧
       ∀ i j, (0 : Matrix (Fin 2) (Fin 2) (RatFunc ℝ)) i j =
         algebraMap ℝ (RatFunc ℝ) (D i j)
           + algebraMap ℝ[X] (RatFunc ℝ) (N i j) / algebraMap ℝ[X] (RatFunc ℝ) d :=
-  RatMatrix.exists_commonDenom 0 (by intro i j; simp [RatMatrix.IsProper])
+  RatMatrix.exists_commonDenom 0 (by intro i j; simp)
 
 -- A constant matrix is proper, and the theorem applies to it.
 example (c : ℝ) :

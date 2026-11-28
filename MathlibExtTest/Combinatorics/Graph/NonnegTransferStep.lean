@@ -75,8 +75,7 @@ example : (0 : ℝ) >
         (![0] : Fin 1 → Fin 2) ![1]).mulVec ![15]
       + ![0, 0] - ![0, 0] : Fin 2 → ℝ) 0 := by
   simp only [Pi.add_apply, Pi.sub_apply, incidence_mulVec,
-    Finset.sum_filter, Fin.sum_univ_two, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.head_cons]
+    Finset.sum_filter, Matrix.cons_val_zero]
   norm_num
 
 #print axioms

@@ -545,15 +545,15 @@ theorem t4_bordaP :
   · rw [bordaScore_unfold, Fin.sum_univ_five,
       bordaP_zero, bordaP_one, bordaP_two, bordaP_three, bordaP_four]
     simp [Finset.card_filter, Fin.sum_univ_three, ballot012_lt, ballot102_lt,
-      ballot120_lt, -Finset.sum_boole]
+      -Finset.sum_boole]
   · rw [bordaScore_unfold, Fin.sum_univ_five,
       bordaP_zero, bordaP_one, bordaP_two, bordaP_three, bordaP_four]
     simp [Finset.card_filter, Fin.sum_univ_three, ballot012_lt, ballot102_lt,
-      ballot120_lt, -Finset.sum_boole]
+      -Finset.sum_boole]
   · rw [bordaScore_unfold, Fin.sum_univ_five,
       bordaP_zero, bordaP_one, bordaP_two, bordaP_three, bordaP_four]
     simp [Finset.card_filter, Fin.sum_univ_three, ballot012_lt, ballot102_lt,
-      ballot120_lt, -Finset.sum_boole]
+      -Finset.sum_boole]
 
 /-- Recomputed Borda values for `bordaQ` (T4). -/
 theorem t4_bordaQ :
@@ -561,15 +561,15 @@ theorem t4_bordaQ :
   refine ⟨?_, ?_, ?_⟩
   · rw [bordaScore_unfold, Fin.sum_univ_five,
       bordaQ_zero, bordaQ_one, bordaQ_two, bordaQ_three, bordaQ_four]
-    simp [Finset.card_filter, Fin.sum_univ_three, ballot012_lt, ballot102_lt,
+    simp [Finset.card_filter, Fin.sum_univ_three, ballot012_lt,
       ballot120_lt, -Finset.sum_boole]
   · rw [bordaScore_unfold, Fin.sum_univ_five,
       bordaQ_zero, bordaQ_one, bordaQ_two, bordaQ_three, bordaQ_four]
-    simp [Finset.card_filter, Fin.sum_univ_three, ballot012_lt, ballot102_lt,
+    simp [Finset.card_filter, Fin.sum_univ_three, ballot012_lt,
       ballot120_lt, -Finset.sum_boole]
   · rw [bordaScore_unfold, Fin.sum_univ_five,
       bordaQ_zero, bordaQ_one, bordaQ_two, bordaQ_three, bordaQ_four]
-    simp [Finset.card_filter, Fin.sum_univ_three, ballot012_lt, ballot102_lt,
+    simp [Finset.card_filter, Fin.sum_univ_three, ballot012_lt,
       ballot120_lt, -Finset.sum_boole]
 
 /-- Voterwise agreement, rechecked (T4). -/

@@ -266,7 +266,7 @@ private noncomputable def noncommutingDerivations (i : Fin 2) :
     (Polynomial.X : Polynomial ℚ) • (Polynomial.derivative' (R := ℚ))
 
 example : noncommutingDerivations 0 (noncommutingDerivations 1 Polynomial.X) = 1 := by
-  simp [noncommutingDerivations, Derivation.smul_apply, Polynomial.derivative'_apply,
+  simp [noncommutingDerivations, Polynomial.derivative'_apply,
     smul_eq_mul]
 
 example : noncommutingDerivations 1 (noncommutingDerivations 0 Polynomial.X) = 0 := by

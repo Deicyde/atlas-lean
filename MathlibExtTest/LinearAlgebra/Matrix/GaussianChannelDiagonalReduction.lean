@@ -31,7 +31,7 @@ example :
   simp only [detRatio, Matrix.det_fin_two, Matrix.det_one, div_one, Matrix.add_apply,
     Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply, Matrix.one_apply_eq,
     Matrix.one_apply_ne h01, Matrix.one_apply_ne h10, Matrix.of_apply,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.head_cons]
+    Matrix.cons_val_zero, Matrix.cons_val_one]
   norm_num
 
 /-- Channel `diag(1, 2)`, `R = 1` (`λ = (1, 4)`, basis `V = 1`), off-diagonal
@@ -45,7 +45,7 @@ example :
   simp only [detRatio, Matrix.det_fin_two, Matrix.det_one, div_one, Fin.prod_univ_two,
     Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply,
     Matrix.one_apply_eq, Matrix.one_apply_ne h01, Matrix.one_apply_ne h10, Matrix.of_apply,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ, Matrix.head_cons]
+    Matrix.cons_val_zero, Matrix.cons_val_one]
   norm_num
 
 /-- Violated premise: the symmetric but indefinite
@@ -65,7 +65,7 @@ example :
     Matrix.one_apply_eq, Matrix.one_apply_ne h01, Matrix.one_apply_ne h02,
     Matrix.one_apply_ne h10, Matrix.one_apply_ne h12, Matrix.one_apply_ne h20,
     Matrix.one_apply_ne h21, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.cons_val_succ, Matrix.head_cons, Matrix.tail_cons]
+    Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   norm_num
 
 

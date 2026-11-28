@@ -141,6 +141,6 @@ theorem coefficientSourceMap_projection (A : CommAlgCat.{u} B.ring) :
       represented.map (Spec.map (coefficientRingMap D B A)) ≫
         represented.map (eqToHom B.scheme_eq.symm) ≫ represented.map (eqToHom B.scheme_eq) =
     familyProjection D (coefficientFamily D B A).test ≫ represented.map (Spec.map (coefficientRingMap D B A))
-  simp only [Category.assoc, hi, Category.comp_id]
+  simp only [hi, Category.comp_id]
 
 end MathlibExt.AlgebraicGeometry.ProperGeometricCoefficientFamilies

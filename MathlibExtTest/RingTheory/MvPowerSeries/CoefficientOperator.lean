@@ -122,7 +122,7 @@ private noncomputable def polynomialDerivations (i : Fin 2) :
 
 -- These two coefficient derivations do not commute.
 example : polynomialDerivations 0 (polynomialDerivations 1 Polynomial.X) = 1 := by
-  simp [polynomialDerivations, Derivation.smul_apply, Polynomial.derivative'_apply,
+  simp [polynomialDerivations, Polynomial.derivative'_apply,
     smul_eq_mul]
 
 example : polynomialDerivations 1 (polynomialDerivations 0 Polynomial.X) = 0 := by

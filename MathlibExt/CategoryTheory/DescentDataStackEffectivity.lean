@@ -339,7 +339,7 @@ theorem pullHom_gluedHom ⦃Y₀' Y₀ : C⦄ (g : Y₀' ⟶ Y₀) (q₀ : Y₀ 
   try dsimp only [restr, toDescentData_obj, ofObj_obj, pullFunctor_obj, pullFunctorObj_obj,
       Cat.Hom.comp_toFunctor,
     Functor.comp_obj]
-  simp only [Functor.map_comp, Category.assoc]
+  simp only [Functor.map_comp]
   have e1 := map_map_eq F g.op.toLoc (pullback.snd f q₀').op.toLoc (pullback.snd f q₀'
       ≫ g).op.toLoc rfl
     (gluedHom F P hP hf u D L hL ψ q₀ f₁ f₂ hf₁ hf₂)
@@ -632,7 +632,7 @@ lemma map_compareIso_hom (i : ι) :
         = (Ψloc i).hom.hom () := by
   have := congrArg (fun χ => DescentData.Hom.hom χ i) (hX.map_preimage (compareDescentDataIso F u D
       L₀ Ψloc hΨ).hom)
-  simp only [compareIso, Functor.FullyFaithful.preimageIso_hom, toDescentData_map_hom,
+  simp only [toDescentData_map_hom,
       compareDescentDataIso,
     isoMk_hom_hom, objIso_hom] at this
   exact this

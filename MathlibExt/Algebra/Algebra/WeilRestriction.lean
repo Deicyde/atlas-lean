@@ -265,7 +265,7 @@ private theorem weilCoords_apply_weilGen (f : WeilRes β H →ₐ[A] T) :
       aeval (fun p : H × ι => f (weilGen β p.1 p.2)) := by
     apply MvPolynomial.algHom_ext
     intro p
-    simp only [AlgHom.comp_apply, aeval_X]
+    simp only [aeval_X]
     rfl
   have hr0 : (Ideal.Quotient.mkₐ A (weilRelIdeal β H) :
       MvPolynomial (H × ι) A →ₐ[A] WeilRes β H) r = 0 :=

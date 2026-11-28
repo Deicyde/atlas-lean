@@ -206,8 +206,8 @@ operator is `B * A`. -/
 theorem circuitProd_pair (A B : Matrix (Fin 2) (Fin 2) ℂ) :
     circuitProd ![A, B] = B * A := by
   simp [circuitProd, List.ofFn_succ, List.ofFn_zero, List.reverse_cons,
-    List.reverse_nil, List.prod_append, List.prod_cons, List.prod_nil,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Fin.succ_zero_eq_one]
+    List.reverse_nil, List.prod_cons, List.prod_nil,
+    Matrix.cons_val_zero]
 
 /-- `X * H` puts the negated entry at `(0, 1)`. -/
 theorem pauliX_mul_hadamard :
@@ -285,7 +285,7 @@ theorem one_inner_eq :
         (EuclideanSpace.single (0 : Fin 2) (1 : ℂ))⟫_ℂ =
       1 := by
   simp [star_one, one_mul, mul_one, inner_single_zero_toEuclideanCLM,
-    Matrix.diagonal_apply, Matrix.cons_val_zero]
+    Matrix.cons_val_zero]
 
 /-- The Hadamard quadratic-form change is the nonzero value `-1/2`, so the
 bound below is not vacuous. -/
@@ -350,7 +350,7 @@ theorem circuit_identity_inner_eq :
   have hc1 : circuitProd ![1, 1] = (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
     rw [circuitProd_pair, mul_one]
   simp [hc1, star_one, one_mul, mul_one, inner_single_zero_toEuclideanCLM,
-    Matrix.diagonal_apply, Matrix.cons_val_zero]
+    Matrix.cons_val_zero]
 
 /-- The two-gate circuit change is the nonzero value `-1/2`. -/
 theorem circuit_inner_sub :

@@ -29,6 +29,6 @@ example : {x : EuclideanSpace ℝ (Fin 2) |
   apply line_set_eq_range _ _ _ 3
   · simp
   · simp
-  · simp [EuclideanSpace.inner_single_left, EuclideanSpace.inner_single_right]
+  · simp [EuclideanSpace.inner_single_right]
 
 end MathlibExtTest.Analysis.IntegralGeometry.RadonLineAgreement

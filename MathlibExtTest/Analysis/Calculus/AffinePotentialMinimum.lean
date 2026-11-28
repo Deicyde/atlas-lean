@@ -26,6 +26,6 @@ example : (0 : ℝ) * ‖(1 : ℝ)‖ ^ 2 / 2
     ≤ (fun _ : ℝ => (0 : ℝ)) (0 + 1) - (fun _ : ℝ => (0 : ℝ)) 0 :=
   affine_potential_minimum_bound (⊤ : Submodule ℝ ℝ)
     («Π» := fun _ : ℝ => 0) (x0 := 0) (h := 1) (α := 0) (by simp)
-    (by intro v _; simp [fderiv_const])
+    (by intro v _; simp)
     (by intro t _; exact contDiff_const.contDiffAt)
-    (by intro t _; simp [fderiv_const])
+    (by intro t _; simp)

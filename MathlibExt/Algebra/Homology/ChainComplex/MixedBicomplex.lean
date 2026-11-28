@@ -80,7 +80,7 @@ theorem mixedColumn_d_eq (p n m q q' : ℕ) (hn : n + p = q) (hm : m + p = q') :
     (K.extend (c' := ComplexShape.down ℕ) (ComplexShape.embeddingDown'Add (1 : ℕ) p)).d q q' = _
   rw [K.extend_d_eq (c' := ComplexShape.down ℕ)
     (ComplexShape.embeddingDown'Add (1 : ℕ) p) hn hm]
-  simp only [mixedColumnIso, Category.assoc, Linear.units_smul_comp,
+  simp only [mixedColumnIso, Linear.units_smul_comp,
     Linear.comp_units_smul]
 
 /-- The mixed column zero recovers the original complex through its native coordinates. -/

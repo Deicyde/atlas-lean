@@ -281,7 +281,7 @@ private theorem integrable_bernoulliNullLR_prod
       rw [hB]
       exact le_trans (le_add_of_nonneg_right (norm_nonneg _)) (le_add_of_nonneg_right zero_le_one)
     · by_cases h0 : X i ω = 0
-      · simp only [h, h0, bernoulliLik]
+      · simp only [h0, bernoulliLik]
         rw [hB]
         exact le_trans (le_add_of_nonneg_left (norm_nonneg _))
           (le_add_of_nonneg_right zero_le_one)

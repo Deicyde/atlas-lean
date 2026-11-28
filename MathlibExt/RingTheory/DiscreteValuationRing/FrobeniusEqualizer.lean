@@ -255,7 +255,7 @@ private theorem F3a_core
         · show Fr v' = v'
           apply hdivFr Fr
           rw [mul_comm, hv', map_sub, show Fr v = v from hv, Fr.commutes]
-        · simp [Fin.sum_univ_one, ← hπ']; rw [mul_comm, hv']; ring) x hx
+        · simp [← hπ']; rw [mul_comm, hv']; ring) x hx
       exact ⟨a 0, by simpa [Fin.sum_univ_one] using ha⟩
     · rintro ⟨a, rfl⟩; exact Fr.commutes a
 
@@ -451,7 +451,7 @@ private theorem F3a_core
       rw [memO2] at hmem ⊢
       have := hdivFr (Fr.trans Fr) v' (by simpa [AlgEquiv.trans_apply] using hmem)
       simpa [AlgEquiv.trans_apply] using this
-    · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, ←
+    · simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, ←
       hπ', mul_one]
       linear_combination (-1 : Onr) * hv''
   have hspan : ∀ v : Onr, v ∈ O2 → ∃ a b : 𝒪, v = algebraMap 𝒪 Onr a + algebraMap 𝒪 Onr b * ζ := by

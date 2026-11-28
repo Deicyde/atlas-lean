@@ -93,6 +93,6 @@ public theorem commute_iff_exists_eq_smul_one_add_smul
         linear_combination -eI
       · field_simp
   · rintro ⟨c, e, rfl⟩
-    simp [add_mul, mul_add, smul_mul_assoc, mul_smul_comm]
+    simp [add_mul, mul_add]
 
 end QuaternionAlgebra

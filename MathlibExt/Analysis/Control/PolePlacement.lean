@@ -84,7 +84,7 @@ private theorem mem_krylov_succ (F : Module.End 𝕜 V) (b : V) {j : ℕ} {x : V
 private theorem aeval_monic_form_apply (F : Module.End 𝕜 V) (n : ℕ) (c : ℕ → 𝕜) (x : V) :
     aeval F (X ^ n + ∑ i ∈ Finset.range n, C (c i) * X ^ i) x =
       (F ^ n) x + ∑ i ∈ Finset.range n, c i • (F ^ i) x := by
-  simp [map_sum, LinearMap.sum_apply, Module.End.mul_apply]
+  simp [map_sum, LinearMap.sum_apply]
 
 /-- **Pole placement for single-input systems** (Wonham 1967; Coron, *Control and
 Nonlinearity*, AMS 2007, Theorem 10.1 with `m = 1`; Sontag, *Mathematical Control Theory*,

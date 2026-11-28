@@ -102,20 +102,20 @@ theorem exists_forall_apply_eq_mul_dotProduct_mulVec_of_forall_apply_mulVec_eq
     have h := key !![(0 : k), 0; 0, 1] ![0, 1] w
     rw [hadj11, hA11v, hA00v, hv1 ((μ.mulVec w) 0), Matrix.mulVec_smul,
       map_smul, smul_eq_mul] at h
-    simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero] at h
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at h
     exact h
   have hE5 : ∀ w, b ![1, 0] w = -(μ.mulVec w) 1 * β := by
     intro w
     have h := key !![(0 : k), 1; 0, 0] ![0, 1] w
     rw [hadj01, hA01v, hA01nv, hv1 (-(μ.mulVec w) 1), Matrix.mulVec_smul,
       map_smul, smul_eq_mul] at h
-    simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero] at h
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero] at h
     exact h
   have hαβ : α = -β := by
     have h3 := hE3 (μ⁻¹.mulVec ![0, 1])
     have h5 := hE5 (μ⁻¹.mulVec ![0, 1])
     rw [hμinv] at h3 h5
-    simp only [Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_zero,
+    simp only [Matrix.cons_val_one, Matrix.cons_val_zero,
       one_mul, neg_mul] at h3 h5
     rw [← h3, h5]
   have hbv : ∀ x y : Fin 2 → k,
@@ -135,6 +135,6 @@ theorem exists_forall_apply_eq_mul_dotProduct_mulVec_of_forall_apply_mulVec_eq
   refine ⟨α, fun v w => ?_⟩
   rw [hbv v w, hE3, hE4, hJ]
   simp only [dotProduct, Fin.sum_univ_two, Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.head_cons]
+    Matrix.cons_val_one]
   rw [hαβ]
   ring

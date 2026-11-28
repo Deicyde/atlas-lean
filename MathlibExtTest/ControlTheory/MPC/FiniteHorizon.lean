@@ -156,7 +156,7 @@ example : Feasible (fun x u : ℝ => x + u) (0 + 0) (Set.Icc (-1) 1)
 -- `x₁ = 1` reaches `3` and then `3 + 37 = 40`.
 example : shiftAppend (fun x u : ℤ => x + u) 0
     (fun k => if k.val = 0 then 1 else 2) (fun x => 10 * x + 7) (0 : Fin 2) = 2 := by
-  simp [shiftAppend, traj]
+  simp [shiftAppend]
 
 example : shiftAppend (fun x u : ℤ => x + u) 0
     (fun k => if k.val = 0 then 1 else 2) (fun x => 10 * x + 7) (1 : Fin 2) = 37 := by

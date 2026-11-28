@@ -126,7 +126,7 @@ theorem map_arnoldiVec_mem_span (T : E →ₗ[𝕜] E) (r : E) {j : Fin k} (hj :
   · have := Set.mem_Iic.1 hl
     simp only [Set.mem_Iic, Fin.mk_le_mk]
     exact Nat.succ_le_succ (Fin.le_iff_val_le_val.1 this)
-  · simp [krylovVec, pow_succ', Module.End.mul_apply]
+  · simp [krylovVec, pow_succ']
 
 /-- **The Arnoldi matrix is upper Hessenberg**: `h_ij = 0` for `i > j + 1`. -/
 theorem hessenberg_eq_zero (h : LinearIndependent 𝕜 (krylovVec T r k)) {i j : Fin k}

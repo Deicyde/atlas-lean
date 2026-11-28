@@ -30,22 +30,22 @@ private theorem wanted_fib_matrix_pow (R : Type*) [CommRing R] (n : ℕ) :
     fin_cases i
     · fin_cases j
       · simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
-          Matrix.cons_val_zero, Matrix.cons_val_one, Fin.mk_zero, Fin.mk_one,
-          mul_one, mul_zero, add_zero, zero_add]
+          Matrix.cons_val_zero, Matrix.cons_val_one, Fin.mk_zero,
+          mul_one]
         rw [Nat.fib_add_two (n := n + 1), hS, Nat.cast_add]
         ring
       · simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
           Matrix.cons_val_zero, Matrix.cons_val_one, Fin.mk_zero, Fin.mk_one,
-          mul_one, mul_zero, add_zero, zero_add]
+          mul_one, mul_zero, add_zero]
     · fin_cases j
       · simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
           Matrix.cons_val_zero, Matrix.cons_val_one, Fin.mk_zero, Fin.mk_one,
-          mul_one, mul_zero, add_zero, zero_add]
+          mul_one]
         rw [hS, Nat.fib_add_two, Nat.cast_add]
         ring
       · simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
-          Matrix.cons_val_zero, Matrix.cons_val_one, Fin.mk_zero, Fin.mk_one,
-          mul_one, mul_zero, add_zero, zero_add]
+          Matrix.cons_val_zero, Matrix.cons_val_one, Fin.mk_one,
+          mul_one, mul_zero, add_zero]
 
 -- Helper: S^2 explicit.
 private theorem wanted_S_sq (p : ℕ) [Fact (Nat.Prime p)] :
@@ -66,7 +66,7 @@ private theorem wanted_S_sq_smul (p : ℕ) [Fact (Nat.Prime p)] :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Fin.mk_zero, Fin.mk_one, Matrix.smul_apply, smul_eq_mul] <;>
+      Fin.mk_zero, Fin.mk_one, Matrix.smul_apply] <;>
     ring
 
 -- Helper: diagonal power.
@@ -79,8 +79,7 @@ private theorem wanted_diag_pow (p : ℕ) [Fact (Nat.Prime p)] (m : ℕ) :
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp only [Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Fin.mk_zero, Fin.mk_one, Matrix.one_apply_eq, Matrix.one_apply_ne,
-        pow_zero] <;>
+        Fin.mk_zero, Fin.mk_one, Matrix.one_apply_eq] <;>
       rfl
   | succ m ih =>
     rw [pow_succ, ih]
@@ -88,7 +87,7 @@ private theorem wanted_diag_pow (p : ℕ) [Fact (Nat.Prime p)] (m : ℕ) :
     fin_cases i <;> fin_cases j <;>
       simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
         Matrix.cons_val_zero, Matrix.cons_val_one, Fin.mk_zero, Fin.mk_one,
-        mul_one, mul_zero, add_zero, zero_add, pow_succ] <;>
+        mul_zero, add_zero, zero_add, pow_succ] <;>
       ring
 
 -- Helper: S^(2m+1) explicit.
@@ -105,7 +104,7 @@ private theorem wanted_S_odd_pow (p : ℕ) [Fact (Nat.Prime p)] (m : ℕ) :
     fin_cases i <;> fin_cases j <;>
       simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
         Matrix.cons_val_zero, Matrix.cons_val_one, Fin.mk_zero, Fin.mk_one,
-        mul_one, mul_zero, add_zero, zero_add, pow_succ] <;>
+        mul_zero, add_zero, zero_add, pow_succ] <;>
       ring
 
 -- Helper: doubled half-identity L+F=2F'.

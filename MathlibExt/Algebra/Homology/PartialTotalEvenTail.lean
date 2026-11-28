@@ -617,7 +617,7 @@ lemma natTailProjection_f (K : ChainComplex D ℕ) (s i i' : ℕ) (hi : i + s = 
           (partialTotalOuterEmbedding s) hi).inv := by
   dsimp only [natTailProjection]
   rw [ComplexShape.Embedding.liftExtend_f _ _ _ hi]
-  simp only [HomologicalComplex.id_f, Category.id_comp, Category.comp_id]
+  simp only [HomologicalComplex.id_f, Category.id_comp]
 
 /-- On the retained tail, the quotient component is the inverse native truncation coordinate. -/
 lemma natTailProjection_f_eq_inv (K : ChainComplex D ℕ) (s i i' : ℕ)

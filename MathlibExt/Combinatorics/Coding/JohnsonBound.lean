@@ -593,7 +593,7 @@ theorem isListDecodable_of_qary_johnson (C : Finset (Fin n → α)) {d e : ℕ}
       _ ≤ Fintype.card α * d * n := by linear_combination h2
   convert hcap using 2
   ext c
-  simp [Finset.mem_inter, Finset.mem_filter, Hamming.mem_ball, hammingDist_comm, and_comm]
+  simp [Finset.mem_inter, Finset.mem_filter, Hamming.mem_ball, and_comm]
 
 /-- **Real-radius to integer-conditions bridge.** If `e` is strictly below the unnormalized
 Johnson radius `J_q(d / n) * n`, then both `q * e < (q - 1) * n` and the strict integer
@@ -775,7 +775,7 @@ theorem card_inter_ball_le_of_lt_johnsonRadius (C : Finset (Fin n → α)) (y : 
   have h := isListDecodable_of_lt_johnsonRadius C hq hdist he y
   convert h using 2
   ext c
-  simp [Finset.mem_inter, Finset.mem_filter, Hamming.mem_ball, hammingDist_comm, and_comm]
+  simp [Finset.mem_inter, Finset.mem_filter, Hamming.mem_ball, and_comm]
 
 /-- All binary words of length `n` and Hamming weight `w`. -/
 def weightCode (n w : ℕ) : Finset (Fin n → ZMod 2) :=

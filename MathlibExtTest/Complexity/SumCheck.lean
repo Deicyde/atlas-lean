@@ -58,7 +58,7 @@ theorem overDegree_rejected (r : ZMod 5) :
   rintro ⟨hdeg, -, -⟩
   have h := congrArg (eval 1) (eq_C_of_natDegree_le_zero hdeg)
   have h1 : (1 - X ^ 4 : (ZMod 5)[X]).eval 1 = 0 := by simp
-  have h0 : (1 - X ^ 4 : (ZMod 5)[X]).coeff 0 = 1 := by simp [coeff_one, coeff_X_pow]
+  have h0 : (1 - X ^ 4 : (ZMod 5)[X]).coeff 0 = 1 := by simp [coeff_X_pow]
   rw [eval_C, h1, h0] at h
   exact zero_ne_one h
 

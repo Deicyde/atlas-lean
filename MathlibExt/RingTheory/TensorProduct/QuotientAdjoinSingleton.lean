@@ -131,7 +131,7 @@ public theorem nonempty_ringEquiv_quotient_span_tmul_sub_tmul_of_adjoin_singleto
       (fun x y => (mul_comm (gC x) (gA y) : gC x * gA y = gA y * gC x))
   have hg : ∀ (c : C) (a : A), g (c ⊗ₜ[V] a) = Ideal.Quotient.mk J (a ⊗ₜ[Z₀] c) := by
     intro c a
-    simp only [g, Algebra.TensorProduct.lift_tmul]
+    simp only [g]
     change (Ideal.Quotient.mk J ((1 : A) ⊗ₜ[Z₀] c))
       * (Ideal.Quotient.mk J (a ⊗ₜ[Z₀] (1 : C))) = _
     rw [← map_mul, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]

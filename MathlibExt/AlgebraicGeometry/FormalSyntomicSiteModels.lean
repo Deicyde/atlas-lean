@@ -224,7 +224,7 @@ def reduction (i : ℤ) (r : ℕ) : R.finite Q RQ i (r + 1) ⟶ R.finite Q RQ i 
       change ((p : ℤ) • (𝟙 (R.syntomic Q RQ i))) ≫
         ((p ^ (r + 1) : ℤ) • (𝟙 (R.syntomic Q RQ i))) =
           ((p ^ (r + 2) : ℤ) • (𝟙 (R.syntomic Q RQ i))) ≫ 𝟙 _
-      simp only [Preadditive.zsmul_comp, Preadditive.comp_zsmul, Category.id_comp,
+      simp only [Preadditive.comp_zsmul,
         Category.comp_id, smul_smul]
       rw [← pow_succ]))
 

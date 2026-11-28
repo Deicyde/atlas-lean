@@ -766,7 +766,7 @@ def coefficientFlattenComplexIso.{z₁, t₁, u₁, v₁, w₁}
     funext n
     apply ModuleCat.hom_ext
     simp only [HomologicalComplex.comp_f, HomologicalComplex.id_f,
-      ModuleCat.hom_comp, ModuleCat.hom_id, mapInSameUniverse_f]
+      ModuleCat.hom_comp, ModuleCat.hom_id]
     erw [mapInSameUniverse_f, mapInSameUniverse_f]
     apply tensorPower_ext
     intro m a
@@ -785,7 +785,7 @@ def coefficientFlattenComplexIso.{z₁, t₁, u₁, v₁, w₁}
     funext n
     apply ModuleCat.hom_ext
     simp only [HomologicalComplex.comp_f, HomologicalComplex.id_f,
-      ModuleCat.hom_comp, ModuleCat.hom_id, mapInSameUniverse_f]
+      ModuleCat.hom_comp, ModuleCat.hom_id]
     erw [mapInSameUniverse_f, mapInSameUniverse_f]
     apply tensorPower_ext
     intro m a
@@ -805,7 +805,7 @@ theorem coefficientFlattenComplexIso_hom_f_tprod (n : ℕ)
     ((coefficientFlattenComplexIso k A M).hom.f n).hom
         (m ⊗ₜ[k] PiTensorProduct.tprod k a) =
       ULift.up m.down.down ⊗ₜ[k] PiTensorProduct.tprod k a := by
-  simp only [coefficientFlattenComplexIso, mapInSameUniverse_f]
+  simp only [coefficientFlattenComplexIso]
   erw [mapInSameUniverse_f]
   change linearMap (NonUnitalAlgHom.id k A)
       (ModuleCat.uliftFlattenEquiv.{z, t} k M).toLinearMap n
@@ -848,9 +848,8 @@ theorem coefficientLiftComplexIso_comp.{z₁, t₁, u₁, v₁, w₁}
   funext n
   apply ModuleCat.hom_ext
   simp only [coefficientFlattenComplexIso, HomologicalComplex.comp_f,
-    HomologicalComplex.id_f, ModuleCat.hom_comp, ModuleCat.hom_id,
-    Functor.mapHomologicalComplex_map_f, ModuleCat.uliftFunctor_map,
-    mapInSameUniverse_f]
+    ModuleCat.hom_comp,
+    Functor.mapHomologicalComplex_map_f, ModuleCat.uliftFunctor_map]
   erw [mapInSameUniverse_f]
   apply tensorPower_ext
   intro m a
@@ -1131,8 +1130,8 @@ theorem coefficientLiftComplexIso_naturality (g : A →ₙₐ[k] B) (f : M →�
   apply HomologicalComplex.Hom.ext
   funext n
   apply ModuleCat.hom_ext
-  simp only [coefficientFlattenComplexIso, HomologicalComplex.comp_f,
-    HomologicalComplex.id_f, ModuleCat.hom_comp, ModuleCat.hom_id,
+  simp only [HomologicalComplex.comp_f,
+    ModuleCat.hom_comp,
     Functor.mapHomologicalComplex_map_f, ModuleCat.uliftFunctor_map,
     mapInSameUniverse_f]
   change (coefficientLiftEquiv k B N n).toLinearMap.comp
@@ -1283,9 +1282,8 @@ theorem liftedMapAt_flatten.{z₁, u₁, v₁, v₂, w₁, w₂}
   funext n
   apply ModuleCat.hom_ext
   simp only [coefficientFlattenComplexIso, HomologicalComplex.comp_f,
-    HomologicalComplex.id_f, ModuleCat.hom_comp, ModuleCat.hom_id,
-    Functor.mapHomologicalComplex_map_f, ModuleCat.uliftFunctor_map,
-    mapInSameUniverse_f]
+    ModuleCat.hom_comp,
+    Functor.mapHomologicalComplex_map_f, ModuleCat.uliftFunctor_map]
   erw [mapInSameUniverse_f]
   repeat' erw [ModuleCat.hom_comp]
   erw [mapInSameUniverse_f]
@@ -1904,9 +1902,8 @@ def coefficientEndRingHom (ρ : S →+* Module.End k M)
     apply HomologicalComplex.hom_ext
     intro n
     apply ModuleCat.hom_ext
-    simp only [HomologicalComplex.comp_f, HomologicalComplex.id_f,
-      HomologicalComplex.zero_f, HomologicalComplex.add_f_apply,
-      ModuleCat.hom_comp, ModuleCat.hom_id, ModuleCat.hom_zero, ModuleCat.hom_add]
+    simp only [HomologicalComplex.id_f,
+      ModuleCat.hom_id]
     erw [mapInSameUniverse_f]
     apply tensorPower_ext
     intro m a
@@ -1923,9 +1920,8 @@ def coefficientEndRingHom (ρ : S →+* Module.End k M)
     apply HomologicalComplex.hom_ext
     intro n
     apply ModuleCat.hom_ext
-    simp only [HomologicalComplex.comp_f, HomologicalComplex.id_f,
-      HomologicalComplex.zero_f, HomologicalComplex.add_f_apply,
-      ModuleCat.hom_comp, ModuleCat.hom_id, ModuleCat.hom_zero, ModuleCat.hom_add]
+    simp only [HomologicalComplex.comp_f,
+      ModuleCat.hom_comp]
     erw [mapInSameUniverse_f, mapInSameUniverse_f, mapInSameUniverse_f]
     apply tensorPower_ext
     intro m a
@@ -1942,9 +1938,9 @@ def coefficientEndRingHom (ρ : S →+* Module.End k M)
     apply HomologicalComplex.hom_ext
     intro n
     apply ModuleCat.hom_ext
-    simp only [HomologicalComplex.comp_f, HomologicalComplex.id_f,
-      HomologicalComplex.zero_f, HomologicalComplex.add_f_apply,
-      ModuleCat.hom_comp, ModuleCat.hom_id, ModuleCat.hom_zero, ModuleCat.hom_add]
+    simp only [
+      HomologicalComplex.zero_f,
+      ModuleCat.hom_zero]
     erw [mapInSameUniverse_f]
     apply tensorPower_ext
     intro m a
@@ -1961,9 +1957,9 @@ def coefficientEndRingHom (ρ : S →+* Module.End k M)
     apply HomologicalComplex.hom_ext
     intro n
     apply ModuleCat.hom_ext
-    simp only [HomologicalComplex.comp_f, HomologicalComplex.id_f,
-      HomologicalComplex.zero_f, HomologicalComplex.add_f_apply,
-      ModuleCat.hom_comp, ModuleCat.hom_id, ModuleCat.hom_zero, ModuleCat.hom_add]
+    simp only [
+      HomologicalComplex.add_f_apply,
+      ModuleCat.hom_add]
     erw [mapInSameUniverse_f, mapInSameUniverse_f, mapInSameUniverse_f]
     apply tensorPower_ext
     intro m a

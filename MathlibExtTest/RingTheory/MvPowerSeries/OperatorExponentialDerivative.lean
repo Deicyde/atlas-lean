@@ -160,7 +160,7 @@ private theorem polynomialDerivations_commute (i j : Fin 2) (p : Polynomial ℚ)
     polynomialDerivations i (polynomialDerivations j p) =
       polynomialDerivations j (polynomialDerivations i p) := by
   fin_cases i <;> fin_cases j <;>
-    simp [polynomialDerivations, Derivation.smul_apply, Polynomial.derivative'_apply]
+    simp [polynomialDerivations, Polynomial.derivative'_apply]
 
 example : constantCoeff (pderiv 0
     (expOperator (fun i => (polynomialDerivations i).toLinearMap) (C Polynomial.X))) =
@@ -195,7 +195,7 @@ private noncomputable def noncommutingPolynomialDerivations (i : Fin 2) :
 
 example : noncommutingPolynomialDerivations 0
     (noncommutingPolynomialDerivations 1 Polynomial.X) = 1 := by
-  simp [noncommutingPolynomialDerivations, Derivation.smul_apply,
+  simp [noncommutingPolynomialDerivations,
     Polynomial.derivative'_apply, smul_eq_mul]
 
 example : noncommutingPolynomialDerivations 1

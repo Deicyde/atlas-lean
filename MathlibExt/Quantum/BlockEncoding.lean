@@ -82,7 +82,7 @@ private theorem embMat_norm (o : κ) [Nonempty ι] :
   have hC := Matrix.l2_opNorm_conjTranspose_mul_self E
   have h1norm : ‖(1 : Matrix ι ι ℂ)‖ = 1 :=
     CStarRing.norm_of_mem_unitary (Matrix.mem_unitaryGroup_iff.mpr (by simp))
-  simp only [hEE, h1norm, pow_two] at hC
+  simp only [hEE, h1norm] at hC
   have hEsq : ‖E‖ * ‖E‖ = 1 := by rw [← hC]
   have hfactor : (‖E‖ - 1) * (‖E‖ + 1) = 0 := by
     have hring : (‖E‖ - 1) * (‖E‖ + 1) = ‖E‖ * ‖E‖ - 1 := by

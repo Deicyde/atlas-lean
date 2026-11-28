@@ -19,6 +19,6 @@ import Mathlib.Algebra.BigOperators.Fin
 example : ∑ i : Fin 2, leverage (fun a b : Fin 2 => if a = b then (1 : ℝ) else 0) i = 2 :=
   leverage_sum (fun a b : Fin 2 => if a = b then (1 : ℝ) else 0) (by
     intro j j'
-    fin_cases j <;> fin_cases j' <;> simp [Fin.sum_univ_two])
+    fin_cases j <;> fin_cases j' <;> simp)
 
 end

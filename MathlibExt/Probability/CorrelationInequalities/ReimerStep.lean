@@ -48,7 +48,7 @@ theorem boxFamily_filter_notMem_coord (i : α) (𝒜 ℬ : Finset (Finset α)) :
     (𝒜 ○ ℬ).filter (fun U => i ∉ U)
       = (𝒜.filter (fun S => i ∉ S)) ○ (ℬ.filter (fun T => i ∉ T)) := by
   ext U
-  simp only [mem_filter, mem_disjSups, sup_eq_union]
+  simp only [mem_filter, mem_disjSups]
   constructor
   · rintro ⟨⟨S, hS, T, hT, hd, rfl⟩, hiU⟩
     rw [mem_union, not_or] at hiU

@@ -288,7 +288,7 @@ private theorem nonempty_addEquiv_of_prod_gcd_eq (hp : ∀ i, (p i).Prime) (hq :
     by_cases hk : k = 0
     · subst hk
       rw [Finset.card_eq_zero.mpr, Finset.card_eq_zero.mpr] <;>
-        simp [Finset.filter_eq_empty_iff]
+        simp
     by_cases hr : r.Prime
     · have h1 : (Finset.univ.filter fun i => p i = r ∧ e i = k ∧ e i ≠ 0) =
           Finset.univ.filter fun i => p i = r ∧ e i = k := by

@@ -168,7 +168,7 @@ theorem empty_sample_decomposition (x : Fin 0 → ℝ) (c : ℝ) :
 theorem empty_sample_mean_zero_and_le (x : Fin 0 → ℝ) (c : ℝ) :
     sampleMean x = 0 ∧ ∑ i, (x i - sampleMean x) ^ 2 ≤ ∑ i, (x i - c) ^ 2 := by
   refine ⟨?_, sum_sq_sub_sampleMean_le x c⟩
-  simp [sampleMean_eq_sum_div, Fintype.card_fin]
+  simp [sampleMean_eq_sum_div]
 
 /-- Empty sample: uniqueness fails, because every point (here `0` and `1`) is a minimizer; so
 `Nonempty ι` cannot be dropped from the uniqueness statements. -/

@@ -46,7 +46,7 @@ namespace Algebra
 
 private theorem ringKrullDim_mvPolynomial_fin (k : Type u) [Field k] (s : ℕ) :
     ringKrullDim (MvPolynomial (Fin s) k) = s := by
-  simp [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field]
+  simp [ringKrullDim_eq_zero_of_field]
 
 private theorem isTranscendenceBasis_of_injective_of_isIntegral (k : Type u)
     (A : Type v) [Field k] [CommRing A] [IsDomain A] [Algebra k A] (s : ℕ)

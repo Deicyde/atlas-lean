@@ -517,7 +517,7 @@ theorem kitaev_geometric_lemma {𝕜 : Type*} [RCLike 𝕜]
     have hAB_symm : (A + B).IsSymmetric := hA_symm.add hB_symm
     have hc_symm : ((((r : ℝ) : 𝕜)) • (1 : E →ₗ[𝕜] E)).IsSymmetric := by
       intro x y
-      simp [LinearMap.smul_apply, Module.End.one_apply,
+      simp [LinearMap.smul_apply,
         inner_smul_left, inner_smul_right]
     exact hAB_symm.sub hc_symm
   · intro x
@@ -610,7 +610,7 @@ theorem not_pos_smul_one_le_of_exists_mem_ker_inf {𝕜 : Type*}
   have hcalc : ⟪(A + B - (((c : ℝ) : 𝕜) • 1)) x, x⟫_𝕜 =
       -(((c * ‖x‖ ^ 2 : ℝ) : 𝕜)) := by
     simp [LinearMap.sub_apply, LinearMap.add_apply, hAx, hBx,
-      LinearMap.smul_apply, Module.End.one_apply,
+      LinearMap.smul_apply,
       inner_smul_left, inner_self_eq_norm_sq_to_K]
   rw [hcalc] at hnonneg
   have hre : RCLike.re (-(((c * ‖x‖ ^ 2 : ℝ) : 𝕜))) =

@@ -139,7 +139,7 @@ private theorem exists_ghost_eq (σ : R →+* R)
       rw [ite_eq_right (show i ≠ n by omega)]
     · have hkn' : k = n := by omega
       rw [hkn', ghost_eq_sum, Finset.sum_range_succ, Nat.sub_self, pow_zero, pow_one]
-      simp only [WittVector.coeff_mk, ite_true]
+      simp only [ite_true]
       have hS : ∑ i ∈ Finset.range n,
           (p : R) ^ i * (if i = n then c else x.coeff i) ^ p ^ (n - i) =
           ∑ i ∈ Finset.range n, (p : R) ^ i * x.coeff i ^ p ^ (n - i) :=

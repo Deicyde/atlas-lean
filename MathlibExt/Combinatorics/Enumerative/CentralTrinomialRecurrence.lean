@@ -177,7 +177,7 @@ private lemma tri_two_two : trinomialCoefficient 2 2 = 3 := by
   have h : ((1 + Polynomial.X + Polynomial.X ^ 2 : Polynomial ℕ) ^ 2)
       = 1 + 2 * Polynomial.X + 3 * Polynomial.X ^ 2 + 2 * Polynomial.X ^ 3 + Polynomial.X ^ 4 := by ring
   rw [h]
-  simp [Polynomial.coeff_add, Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow]
+  simp [Polynomial.coeff_one, Polynomial.coeff_X, Polynomial.coeff_X_pow]
 
 /--
 **Three-term recurrence for central trinomial coefficients.** For a natural number $m$, let

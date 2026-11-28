@@ -32,7 +32,7 @@ public example : ¬ ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → ∀ m : ℤ, ∃
   rintro ⟨K₀, hK⟩
   obtain ⟨z, hz⟩ := hK K₀ le_rfl 1
   simp only [eval_mul, eval_C, eval_X, coeff_C_mul, coeff_X_zero, mul_zero,
-    one_pow, mul_one] at hz
+    one_pow] at hz
   have h2 : ((2 * z : ℤ) : ℚ) = 1 := by push_cast; linarith
   have h3 : 2 * z = 1 := by exact_mod_cast h2
   omega

@@ -391,10 +391,10 @@ theorem heckeUpperMatrix_mul_of_eq (g : SL(2, ℤ)) (j j' : ℕ) (e : ℤ)
     linear_combination hdet + (g 1 0) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two, mapGL_apply]
+      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
     all_goals (repeat erw [mapGL_apply])
-    all_goals simp only [Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val']
+    all_goals simp only [Matrix.of_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one]
     all_goals first
       | (push_cast; ring1)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
@@ -411,10 +411,10 @@ theorem heckeUpperMatrix_mul_of_eq' (g : SL(2, ℤ)) (j : ℕ) (e : ℤ)
     linear_combination hdet - (g 1 1) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two, mapGL_apply]
+      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
     all_goals (repeat erw [mapGL_apply])
-    all_goals simp only [Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val']
+    all_goals simp only [Matrix.of_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one]
     all_goals first
       | (push_cast; ring1)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
@@ -431,10 +431,10 @@ theorem heckeDiagMatrix_mul_of_eq (g : SL(2, ℤ)) (j' : ℕ) (e : ℤ)
     linear_combination hdet - (g 0 0) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two, mapGL_apply]
+      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
     all_goals (repeat erw [mapGL_apply])
-    all_goals simp only [Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val']
+    all_goals simp only [Matrix.of_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one]
     all_goals first
       | (push_cast; ring1)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
@@ -450,10 +450,10 @@ theorem heckeDiagMatrix_mul_of_eq' (g : SL(2, ℤ)) (e : ℤ) (he : g 1 0 = p * 
     linear_combination hdet + (g 0 1) * he
   · ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [hp, Matrix.mul_apply, Fin.sum_univ_two, mapGL_apply]
+      simp [hp, Matrix.mul_apply, Fin.sum_univ_two]
     all_goals (repeat erw [mapGL_apply])
-    all_goals simp only [Matrix.SpecialLinearGroup.coe_mk, Matrix.of_apply, Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.head_cons, Matrix.empty_val']
+    all_goals simp only [Matrix.of_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one]
     all_goals first
       | (push_cast; ring1)
       | (have := congrArg (Int.cast : ℤ → ℝ) he; push_cast at this ⊢; linear_combination this)
@@ -1080,7 +1080,7 @@ theorem exists_heckeDiagMatrix_eq_map (p : ℕ) :
   · refine ⟨ratUpperTriangularGL p 0 1 (by rw [mul_one]; exact_mod_cast hp), ?_⟩
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [heckeDiagMatrix, hp, ratUpperTriangularGL, upperTriangularGL, Matrix.GeneralLinearGroup.mkOfDetNeZero]
+      simp [heckeDiagMatrix, hp, ratUpperTriangularGL, Matrix.GeneralLinearGroup.mkOfDetNeZero]
 
 end HeckeMatrices
 

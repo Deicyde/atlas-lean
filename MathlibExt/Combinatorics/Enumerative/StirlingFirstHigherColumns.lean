@@ -35,7 +35,7 @@ private theorem stirlingFirst_succ_eq_sum_Ico (n r : ℕ) (hr : r ≤ n) :
       simp [coeff_X_pow, mul_ite, hr]
     _ = ∑ i ∈ range (n + 1), (Nat.stirlingFirst n i : ℤ) * i.choose r := by
       rw [ascPochhammer_succ_left, coeff_X_mul, ← Nat.sum_stirlingFirst_mul_X_pow]
-      simp [Polynomial.sum_comp, mul_comp, pow_comp, finsetSum_coeff, coeff_X_add_one_pow]
+      simp [Polynomial.sum_comp, mul_comp, pow_comp, coeff_X_add_one_pow]
     _ = _ := by
       symm
       apply sum_subset (fun i hi => mem_range.mpr (mem_Ico.mp hi).2)

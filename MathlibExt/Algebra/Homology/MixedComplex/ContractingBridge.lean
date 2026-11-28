@@ -48,7 +48,7 @@ def contractingBridgeHomotopy (hvu : v ≫ u = 0) : Homotopy (0 : L ⟶ L) 0 :=
 theorem contractingBridgeHomotopy_hom (hvu : v ≫ u = 0) (n : ℕ) :
     (contractingBridgeHomotopy u v H hvu).hom n (n + 1) = contractingBridgeB u v H n := by
   simp only [contractingBridgeHomotopy, Homotopy.trans_hom, Homotopy.ofEq_hom,
-    Homotopy.compRight_hom, Homotopy.compLeft_hom, Pi.add_apply,
+    Homotopy.compRight_hom, Homotopy.compLeft_hom,
     Pi.zero_apply, zero_add, add_zero, contractingBridgeB, Category.assoc]
 
 /-- The other actual zero composite earns the square of the contracted component. -/

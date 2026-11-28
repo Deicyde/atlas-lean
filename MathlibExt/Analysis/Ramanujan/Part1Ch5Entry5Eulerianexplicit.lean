@@ -133,7 +133,7 @@ private theorem apoly_succ (n : ℕ) :
         - Polynomial.X * (Polynomial.X * (Polynomial.derivative (Apoly n))) by ring]
   rcases j with _ | _ | j
   · -- j = 0
-    simp [apoly_coeff, Polynomial.coeff_add, Polynomial.coeff_sub,
+    simp [apoly_coeff,
       Polynomial.mul_coeff_zero, Polynomial.coeff_X_zero, eN_succ_zero]
   · -- j = 1
     simp only [apoly_coeff, Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_sub,

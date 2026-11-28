@@ -551,7 +551,7 @@ public theorem swap_preserves_cov :
       (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
     ext i j
     fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Matrix.transpose_apply]
+      simp [Matrix.mul_apply]
   exact factorModelCov_mul_orthogonal 1 1 !![0, 1; 1, 0] hU
 
 /-- With injective loadings, common loadings and intercepts determine the

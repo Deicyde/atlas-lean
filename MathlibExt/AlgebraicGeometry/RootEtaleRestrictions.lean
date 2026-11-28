@@ -56,13 +56,13 @@ def totalView : Total (stack b R) ⥤ Total R where
   map_id a := by
     apply Pseudofunctor.CoGrothendieck.Hom.ext _ _ (by rfl)
     simp [pseudofunctor, stack, Pseudofunctor.comp, Functor.toPseudofunctor,
-      Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, PrelaxFunctor.map₂_eqToHom]
+      Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber]
     change (R.toPseudofunctor.mapId (.mk (op ((Over.map b).obj a.base)))).inv.toNatTrans.app a.fiber ≫ 𝟙 _ = _
     simp
   map_comp h k := by
     apply Pseudofunctor.CoGrothendieck.Hom.ext _ _ (by rfl)
     simp [pseudofunctor, stack, Pseudofunctor.comp, Functor.toPseudofunctor,
-      Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber, PrelaxFunctor.map₂_eqToHom]
+      Pseudofunctor.CoGrothendieck.categoryStruct_comp_fiber]
     change h.fiber ≫ (R.toPseudofunctor.map ((Over.map b).map h.base).op.toLoc).toFunctor.map k.fiber ≫
       (R.toPseudofunctor.mapComp ((Over.map b).map k.base).op.toLoc ((Over.map b).map h.base).op.toLoc).inv.toNatTrans.app _ ≫ 𝟙 _ = _
     simp

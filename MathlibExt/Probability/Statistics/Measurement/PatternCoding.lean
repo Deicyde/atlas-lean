@@ -70,7 +70,7 @@ theorem deterministic_pattern_coding {ι : Type*} [Fintype ι] [DecidableEq ι]
           (if s i then ENNReal.ofReal (if s i then (1 : ℝ) else 0)
             else ENNReal.ofReal (1 - (if s i then (1 : ℝ) else 0))) = 1 := by
         intro i
-        cases hx : s i <;> simp [hx]
+        cases hx : s i <;> simp
       simp [hone]
     · have hex : ∃ i, s i ≠ x i := by
         by_contra hnone
@@ -84,8 +84,8 @@ theorem deterministic_pattern_coding {ι : Type*} [Fintype ι] [DecidableEq ι]
         cases hx : x i <;> cases hs : s i
         · exfalso
           exact hi (by rw [hs, hx])
-        · simp [hx, hs]
-        · simp [hx, hs]
+        · simp
+        · simp
         · exfalso
           exact hi (by rw [hs, hx])
       have hprod : (∏ i, if x i then ENNReal.ofReal (if s i then (1 : ℝ) else 0)

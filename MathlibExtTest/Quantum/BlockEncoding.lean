@@ -29,13 +29,13 @@ private theorem fin01_ne : (0 : Fin 2) ≠ 1 := by decide
 private theorem fin10_ne : (1 : Fin 2) ≠ 0 := by decide
 
 private theorem norm_two : ‖(2 : ℂ)‖ = (2 : ℝ) := by
-  simp only [RCLike.norm_ofNat, Real.norm_eq_abs, abs_of_nonneg (show (0 : ℝ) ≤ 2 by norm_num)]
+  simp only [RCLike.norm_ofNat]
 
 private theorem norm_four : ‖(4 : ℂ)‖ = (4 : ℝ) := by
-  simp only [RCLike.norm_ofNat, Real.norm_eq_abs, abs_of_nonneg (show (0 : ℝ) ≤ 4 by norm_num)]
+  simp only [RCLike.norm_ofNat]
 
 private theorem norm_five : ‖(5 : ℂ)‖ = (5 : ℝ) := by
-  simp only [RCLike.norm_ofNat, Real.norm_eq_abs, abs_of_nonneg (show (0 : ℝ) ≤ 5 by norm_num)]
+  simp only [RCLike.norm_ofNat]
 
 private theorem star_three_fifths : star (3 / 5 : ℂ) = (3 / 5 : ℂ) := by
   show starRingEnd ℂ (3 / 5 : ℂ) = _
@@ -66,8 +66,7 @@ private theorem rot1_mem :
       star (!![(3 / 5 : ℂ), -4 / 5; 4 / 5, 3 / 5] j k)) =
     (if i = j then (1 : ℂ) else 0)
   fin_cases i <;> fin_cases j <;>
-    simp [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-      star_three_fifths, star_four_fifths, star_neg_four_fifths, fin01_ne, fin10_ne,
+    simp [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
       map_div₀, map_neg, map_ofNat] <;> ring
 
 -- trivial encoding (Definition 44) on Pauli X
@@ -83,8 +82,7 @@ example :
 example : !![(0 : ℂ), 1; 1, 0] * !![(1 : ℂ), 0; 0, -1] ≠ !![(1 : ℂ), 0; 0, -1] * !![(0 : ℂ), 1; 1, 0] := by
   intro h
   have h01 := congrFun (congrFun h 0) (1 : Fin 2)
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.head_cons, zero_mul, one_mul, mul_zero, mul_one, zero_add, add_zero] at h01
+  simp only [Matrix.mul_apply, Fin.sum_univ_two] at h01
   have h2 := congrArg Complex.re h01
   simp at h2
   norm_num at h2
@@ -103,7 +101,7 @@ example : IsBlockEncoding ((3 / 5 : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) 1
     ext i j
     show (3 / 5 : ℂ) * ((1 : Matrix (Fin 2) (Fin 2) ℂ) i j) - ((1 : ℝ) : ℂ) *
         (!![(3 / 5 : ℂ), -4 / 5; 4 / 5, 3 / 5] 0 0 * ((1 : Matrix (Fin 2) (Fin 2) ℂ) i j)) = 0
-    simp [Matrix.cons_val_zero, Matrix.head_cons, map_one]
+    simp [Matrix.cons_val_zero]
   rw [h0]
   simp
 
@@ -129,7 +127,7 @@ private theorem t6a : IsBlockEncoding ((3 / 2 : ℂ) • (1 : Matrix (Fin 1) (Fi
   rw [hsub]
   have h12 : ‖(1 / 2 : ℂ)‖ = 1 / 2 := by rw [norm_div, norm_one, norm_two]
   have h1norm : ‖(1 : Matrix (Fin 1) (Fin 1) ℂ)‖ = 1 := CStarRing.norm_of_mem_unitary h1mem
-  simp [norm_smul, h12, h1norm]
+  simp [norm_smul, h1norm]
 
 -- erratum witness: the stated bound α ε + β δ fails without ‖B‖ ≤ β
 example :
@@ -165,7 +163,7 @@ example :
     Matrix.mem_unitaryGroup_iff.mpr (by simp)
   have hnorm5 : ‖(5 / 4 : ℂ) • (1 : Matrix (Fin 1) (Fin 1) ℂ)‖ = 5 / 4 := by
     have h1norm : ‖(1 : Matrix (Fin 1) (Fin 1) ℂ)‖ = 1 := CStarRing.norm_of_mem_unitary h1mem
-    simp [norm_smul, h54, h1norm]
+    simp [norm_smul, h1norm]
   rw [hdiff, hnorm5] at hnorm
   norm_num at hnorm
 

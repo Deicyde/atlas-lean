@@ -313,7 +313,7 @@ example : ∃ (lam : Fin 1 → ℝ) (mu : Fin 1 → ℝ),
     linarith
   have hmu0 : mu 0 = -2 := by
     have hstat1 := congrArg (fun L : ℝ →L[ℝ] ℝ => L (1 : ℝ)) hstat
-    simp only [add_apply, sum_apply, smul_apply, smul_eq_mul,
+    simp only [add_apply, smul_apply, smul_eq_mul,
       ContinuousLinearMap.zero_apply, Fin.sum_univ_one] at hstat1
     have hf1 : (fderiv ℝ (fun y : ℝ => y ^ 2) 1) 1 = 2 := by
       have hfun : (fun y : ℝ => y ^ 2) = (fun y => y * y) := by

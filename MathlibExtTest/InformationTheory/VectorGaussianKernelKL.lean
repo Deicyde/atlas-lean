@@ -69,6 +69,6 @@ example :
   rw [klDiv_compProd_noiseKernel _ _ _ _ PosDef.one PosDef.one _ IsGaussian.memLp_two_id,
     gaussianKernelKLReal_gaussianInput _ _ _ _ _ _ hS]
   congr 1
-  simp [vecMul, dotProduct, mul_apply, Fin.sum_univ_two, trace_fin_one]
+  simp [vecMul, dotProduct, Fin.sum_univ_two, trace_fin_one]
 
 end MathlibExtTest.InformationTheory.VectorGaussianKernelKL

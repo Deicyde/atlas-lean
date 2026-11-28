@@ -146,15 +146,15 @@ example :
       intro z
       simp only [dotProduct, Matrix.mulVec, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
         Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Fintype.sum_sum_type,
-        Fin.sum_univ_one, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-        Matrix.transpose_apply, Matrix.cons_val_fin_one]
+        Fin.sum_univ_one,
+        Matrix.transpose_apply]
       simp
       ring
     refine ⟨by
       ext i j
       rcases i with ⟨i⟩ | ⟨i⟩ <;> rcases j with ⟨j⟩ | ⟨j⟩ <;>
         fin_cases i <;> fin_cases j <;> simp [Matrix.fromBlocks], fun x hx => ?_⟩
-    simp only [Pi.star_apply, star_trivial]
+    simp only [star_trivial]
     rw [hform]
     have hne : x (Sum.inl 0) ≠ 0 ∨ x (Sum.inr 0) ≠ 0 := by
       by_contra h

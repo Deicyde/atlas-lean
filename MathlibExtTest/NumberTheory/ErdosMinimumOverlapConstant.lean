@@ -190,7 +190,7 @@ example : M 1 = 1 := by
     calc (1 : ℕ) ≤ Overlap A B (a - b) := by
           apply Finset.one_le_card.mpr
           refine ⟨(a, b), ?_⟩
-          simp [Overlap, ha, hb]
+          simp [ha, hb]
       _ ≤ MaxOverlap A B := Overlap_le_MaxOverlap A B (a - b)
 
 end MathlibExtTest.NumberTheory.ErdosMinimumOverlapConstant

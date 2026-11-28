@@ -396,7 +396,7 @@ theorem natCast_mem_strictPeriods_conj {Γ : Subgroup SL(2, ℤ)} {N : ℕ}
       Matrix.GeneralLinearGroup.upperRightHom_apply]
     ext i j
     fin_cases i <;> fin_cases j <;> erw [Matrix.SpecialLinearGroup.map_apply_coe]
-    all_goals simp [RingHom.mapMatrix_apply]
+    all_goals simp
   have hTN : Matrix.SpecialLinearGroup.mapGL ℝ (ModularGroup.T ^ (N : ℤ))
       = Matrix.GeneralLinearGroup.upperRightHom (N : ℝ) := by
     rw [zpow_natCast, map_pow, hT1, ← AddChar.map_nsmul_eq_pow]

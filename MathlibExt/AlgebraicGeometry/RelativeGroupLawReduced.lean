@@ -163,7 +163,7 @@ def tangentHom (ρ : A →ₐ[k] k) (I : Ideal A) (hρ : ∀ a, a - algebraMap k
     · simp
     · simp [phi_mul ρ I hρ φ hφ1 hφ2 a b, mul_comm]
   map_zero' := by ext <;> simp
-  map_add' a b := by ext <;> simp [add_add_add_comm]
+  map_add' a b := by ext <;> simp
   commutes' c := by
     ext
     · simp [Algebra.algebraMap_eq_smul_one]
@@ -647,14 +647,10 @@ public theorem isReduced_of_isReduced_stalk_one_of_isAlgClosed
   have hα : e' ≫ α.hom = x' := by
     dsimp only [Iso.trans_hom, Iso.symm_hom, α]
     rw [← Category.assoc, ← Iso.eq_comp_inv]
-    simp only [GrpObj.mulRight_inv, CartesianMonoidalCategory.comp_lift_assoc,
-      Category.comp_id, ← Category.assoc,
-      SemiCartesianMonoidalCategory.comp_toUnit,
-      SemiCartesianMonoidalCategory.toUnit_unit, Category.id_comp,
-      GrpObj.lift_comp_inv_right]
+    simp only [GrpObj.mulRight_inv,
+      ← Category.assoc]
     simp only [CartesianMonoidalCategory.comp_lift, Category.comp_id, ← Category.assoc,
-      SemiCartesianMonoidalCategory.comp_toUnit, SemiCartesianMonoidalCategory.toUnit_unit,
-      Category.id_comp, GrpObj.lift_comp_inv_right]
+      SemiCartesianMonoidalCategory.comp_toUnit]
     have htu : SemiCartesianMonoidalCategory.toUnit (Over.mk (𝟙 (Spec (CommRingCat.of k)))) =
         𝟙 (Over.mk (𝟙 (Spec (CommRingCat.of k)))) :=
       SemiCartesianMonoidalCategory.toUnit_unit
@@ -663,7 +659,7 @@ public theorem isReduced_of_isReduced_stalk_one_of_isAlgClosed
       (IsLocalRing.closedPoint k)) = x := by
     have h1 := congr(($hα).left (IsLocalRing.closedPoint k))
     simp only [e', x', Over.comp_left, Over.homMk_left, Scheme.Hom.comp_base,
-      TopCat.hom_comp, ContinuousMap.comp_apply] at h1
+      TopCat.hom_comp] at h1
     refine h1.trans ?_
     exact pointOfClosedPoint_apply g x hx _
   let β : G ≅ G := (Over.forget _).mapIso α

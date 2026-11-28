@@ -44,7 +44,7 @@ private theorem central_succ (n : ℕ) :
     trinomialCoefficient (n + 1) (n + 1) =
       trinomialCoefficient n n + 2 * trinomialCoefficient n (n + 1) := by
   cases n with
-  | zero => simp [trinomialCoefficient, coeff_one, coeff_add, coeff_X, coeff_X_pow]
+  | zero => simp [trinomialCoefficient, coeff_one, coeff_X, coeff_X_pow]
   | succ n =>
     have h := adjacent_reflection n
     unfold trinomialCoefficient at h ⊢
@@ -70,7 +70,7 @@ private theorem weightedPrefix_mul_X (p : ℕ[X]) (w : ℂ) (n : ℕ) :
 
 private theorem weightedPrefix_add (p q : ℕ[X]) (w : ℂ) (n : ℕ) :
     weightedPrefix (p + q) w n = weightedPrefix p w n + weightedPrefix q w n := by
-  simp [weightedPrefix, coeff_add, add_mul, Finset.sum_add_distrib]
+  simp [weightedPrefix, add_mul, Finset.sum_add_distrib]
 
 private theorem weightedPrefix_row_succ (n : ℕ) (w : ℂ) :
     weightedPrefix (P ^ (n + 1)) w (n + 1) * w =

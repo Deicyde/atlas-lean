@@ -40,7 +40,7 @@ private theorem posDef_diag_blocks :
       (!![3] : Matrix (Fin 1) (Fin 1) ℝ)).PosDef := by
   rw [Matrix.posDef_iff_dotProduct_mulVec]
   refine ⟨?_, ?_⟩
-  · ext (i | i) (j | j) <;> simp [Matrix.fromBlocks, Matrix.IsHermitian]
+  · ext (i | i) (j | j) <;> simp [Matrix.fromBlocks]
   · intro x hx
     have hne : x (Sum.inl 0) ≠ 0 ∨ x (Sum.inr 0) ≠ 0 := by
       by_contra h
@@ -55,12 +55,10 @@ private theorem posDef_diag_blocks :
     have heq : star x ⬝ᵥ (Matrix.fromBlocks (!![2] : Matrix (Fin 1) (Fin 1) ℝ)
           0 0 !![3]) *ᵥ x
         = 2 * x (Sum.inl 0) ^ 2 + 3 * x (Sum.inr 0) ^ 2 := by
-      simp only [Matrix.fromBlocks_mulVec, Matrix.mulVec, dotProduct,
+      simp only [Matrix.mulVec, dotProduct,
         Fintype.sum_sum_type, Fin.sum_univ_one, Pi.star_apply, star_trivial,
-        Sum.elim_inl, Sum.elim_inr, Function.comp_apply, Matrix.transpose_zero,
         Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
-        Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.zero_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+        Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.zero_apply]
       norm_num [Matrix.of_apply]
       ring
     rw [heq]

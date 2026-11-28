@@ -38,6 +38,6 @@ example :
     omega
   have hsum : 1 < ∑ i, A i :=
     (hlt 0).trans_le (Finset.single_le_sum (fun i _ ↦ Nat.zero_le (A i)) (Finset.mem_univ 0))
-  simp [one_apply, hsum.ne', fun i ↦ (hlt i).ne']
+  simp [hsum.ne', fun i ↦ (hlt i).ne']
 
 end MetaMathlibExt

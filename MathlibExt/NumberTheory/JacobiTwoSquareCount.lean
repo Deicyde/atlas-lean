@@ -94,7 +94,7 @@ divisor $1$ contributes. -/
 public theorem divChiSum_prime_pow_two (e : ℕ) : divChiSum (2 ^ e) = 1 := by
   rw [divChiSum, Nat.divisors_prime_pow Nat.prime_two, Finset.sum_map, Function.Embedding.coeFn_mk]
   rw [Finset.sum_eq_single 0]
-  · simp [ZMod.χ₄_nat_eq_if_mod_four]
+  · simp
   · intro j _ hj0
     obtain ⟨c, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj0
     have hmod : (2 ^ (c + 1)) % 2 = 0 := by

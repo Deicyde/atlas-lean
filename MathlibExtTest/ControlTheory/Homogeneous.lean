@@ -27,7 +27,7 @@ example :
   rw [homogeneousMatrix_mulVec_elim]
   congr 1
   ext i
-  fin_cases i <;> simp [rotZ, Matrix.mulVec, dotProduct] <;> norm_num
+  fin_cases i <;> simp [rotZ] <;> norm_num
 
 -- At `w = 0` the translation vanishes: the vector action.
 example :
@@ -48,6 +48,6 @@ example :
   rw [homogeneousMatrix_mulVec_elim]
   congr 1
   ext i
-  fin_cases i <;> simp [rotZ, Matrix.mulVec, dotProduct] <;> norm_num
+  fin_cases i <;> simp [rotZ] <;> norm_num
 
 #print axioms homogeneousMatrix_mulVec_elim

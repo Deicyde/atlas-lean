@@ -31,8 +31,7 @@ example :
         - !![1, 1; 0, 2] *ᵥ ![1, -1] - ![1, 3] := by
   ext i
   fin_cases i <;>
-    simp [massEx, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
-      Fin.sum_univ_three] <;> norm_num
+    simp [massEx, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> norm_num
 
 example :
     ![1 / 2, 14 / 3]
@@ -41,8 +40,7 @@ example :
   (Matrix.mulVec_eq_iff_inv_mulVec (A := massEx) massEx_unit).mp (by
       ext i
       fin_cases i <;>
-        simp [massEx, Matrix.mulVec, dotProduct, Fin.sum_univ_two,
-          Fin.sum_univ_three] <;> norm_num)
+        simp [massEx, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> norm_num)
 
 -- The zero mass matrix is excluded: its determinant is not a unit,
 -- and the inversion equivalence fails for it.
@@ -53,7 +51,7 @@ example : ¬ IsUnit (0 : Matrix (Fin 2) (Fin 2) ℝ).det := by
 example :
     (0 : Matrix (Fin 2) (Fin 2) ℝ) *ᵥ ![1, 0] = 0
       ∧ ![1, 0] ≠ (0 : Matrix (Fin 2) (Fin 2) ℝ)⁻¹ *ᵥ 0 := by
-  refine ⟨by simp [Matrix.mulVec], ?_⟩
+  refine ⟨by simp, ?_⟩
   simp
 
 -- Gravity only (τ = 0, v = 0, g = (0, 9)): the acceleration is

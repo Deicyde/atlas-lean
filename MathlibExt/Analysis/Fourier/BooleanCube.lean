@@ -133,14 +133,14 @@ $\chi_S(x) = \prod_{i \in S} x_i$ on $\{-1, 1\}^n$ equals $1$, that is,
 $\widehat{\chi_S}(S) = 1$. -/
 @[simp] theorem boolFourierCoeff_cubeChi_self (n : ℕ) (S : Finset (Fin n)) :
     boolFourierCoeff n (cubeChi n S) S = 1 := by
-  simp [boolFourierCoeff, Fintype.card_ne_zero]
+  simp [boolFourierCoeff]
 
 /-- **Empty Fourier coefficient of a constant function.** For every $n \in \mathbb{N}$ and every
 real $c$, the normalized Fourier coefficient at the empty set of the constant function
 $x \mapsto c$ on the Boolean cube $\{-1, 1\}^n$ equals $c$. This includes dimension $n = 0$. -/
 @[simp] theorem boolFourierCoeff_const_empty (n : ℕ) (c : ℝ) :
     boolFourierCoeff n (fun _ => c) ∅ = c := by
-  simp [boolFourierCoeff, Fintype.card_ne_zero]
+  simp [boolFourierCoeff]
 
 /-- **The zero function satisfies every Fourier degree bound.** For all natural numbers $n$ and
 $d$, the zero function on the Boolean cube of dimension $n$ has Fourier degree at most $d$. -/

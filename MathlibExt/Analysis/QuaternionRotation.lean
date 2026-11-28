@@ -96,7 +96,7 @@ theorem rotMatrix_transpose_mul_self (q : ℍ) :
       = (normSq q) ^ 2 • (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
   ext a b
   fin_cases a <;> fin_cases b <;>
-    simp [rotMatrix, imCoords, imBasis, Matrix.mul_apply, Matrix.transpose_apply,
+    simp [rotMatrix, imCoords, imBasis, Matrix.mul_apply,
       Fin.sum_univ_three, Quaternion.normSq_def', Function.swap] <;>
     ring
 

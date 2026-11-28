@@ -257,7 +257,7 @@ private theorem height_eq_of_isMaximal_mvPolynomial (L : Type u) [Field L] :
     have hle : (𝔭.height : WithBot ℕ∞) ≤ ringKrullDim (MvPolynomial (Fin 0) L) :=
       Ideal.height_le_ringKrullDim_of_ne_top h𝔭.ne_top
     have hkr : ringKrullDim (MvPolynomial (Fin 0) L) = 0 := by
-      simp [MvPolynomial.ringKrullDim_of_isNoetherianRing,
+      simp [
         ringKrullDim_eq_zero_of_field]
     rw [hkr] at hle
     have : 𝔭.height ≤ 0 := by exact_mod_cast hle

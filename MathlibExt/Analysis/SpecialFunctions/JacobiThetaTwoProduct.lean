@@ -54,7 +54,7 @@ public theorem jacobiTheta₂_eq_tprod (z τ : ℂ) (hτ : 0 < τ.im) :
   have hQ : ‖Q‖ < 1 := by
     rw [hQdef, Complex.norm_exp]
     have hre : (π * I * τ).re = -π * τ.im := by
-      simp [Complex.mul_re, Complex.mul_im, Real.pi_pos.le]
+      simp [Complex.mul_re, Complex.mul_im]
     rw [hre, Real.exp_lt_one_iff]
     have hpi : (0 : ℝ) < π := Real.pi_pos
     nlinarith

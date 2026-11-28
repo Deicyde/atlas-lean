@@ -46,7 +46,7 @@ public example : ¬ Function.Injective
   intro hinj
   have h02 : (0 : ℤ) = 2 := hinj (by
     simp only [Prod.mk.injEq, Ideal.Quotient.eq]
-    constructor <;> simp [Ideal.mem_span_singleton])
+    constructor <;> simp)
   omega
 
 end IdealMilnorSquareTest

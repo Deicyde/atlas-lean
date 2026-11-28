@@ -76,7 +76,7 @@ theorem markov_setIntegral_shift
   set ν := Measure.map (⇑e.symm) μ
 
   have hP_eq : P_μ = K ∘ₘ ν := by
-    simp only [P_μ, MarkovChainPathMeasure,
+    simp only [P_μ,
       MathlibExt.Probability.MarkovChainConstruction.markovChainMeasure,
       Kernel.trajMeasure, K, ν, κ']
     rfl

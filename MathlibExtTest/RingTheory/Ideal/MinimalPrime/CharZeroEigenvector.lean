@@ -53,4 +53,4 @@ example (p : ℕ) (hp : 0 < p) : ¬ CharZero (ZMod p) := by
   have hinj : Function.Injective ((↑) : ℕ → ZMod p) := Nat.cast_injective
   apply hp.ne'
   apply hinj
-  simp [CharP.cast_eq_zero (R := ZMod p) (p := p)]
+  simp

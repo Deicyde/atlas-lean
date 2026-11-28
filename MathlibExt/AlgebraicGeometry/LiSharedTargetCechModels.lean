@@ -140,7 +140,7 @@ def matchingDifference (z : SimplexCategory) :
     embedSourceCoefficient g J t L G B I v z a (x.2 (sourceLabels L v a) i)
   map_add' x y := by
     funext v a i
-    simp only [Pi.add_apply, Prod.fst_add, Prod.snd_add, map_add, LinearMap.add_apply]
+    simp only [Pi.add_apply, Prod.fst_add, Prod.snd_add, map_add]
     change derivative g J t I ((G v).mode z a)
       (((((V v).localModel I).comparison z).hom (x.1 v) a) +
         ((((V v).localModel I).comparison z).hom (y.1 v) a))
@@ -151,7 +151,7 @@ def matchingDifference (z : SimplexCategory) :
     abel
   map_smul' r x := by
     funext v a i
-    simp only [Pi.smul_apply, Prod.smul_fst, Prod.smul_snd, map_smul, LinearMap.smul_apply,
+    simp only [Pi.smul_apply, Prod.smul_fst, Prod.smul_snd, map_smul,
       RingHom.id_apply, smul_sub]
     change derivative g J t I ((G v).mode z a)
       (r • ((((V v).localModel I).comparison z).hom (x.1 v) a))

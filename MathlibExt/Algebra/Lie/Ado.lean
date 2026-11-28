@@ -122,7 +122,7 @@ private theorem adoAbelianShear_mul_eq_zero
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [IsLieAbelian L]
     (x y : L) :
     adoAbelianShear (K := K) x * adoAbelianShear (K := K) y = 0 := by
-  ext p <;> simp [adoAbelianShear, adoAbelianShearLinear, Module.End.mul_apply]
+  ext p <;> simp [adoAbelianShear, adoAbelianShearLinear]
 
 private theorem ado_faithful_of_faithful_on_center
     {K L V : Type*} [Field K] [LieRing L] [LieAlgebra K L]

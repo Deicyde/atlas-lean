@@ -58,7 +58,7 @@ example : ¬ IsUnit ((Matrix.of fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ))ᵀ *
     (Matrix.isUnit_iff_isUnit_det _).mp h
   have hentry : ∀ i j, (((Matrix.of fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ))ᵀ *
       Matrix.of fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)) i j) = 2 :=
-    fun i j => by simp [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply]
+    fun i j => by simp [Matrix.mul_apply, Matrix.of_apply]
   have hdet0 : (((Matrix.of fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ))ᵀ *
       Matrix.of fun (_ : Fin 2) (_ : Fin 2) => (1 : ℝ)).det) = 0 := by
     rw [Matrix.det_fin_two, hentry 0 0, hentry 0 1, hentry 1 0, hentry 1 1]

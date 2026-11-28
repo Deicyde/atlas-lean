@@ -174,12 +174,12 @@ end Branch
 def nodeBranch1 (Q : CommMonCat.{1}) (rho : Q) : nodeMonoid Q rho ⟶ Q :=
   pushout.desc (𝟙 Q) ((_root_.CategoryTheory.Limits.prod.fst :
     _root_.CategoryTheory.Limits.prod NatMonoid NatMonoid ⟶ NatMonoid) ≫ smoothingMap Q rho) (by
-    simp [diagonalNat, Category.assoc])
+    simp [diagonalNat])
 
 def nodeBranch2 (Q : CommMonCat.{1}) (rho : Q) : nodeMonoid Q rho ⟶ Q :=
   pushout.desc (𝟙 Q) ((_root_.CategoryTheory.Limits.prod.snd :
     _root_.CategoryTheory.Limits.prod NatMonoid NatMonoid ⟶ NatMonoid) ≫ smoothingMap Q rho) (by
-    simp [diagonalNat, Category.assoc])
+    simp [diagonalNat])
 
 abbrev IntegerMonoid : CommMonCat.{1} := .of (ULift.{1} (Multiplicative ℤ))
 

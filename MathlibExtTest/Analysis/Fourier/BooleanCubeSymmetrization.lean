@@ -53,7 +53,7 @@ theorem totalDegree_parity_two :
   have hC2ne : MvPolynomial.C (2 : ℝ) ≠ (0 : MvPolynomial (Fin 2) ℝ) := by
     intro h
     have hcon := congrArg (MvPolynomial.eval (fun _ : Fin 2 => (0 : ℝ))) h
-    simp only [MvPolynomial.eval_C, MvPolynomial.eval_zero] at hcon
+    simp only [MvPolynomial.eval_C] at hcon
     norm_num at hcon
   have hXXne : (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) ℝ) ≠ 0 :=
     mul_ne_zero hX0ne hX1ne
@@ -136,7 +136,7 @@ theorem not_approx_parity_const :
     omega
   intro h
   have h0 := h fun _ => false
-  simp [hammingWeight, parityFunction, hOdd, MvPolynomial.eval_C] at h0
+  simp [hammingWeight, parityFunction, hOdd] at h0
   norm_num at h0
 
 end BooleanCube

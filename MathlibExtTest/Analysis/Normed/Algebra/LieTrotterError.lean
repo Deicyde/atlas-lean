@@ -35,14 +35,14 @@ theorem trotterStep_diagonal (a b : Fin 2 → ℝ) (t : ℝ) :
     rw [Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
     congr 1
     ext i
-    simp [Pi.mul_apply, mul_comm]
+    simp [mul_comm]
   rw [trotterStep_of_commute hcomm]
   congr 1
   congr 1
   first | rw [Matrix.diagonal_add] | rw [← Matrix.diagonal_add]
   congr 1
   ext i
-  simp [Pi.add_apply, Complex.ofReal_add]
+  simp [Complex.ofReal_add]
 
 #print axioms trotterStep_of_commute
 #print axioms norm_trotterStep_sub_exp_le

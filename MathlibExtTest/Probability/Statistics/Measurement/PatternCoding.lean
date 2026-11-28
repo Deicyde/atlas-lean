@@ -58,9 +58,9 @@ private noncomputable def antiCorrelatedPMF : PMF (Fin 2 → Bool) :=
           · exfalso
             apply hne
             rw [← hx10, hx01]
-          · simp [hx10, hx01, hne]
+          · simp [hx10, hne]
         · by_cases hx01 : x = pattern01
-          · simp [hx10, hx01, Ne.symm hne]
+          · simp [hx01, Ne.symm hne]
           · simp [hx10, hx01]
       simp_rw [hfun]
       rw [Finset.sum_add_distrib]
@@ -163,9 +163,9 @@ private theorem test_antiCorrelated_moments :
         · exfalso
           apply pattern10_ne_pattern01
           rw [← hx10, hx01]
-        · simp [hx10, hx01, pattern10_ne_pattern01]
+        · simp [hx10, pattern10_ne_pattern01]
       · by_cases hx01 : x = pattern01
-        · simp [hx10, hx01, Ne.symm pattern10_ne_pattern01]
+        · simp [hx01, Ne.symm pattern10_ne_pattern01]
         · simp [hx10, hx01]
     simp_rw [hfun]
     rw [Finset.sum_add_distrib]

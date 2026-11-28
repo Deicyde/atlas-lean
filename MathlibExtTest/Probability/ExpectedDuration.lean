@@ -50,5 +50,5 @@ example : (∫ ω, ⨆ p : Fin 2, pathDuration (fun j : Fin 2 => fun _ : ℝ => 
       convert h using 1
       norm_num
   constructor
-  · simp [pathDuration, integral_dirac, hsup]
-  · simp [integral_dirac, hsup]
+  · simp [pathDuration, hsup]
+  · simp [hsup]

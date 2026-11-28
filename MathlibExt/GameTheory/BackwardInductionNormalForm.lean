@@ -141,9 +141,9 @@ theorem assemble_restrict {ι : Type*} [DecidableEq ι]
     {t : PerfectInfoGame ι} (τ : Profile t) :
     assemble (fun i => restrict τ i) = τ := by
   induction τ with
-  | leaf payoff => simp only [assemble, assemble_leaf]
+  | leaf payoff => simp only [assemble]
   | node j child a sub ih =>
-      simp only [assemble, assemble_node]
+      simp only [assemble]
       simp only [restrict_node]
       congr 1
       · rw [dite_eq_left True.intro]
@@ -159,11 +159,11 @@ theorem restrict_assemble {ι : Type*} [DecidableEq ι]
     restrict (assemble σ) i = σ i := by
   induction t with
   | leaf payoff =>
-      simp only [assemble, assemble_leaf, restrict_leaf]
+      simp only [assemble, restrict_leaf]
       exact match (σ i) with
         | PUnit.unit => rfl
   | node j child ih =>
-      simp only [assemble, assemble_node]
+      simp only [assemble]
       simp only [restrict_node]
       apply Prod.ext
       · dsimp only
@@ -219,11 +219,11 @@ private theorem deviation_assemble_of_agree {ι : Type*} [DecidableEq ι]
   induction t with
   | leaf payoff =>
       intro σ σ' h
-      simp only [assemble, assemble_leaf]
+      simp only [assemble]
       exact Profile.Deviation.leaf payoff
   | node k child ih =>
       intro σ σ' h
-      simp only [assemble, assemble_node]
+      simp only [assemble]
       by_cases hkj : k = j
       · subst hkj
         refine Profile.Deviation.self _ _ _ _ _ ?_

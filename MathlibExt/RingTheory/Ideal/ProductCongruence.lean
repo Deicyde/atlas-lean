@@ -175,7 +175,7 @@ private theorem map_drinP_eq_zero (q : ℕ) [Fact q.Prime] [NeZero q] :
     (MvPolynomial.X 1) (MvPolynomial.X 0)
   unfold drinP
   simp only [map_sub, map_mul, map_prod, map_add, map_pow, MvPolynomial.map_X,
-    MvPolynomial.map_C, map_natCast]
+    map_natCast]
   have hC : ∀ c : ZMod q, ((c.val : ℕ) : MvPolynomial (Fin 2) (ZMod q)) =
       algebraMap (ZMod q) (MvPolynomial (Fin 2) (ZMod q)) c := by
     intro c
@@ -185,7 +185,7 @@ private theorem map_drinP_eq_zero (q : ℕ) [Fact q.Prime] [NeZero q] :
       (MvPolynomial.C ((c.val : ℕ) : ZMod q) : MvPolynomial (Fin 2) (ZMod q)) =
       algebraMap (ZMod q) (MvPolynomial (Fin 2) (ZMod q)) c := by
     intro c; rw [ZMod.natCast_zmod_val]; rfl
-  simp only [hC, hC2]
+  simp only [hC]
   rw [key, ← pow_sub_one_mul hq0 (MvPolynomial.X 0 : MvPolynomial (Fin 2) (ZMod q))]
   ring
 
@@ -221,8 +221,8 @@ public theorem Ideal.mul_prod_sub_mem_pow_of_sub_mem_sq_of_natCast_mem
           (x₀ * x₁ ^ q - x₀ ^ q * x₁) := by
       unfold drinP
       simp only [map_sub, map_mul, map_prod, map_add, map_pow,
-        MvPolynomial.eval₂Hom_X', MvPolynomial.eval₂Hom_C, map_natCast,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+        MvPolynomial.eval₂Hom_X', map_natCast,
+        Matrix.cons_val_zero, Matrix.cons_val_one]
     rw [← heval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_eq']
     refine Ideal.sum_mem _ fun m hm => ?_
     obtain ⟨k, hk⟩ := dvd_coeff_drinP q m
@@ -230,7 +230,7 @@ public theorem Ideal.mul_prod_sub_mem_pow_of_sub_mem_sq_of_natCast_mem
       have hw := drinP_isHomogeneous q (MvPolynomial.mem_support_iff.mp hm)
       simpa [Finsupp.weight_apply, Finsupp.sum_fintype, Fin.sum_univ_two] using hw
     rw [hk, map_mul, map_natCast, Fin.prod_univ_two]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     have hmon : x₀ ^ m 0 * x₁ ^ m 1 ∈ 𝔪 ^ (q + 1) := by
       rw [← hdeg, pow_add]
       exact Ideal.mul_mem_mul (Ideal.pow_mem_pow hx₀ _) (Ideal.pow_mem_pow hx₁ _)

@@ -236,7 +236,7 @@ private theorem tendsto_Efun : Tendsto (Efun a b) atImInfty (𝓝 1) := by
   have h4 := (tendsto_E (by norm_num : 3 ≤ 4) ⟨2, rfl⟩).pow a
   have h6 := (tendsto_E (by norm_num : 3 ≤ 6) ⟨3, rfl⟩).pow b
   have h__af := h4.mul h6
-  simp [Efun] at h__af
+  simp at h__af
   exact h__af
 
 private theorem isBoundedAtImInfty_Efun : IsBoundedAtImInfty (Efun a b) :=

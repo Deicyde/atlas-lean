@@ -1205,7 +1205,7 @@ private theorem psi_natural
   have hj : ψ'.comp (Algebra.TensorProduct.includeRight : S₁ →ₐ[R] B ⊗[R] S₁) =
       (Algebra.TensorProduct.includeRight : S₁ →ₐ[R] B' ⊗[R] S₁) := by
     apply AlgHom.ext; intro s
-    simp [ψ', Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.map_tmul]
+    simp [ψ', Algebra.TensorProduct.includeRight_apply]
   have h1 : ((e (B' ⊗[R] S₁) (Algebra.TensorProduct.includeRight : S₁ →ₐ[R] B' ⊗[R] S₁))
       (F.map (algToUnder ψ') (yOf e φ hbij f))).1 = ψ'.comp (gOf hbij f) := by
     rw [← e_congr F S₁ C₁ e hj]

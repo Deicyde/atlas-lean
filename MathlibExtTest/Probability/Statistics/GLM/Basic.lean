@@ -101,7 +101,7 @@ theorem glmScore_X₁ (β : Fin 1 → ℝ) :
   funext k
   fin_cases k
   simp only [CanonicalCumulant.glmScore, glmPredictor_X₁]
-  simp [gaussian, X₁, y₁, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [gaussian, X₁, y₁]
   ring
 
 /-- The Hessian from the definition: `-Xᵀ X / 2 = -(1 + 4) / 2`, the same at every `β`. -/

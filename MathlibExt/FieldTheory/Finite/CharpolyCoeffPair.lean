@@ -616,19 +616,17 @@ private noncomputable def cubicPoly (e : F × F × F) : Polynomial F :=
       Polynomial.C e.2.2
 
 private theorem cubicPoly_coeff_three (e : F × F × F) : (cubicPoly e).coeff 3 = 1 := by
-  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_X,
-      Polynomial.coeff_C]
+  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul]
 
 private theorem cubicPoly_coeff_two (e : F × F × F) : (cubicPoly e).coeff 2 = -e.1 := by
-  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_X,
-      Polynomial.coeff_C]
+  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul]
 
 private theorem cubicPoly_coeff_one (e : F × F × F) : (cubicPoly e).coeff 1 = e.2.1 := by
-  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_X,
+  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul,
       Polynomial.coeff_C]
 
 private theorem cubicPoly_coeff_zero (e : F × F × F) : (cubicPoly e).coeff 0 = -e.2.2 := by
-  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_C_mul, Polynomial.coeff_X,
+  simp [cubicPoly, Polynomial.coeff_X_pow, Polynomial.coeff_X,
       Polynomial.coeff_C]
 
 private theorem cubicPoly_ne_zero (e : F × F × F) : cubicPoly e ≠ 0 := by

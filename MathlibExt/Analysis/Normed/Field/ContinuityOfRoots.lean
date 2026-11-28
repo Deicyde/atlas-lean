@@ -69,7 +69,7 @@ private lemma l1Norm_lt_add_one_of_l1Norm_sub_lt_one (f g : K[X])
         by_contra hall
         push Not at hall
         have heq : g.coeff i = f.coeff i - fg.coeff i := by
-          simp [fg, coeff_sub]
+          simp [fg]
         rw [heq, hall.1, hall.2, sub_zero] at hi
         exact hi rfl
       · intro _ _ _
@@ -79,7 +79,7 @@ private lemma l1Norm_lt_add_one_of_l1Norm_sub_lt_one (f g : K[X])
       apply Finset.sum_le_sum
       intro i _
       have heq : g.coeff i = f.coeff i - fg.coeff i := by
-        simp [fg, coeff_sub]
+        simp [fg]
       rw [heq]
       calc
         v (f.coeff i - fg.coeff i) = v (f.coeff i + (-fg.coeff i)) := by
