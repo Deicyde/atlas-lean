@@ -40,6 +40,14 @@ namespace MathlibExt.MeasureTheory.OptimalTransport.KantorovichWanted
 
 Strong Kantorovich duality on products of nonempty compact
 metric Borel probability spaces with continuous cost.
+
+## References
+
+* Cédric Villani, *Optimal Transport: Old and New*, Grundlehren der mathematischen
+  Wissenschaften 338, Springer, 2009, Chapter 1, Definition 1.1 (couplings), and Chapter 5
+  (Kantorovich duality).
+* The characterization `isCoupling_iff_map` was moved from
+  `MathlibExt.MeasureTheory.OptimalTransport.Existence`.
 -/
 
 /-- **Coupling of two probability measures.** Let $\mu$ and $\nu$ be probability measures on
@@ -52,6 +60,18 @@ def IsCoupling {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     (π : ProbabilityMeasure (X × Y)) : Prop :=
   (μ : Measure X) = (π : Measure (X × Y)).map Prod.fst ∧
     (ν : Measure Y) = (π : Measure (X × Y)).map Prod.snd
+
+/-- A joint probability measure is a coupling exactly
+when its two projected probability measures are the prescribed marginals. -/
+theorem isCoupling_iff_map {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    (μ : ProbabilityMeasure X) (ν : ProbabilityMeasure Y)
+    (π : ProbabilityMeasure (X × Y)) :
+    IsCoupling μ ν π ↔ π.map Prod.fst = μ ∧ π.map Prod.snd = ν := by
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨Subtype.ext h1.symm, Subtype.ext h2.symm⟩
+  · rintro ⟨h1, h2⟩
+    exact ⟨(congrArg Subtype.val h1).symm, (congrArg Subtype.val h2).symm⟩
 
 /-- **Values of the transport cost over couplings.** Let $\mu$ and $\nu$ be probability measures
 on measurable spaces $X$ and $Y$, and let $c : X \times Y \to \mathbb{R}$. The primal values of
