@@ -13,4 +13,4 @@
 ## C. Uniqueness
 
 - [Vanishing from the energy identity](weak-parabolic-unique-of-energy.md)
-- [Uniqueness of weak solutions of `∂ₜu = ∂ₓ(κ ∂ₓu) + F` on `(0, 1)`](weak-parabolic-unique.md)
+- [Uniqueness of weak solutions of $\partial_t u = \partial_x(\kappa\, \partial_x u) + F$ on $(0, 1)$](weak-parabolic-unique.md)

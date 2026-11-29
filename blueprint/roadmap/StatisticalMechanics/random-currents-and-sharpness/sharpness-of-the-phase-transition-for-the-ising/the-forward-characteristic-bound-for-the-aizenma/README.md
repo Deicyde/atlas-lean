@@ -6,4 +6,4 @@
 
 ## B. Application to the infinite-graph magnetization
 
-- [Abfc abig forward characteristic of exhaustion](abfc-abig-forward-characteristic-of-exha.md)
+- [Forward characteristic bound for the magnetization along an exhaustion](abfc-abig-forward-characteristic-of-exha.md)

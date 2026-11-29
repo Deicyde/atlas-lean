@@ -1,8 +1,7 @@
-# Owr exists not exterior Hyp
+# The exterior condition fails for some boundary dart
 
-The exterior hypothesis `hExt` used in this file (every site outside `K` is joined, by a lattice
-path avoiding the support of the orbit loop of `e`, to a site weakly left of that loop) fails for
-some boundary dart of every finite nonempty `K`. Take `c ∈ K` with least first coordinate and `e`
-the dart from `c` to `c - (1,0)`: the face label `dartFace e = c - (1,1)` lies outside `K` and on
-the orbit loop of `e`, so no path from it avoids the loop. In particular `hExt` cannot hold for all
-boundary darts of a finite nonempty set.
+Let $K \subseteq \mathbb{Z}^2$ be a finite set of sites of the square lattice and call a dart a [boundary dart](../../../GraphTheory/planar-graphs-and-minors/boundary-contours-in-the-square-lattice/is-boundary-dart.md) of $K$ when its tail lies in $K$ and its head does not. Write $\sigma_K$ for the [boundary successor map](../../../GraphTheory/planar-graphs-and-minors/boundary-contours-in-the-square-lattice/dart-next.md) of $K$. Label each unit square of the plane by its lower left corner and write $F(f) \in \mathbb{Z}^2$ for the label of the [square to the left](../../../Probability/percolation/phase-transition/peierls-argument-for-bond-percolation/dart-face.md) of a dart $f$. For a boundary dart $e$, let $n \ge 1$ be the period of $e$ under $\sigma_K$ chosen in the construction of the [orbit loop](../../../GraphTheory/planar-graphs-and-minors/boundary-contours-in-the-square-lattice/olb-orbit-loop.md) ($\sigma_K^n(e) = e$), and let $\gamma_e$ be the orbit loop of $e$: the closed walk $F(e), F(\sigma_K(e)), \dots, F(\sigma_K^n(e)) = F(e)$ in the square lattice, with vertex set $V(\gamma_e)$.
+
+Assume $K$ is nonempty. Then there is a boundary dart $e$ of $K$ for which the following fails: every site $z \notin K$ is joined, by a lattice walk none of whose vertices lies in $V(\gamma_e)$, to a site whose first coordinate is at most the first coordinate of every vertex of $\gamma_e$.
+
+One such dart: take $c \in K$ with least first coordinate and let $e$ be the dart from $c$ to $c - (1, 0)$. The square to its left has label $c - (1, 1)$, which lies outside $K$ and is a vertex of $\gamma_e$, so no walk from it avoids $V(\gamma_e)$. In particular the condition cannot hold for every boundary dart of a finite nonempty set.

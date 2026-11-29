@@ -4,7 +4,7 @@
 - [Align Value](align-value.md)
 - [Erases To](erases-to.md)
 - [Is Pair Alignment Of](is-pair-alignment-of.md)
-- [Pair Dist](pair-dist.md)
+- [Optimal pairwise alignment value](pair-dist.md)
 - [MSAlignment](msalignment.md)
 - [Ms Erases To](ms-erases-to.md)
 - [Induced Value](induced-value.md)

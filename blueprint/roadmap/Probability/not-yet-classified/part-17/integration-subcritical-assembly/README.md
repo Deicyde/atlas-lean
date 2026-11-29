@@ -7,4 +7,4 @@
 - [Isc stretched decay](isc-stretched-decay.md)
 - [Isc Sigma bound](isc-sigma-bound.md)
 - [Isc stage2 decay](isc-stage2-decay.md)
-- [Isc subcritical decay](isc-subcritical-decay.md)
+- [Exponential decay from the differential inequality below the threshold](isc-subcritical-decay.md)

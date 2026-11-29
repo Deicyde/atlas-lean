@@ -1,6 +1,10 @@
-# Owr rev Match of winding
+# Boundary edges of the left region from an odd interior site
 
-`OrbitWindingRevMatch` from the exterior hypothesis `hExt`, a site `z0 ∈ K` with odd ray count,
-and lattice paths from every site of `K` to `z0` avoiding the orbit loop. The exterior hypothesis
-`hExt` fails whenever the orbit of `e` contains the leftward dart out of a leftmost site of `K`
-(`owr_exists_not_exteriorHyp`); no boundary dart is shown here to satisfy it.
+Let $K \subseteq \mathbb{Z}^2$ be a finite set of sites of the square lattice and let $e$ be a [boundary dart](../../../GraphTheory/planar-graphs-and-minors/boundary-contours-in-the-square-lattice/is-boundary-dart.md) of $K$, a dart whose tail lies in $K$ and whose head does not. Write $\sigma_K$ for the [boundary successor map](../../../GraphTheory/planar-graphs-and-minors/boundary-contours-in-the-square-lattice/dart-next.md) of $K$. Label each unit square of the plane by its lower left corner and write $F(f) \in \mathbb{Z}^2$ for the label of the [square to the left](../../../Probability/percolation/phase-transition/peierls-argument-for-bond-percolation/dart-face.md) of a dart $f$. Let $n \ge 1$ be the period of $e$ under $\sigma_K$ chosen in the construction of the [orbit loop](../../../GraphTheory/planar-graphs-and-minors/boundary-contours-in-the-square-lattice/olb-orbit-loop.md) ($\sigma_K^n(e) = e$; not necessarily the minimal period), and let $\gamma$ be the orbit loop of $e$: the closed walk $F(e), F(\sigma_K(e)), \dots, F(\sigma_K^n(e)) = F(e)$ in the square lattice, with vertex set $V(\gamma)$. For a site $z = (z_0, z_1)$ let $r(z)$ be its [ray count](../../../GraphTheory/planar-graphs-and-minors/discrete-jordan-curve-theorem-for-the-square-lat/jec-ray-count.md), the number of steps of $\gamma$, counted with multiplicity, along vertical edges $\{(c, z_1 - 1), (c, z_1)\}$ with $c \le z_0 - 1$, and let $W = \{z : r(z) \text{ odd}\}$ be the [left region](../../../GraphTheory/planar-graphs-and-minors/discrete-jordan-curve-theorem-for-the-square-lat/jec-left-region.md) of $\gamma$.
+Say that a lattice edge $\{x, y\}$ (a pair of nearest neighbours) is a boundary edge of a set $S \subseteq \mathbb{Z}^2$ if exactly one of $x, y$ lies in $S$.
+
+Assume that every site $z \notin K$ is joined, by a lattice walk none of whose vertices lies in $V(\gamma)$, to a site whose first coordinate is at most the first coordinate of every vertex of $\gamma$.
+Assume also that there is a site $z^* \in K$ with $r(z^*)$ odd such that every site of $K$ is joined to $z^*$ by a lattice walk none of whose vertices lies in $V(\gamma)$.
+Then every boundary edge of $W$ is a boundary edge of $K$ (the [reverse boundary match](../orbit-fills-winding/orbit-winding-rev-match.md) for the orbit of $e$).
+
+The first assumption, on sites outside $K$, fails for some boundary dart of every finite nonempty $K$ ([the exterior condition fails for some boundary dart](owr-exists-not-exterior-hyp.md)).

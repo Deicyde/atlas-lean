@@ -11,7 +11,7 @@
 - [Sir Rate Matrix](sir-rate-matrix.md)
 - [Count](count.md)
 - [Susceptible Half Edges](susceptible-half-edges.md)
-- [Epidemic Prob](epidemic-prob.md)
+- [Epidemic probability on a random graph with given degrees](epidemic-prob.md)
 
 ## The degree conditions and the limit functions
 

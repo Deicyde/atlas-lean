@@ -8,7 +8,7 @@
 - [All Place Iso](all-place-iso-2.md)
 - [Tensor](tensor.md)
 - [Power](power.md)
-- [All Place Dual](all-place-dual.md)
+- [Completed fibres of the dual line bundle at all places](all-place-dual.md)
 - [Dual](dual.md)
 - [All Place Pullback](all-place-pullback.md)
 - [Pullback](pullback.md)

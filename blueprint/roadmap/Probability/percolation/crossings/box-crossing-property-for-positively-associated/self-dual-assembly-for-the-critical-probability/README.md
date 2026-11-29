@@ -13,5 +13,5 @@
 - [Half mem subcritical Densities](half-mem-subcritical-densities.md)
 - [Half le critical Probability of subcritical](half-le-critical-probability-of-subcriti.md)
 - [Critical Probability le half of sharp Threshold](critical-probability-le-half-of-sharp-th.md)
-- [Critical Probability eq half of self Dual Assembly](critical-probability-eq-half-of-self-dua.md)
+- [Critical probability one half from a self-dual assembly](critical-probability-eq-half-of-self-dua.md)
 - [No percolation at pc of self Dual Assembly](no-percolation-at-pc-of-self-dual-assemb.md)

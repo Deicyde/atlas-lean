@@ -1,4 +1,10 @@
-# Fkd diff ineq pointwise
+# Combining a covariance bound with a Russo-type bound
 
-Pointwise combination of the covariance bound `hcov` (from OSSS) and the Russo-type bound
-`hRusso`: `(c_R n / (4 Σ)) θ (1 - θ) ≤ θ'`.
+Let $n \in \mathbb{N}$ and let $c_R, \Sigma, \theta, \theta', S$ be real numbers with
+$\Sigma > 0$ and $c_R \ge 0$. If
+
+$$\frac{n}{4\Sigma}\,\theta(1 - \theta) \le S \qquad\text{and}\qquad c_R\, S \le \theta',$$
+
+then
+
+$$\frac{c_R\, n}{4\Sigma}\,\theta(1 - \theta) \le \theta'.$$
