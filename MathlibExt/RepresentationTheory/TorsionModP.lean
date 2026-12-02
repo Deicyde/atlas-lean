@@ -468,8 +468,7 @@ private theorem main (hG : (Nat.card G).Coprime p) (n : ℕ) : ∀ (A : Type*) [
   have hp0 : ∀ a : A, p • a ∈ P := fun a => by
     rw [← natCast_zsmul]; exact Submodule.smul_mem_pointwise_smul _ _ _ Submodule.mem_top
   by_cases htop : P = ⊤
-  ·
-    have hsurj : Function.Surjective (fun a : A => (p : ℤ) • a) := fun b => by
+  · have hsurj : Function.Surjective (fun a : A => (p : ℤ) • a) := fun b => by
       have hb : b ∈ P := htop ▸ Submodule.mem_top
       obtain ⟨a, -, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hb
       exact ⟨a, rfl⟩
@@ -486,8 +485,7 @@ private theorem main (hG : (Nat.card G).Coprime p) (n : ℕ) : ∀ (A : Type*) [
       rw [(Submodule.Quotient.mk_eq_zero P).2 (htop ▸ Submodule.mem_top),
         (Submodule.Quotient.mk_eq_zero P).2 (htop ▸ Submodule.mem_top)]⟩
     exact ⟨equivOfSubsingleton _ _⟩
-  ·
-    obtain ⟨a₀, ha₀⟩ : ∃ a : A, a ∉ P := by
+  · obtain ⟨a₀, ha₀⟩ : ∃ a : A, a ∉ P := by
       by_contra h
       exact htop (eq_top_iff.2 fun a _ => not_not.1 (not_exists.1 h a))
     have hlt : Nat.card ↥P < n := hn ▸ Finite.card_subtype_lt ha₀

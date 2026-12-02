@@ -306,8 +306,7 @@ theorem exists_primitive (hh : 0 < h) (hper : Periodic (g ∘ ofComplex) h)
       _ = 1 := Real.exp_zero
 
   refine ⟨fun τ : ℍ => ↑h / (2 * π * Complex.I) * Ψ (𝕢 h ↑τ), fun τ => ?_, ?_⟩
-  ·
-    have hchain : HasDerivAt (fun z : ℂ => ↑h / (2 * π * Complex.I) * Ψ (𝕢 h z)) (g τ) ↑τ := by
+  · have hchain : HasDerivAt (fun z : ℂ => ↑h / (2 * π * Complex.I) * Ψ (𝕢 h z)) (g τ) ↑τ := by
       have h1 : HasDerivAt (fun z : ℂ => Ψ (𝕢 h z))
           (Φ₁ (𝕢 h ↑τ) * (2 * π * Complex.I / h * 𝕢 h ↑τ)) ↑τ :=
         (hΨ _ (hqball τ)).comp (↑τ : ℂ) (hasDerivAt_qParam h ↑τ)
@@ -323,8 +322,7 @@ theorem exists_primitive (hh : 0 < h) (hper : Periodic (g ∘ ofComplex) h)
     refine hchain.congr_of_eventuallyEq ?_
     filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.im_pos] with z hz
     simp only [Function.comp_apply, ofComplex_apply_of_im_pos hz]
-  ·
-    have hΨcont : ContinuousAt Ψ 0 :=
+  · have hΨcont : ContinuousAt Ψ 0 :=
       (hΨ 0 (mem_ball_self one_pos)).differentiableAt.continuousAt
     have hq0 : Tendsto (fun τ : ℍ => 𝕢 h ↑τ) atImInfty (𝓝 0) :=
       qParam_tendsto_atImInfty hh
@@ -443,8 +441,7 @@ theorem exists_equivariantPrimitive (hΓ : Gamma N ≤ Γ) :
     intro τ
     simpa using hFprim τ
   refine ⟨Fprim, hFf, hFprim0, ?_, ?_⟩
-  ·
-    intro γ
+  · intro γ
 
     have hslash : ((f : ℍ → ℂ) ∣[(2:ℤ)] (γ : SL(2, ℤ))) = f := SL_slash_eq_self_of_mem f γ.2
     have hchain : ∀ τ : ℍ, HasDerivAt (fun z : ℂ => Fprim ((γ : SL(2, ℤ)) • ofComplex z))
@@ -454,9 +451,7 @@ theorem exists_equivariantPrimitive (hΓ : Gamma N ≤ Γ) :
       rwa [hslash] at this
     obtain ⟨c, hc⟩ := sub_eq_const_of_forall_hasDerivAt hchain hFf
     exact ⟨c, fun z => by simpa using hc z⟩
-  ·
-
-    intro δ
+  · intro δ
     obtain ⟨Gδ, hGδ, hGδ0⟩ := hmaster δ
     have hchain : ∀ τ : ℍ, HasDerivAt (fun z : ℂ => Fprim (δ • ofComplex z))
         (((f : ℍ → ℂ) ∣[(2:ℤ)] δ) τ) ↑τ := fun τ => hasDerivAt_comp_smul hFf δ τ
@@ -686,14 +681,12 @@ lemma exists_cocycle {N : ℕ} {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ �
   | none =>
 
     by_cases hcdvd : (ℓ : ℤ) ∣ c
-    ·
-      obtain ⟨c', hc'⟩ := hcdvd
+    · obtain ⟨c', hc'⟩ := hcdvd
       have hdetδ : Matrix.det !![a, (ℓ : ℤ) * b; c', d] = 1 := by
         rw [Matrix.det_fin_two_of]
         linear_combination hdetG + b * hc'
       refine ⟨⟨_, hdetδ⟩, ?_, none, ?_⟩
-      ·
-        erw [Gamma0_mem]
+      · erw [Gamma0_mem]
         show ((c' : ℤ) : ZMod N) = 0
         have hcopN : Nat.Coprime N ℓ := ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr hℓN).symm
         have hcop : IsCoprime (N : ℤ) (ℓ : ℤ) := Int.isCoprime_iff_gcd_eq_one.mpr (by
@@ -716,8 +709,7 @@ lemma exists_cocycle {N : ℕ} {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ �
           linear_combination hc'
         · show (0 * b + 1 * d : ℤ) = c' * 0 + d * 1
           ring
-    ·
-      obtain ⟨j', hj'⟩ := key c d hcdvd
+    · obtain ⟨j', hj'⟩ := key c d hcdvd
       obtain ⟨e, he⟩ := hj'
       have hdetδ : Matrix.det !![(ℓ : ℤ) * a, b - a * (j' : ℤ); c, e] = 1 := by
         rw [Matrix.det_fin_two_of]
@@ -742,8 +734,7 @@ lemma exists_cocycle {N : ℕ} {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ �
   | some j =>
 
     by_cases hpdvd : (ℓ : ℤ) ∣ (a + (j : ℤ) * c)
-    ·
-      obtain ⟨p', hp'⟩ := hpdvd
+    · obtain ⟨p', hp'⟩ := hpdvd
       have hdetδ : Matrix.det !![p', b + (j : ℤ) * d; c, (ℓ : ℤ) * d] = 1 := by
         rw [Matrix.det_fin_two_of]
         linear_combination hdetG - d * hp'
@@ -764,8 +755,7 @@ lemma exists_cocycle {N : ℕ} {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ �
           ring
         · show (0 * b + (ℓ : ℤ) * d : ℤ) = c * 0 + (ℓ : ℤ) * d * 1
           ring
-    ·
-      obtain ⟨j', hj'⟩ := key (a + (j : ℤ) * c) (b + (j : ℤ) * d) hpdvd
+    · obtain ⟨j', hj'⟩ := key (a + (j : ℤ) * c) (b + (j : ℤ) * d) hpdvd
       obtain ⟨e, he⟩ := hj'
       have hdetδ : Matrix.det
           !![a + (j : ℤ) * c, e; (ℓ : ℤ) * c, d - c * (j' : ℤ)] = 1 := by

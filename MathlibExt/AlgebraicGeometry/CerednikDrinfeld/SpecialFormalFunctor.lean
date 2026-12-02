@@ -4302,8 +4302,7 @@ theorem eq_sum_X_pow_mul_part {θ : MvPowerSeries (Fin g) R} (hθ : θ ∈ boxKe
     intro i _
     rw [if_neg]
     exact fun h => absurd (hd i) (not_lt.mpr h.1)
-  ·
-    have hne : (Finset.univ.filter fun i : Fin g => N i ≤ d i).Nonempty := by
+  · have hne : (Finset.univ.filter fun i : Fin g => N i ≤ d i).Nonempty := by
       by_contra hc
       rw [Finset.not_nonempty_iff_eq_empty, Finset.filter_eq_empty_iff] at hc
       exact hd fun i => not_le.mp (hc (Finset.mem_univ i))

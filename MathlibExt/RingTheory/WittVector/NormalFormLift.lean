@@ -3015,8 +3015,7 @@ theorem natDegree_D1_le (E : ℕ) (r : Fin (n + 1) → Fin (n + 1) → K[X]) (hr
   have hdj2 := d_le_two d hd0 hd j
   simp only [D1]
   refine (natDegree_add_le _ _).trans (max_le ((natDegree_sub_le _ _).trans (max_le ?_ ?_)) ?_)
-  ·
-    refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun k _ => ?_
+  · refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun k _ => ?_
     rcases hr j k with h | h
     · rw [h, zero_mul, natDegree_zero]; exact Nat.zero_le _
     refine natDegree_mul_le.trans ?_
@@ -3025,8 +3024,7 @@ theorem natDegree_D1_le (E : ℕ) (r : Fin (n + 1) → Fin (n + 1) → K[X]) (hr
     · have := hγd i k m hi hk
       have hdk := d_le_two d hd0 hd k
       omega
-  ·
-    refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun k _ => ?_
+  · refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun k _ => ?_
     by_cases hk : k = 0
     · subst hk; rw [hr0, mul_zero, natDegree_zero]; exact Nat.zero_le _
     rcases hr k m with h | h
@@ -3035,8 +3033,7 @@ theorem natDegree_D1_le (E : ℕ) (r : Fin (n + 1) → Fin (n + 1) → K[X]) (hr
     have := hγd i j k hi hj
     have hdk := one_le_d d hd k hk
     omega
-  ·
-    refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun k _ => ?_
+  · refine Polynomial.natDegree_sum_le_of_forall_le _ _ fun k _ => ?_
     rcases hr i k with h | h
     · rw [h, zero_mul, natDegree_zero]; exact Nat.zero_le _
     refine natDegree_mul_le.trans ?_
@@ -3156,8 +3153,7 @@ theorem main (d : Fin (n + 1) → ℕ)
     rw [hφ₀1, D1_norm γ hγ1 q hq0, sub_zero]
   · change φ₀ i j k - D1 γ q i j k = φ₀ j i k - D1 γ q j i k
     rw [hφ₀c i j k, D1_symm γ hγc q i j k]
-  ·
-    have hR : ((u * t) * φ i j k).natDegree ≤ (u * t).natDegree + (d i + d j - d k) := by
+  · have hR : ((u * t) * φ i j k).natDegree ≤ (u * t).natDegree + (d i + d j - d k) := by
       rw [hkey]
       refine (natDegree_add_le _ _).trans (max_le ?_ ?_)
       · refine natDegree_mul_le.trans ?_
@@ -3668,8 +3664,7 @@ private theorem lift_normal_form
       (∀ i j k, i ≠ 0 → j ≠ 0 → (γ' i j k).natDegree ≤ d i + d j - d k) ∧
       (∀ i j k, (γ' i j k).map π = γ i j k) := by
   by_cases hε : ε = 0
-  ·
-    subst hε
+  · subst hε
     have hinj : Function.Injective π := by
       intro x y hxy
       have : π (x - y) = 0 := by rw [map_sub, hxy, sub_self]

@@ -173,8 +173,7 @@ private theorem Padic.exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
       have := congrArg PadicInt.toZMod hrel
       simpa [map_sub, map_mul, map_pow, hpres] using this
     by_cases hY : PadicInt.toZMod Y = 0
-    ·
-      exfalso
+    · exfalso
       have hZ0 : PadicInt.toZMod Z = 0 := by
         rw [hY] at hred; simpa using hred
       have hZlt : ‖Z‖ < 1 := norm_lt_one_of_toZMod_eq_zero hZ0
@@ -199,8 +198,7 @@ private theorem Padic.exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two
       · rw [h1] at hZlt; exact lt_irrefl _ hZlt
       · rw [h1] at hXlt; exact lt_irrefl _ hXlt
       · rw [h1] at hYlt; exact lt_irrefl _ hYlt
-    ·
-      set s : ZMod p := PadicInt.toZMod Z * (PadicInt.toZMod Y)⁻¹ with hs
+    · set s : ZMod p := PadicInt.toZMod Z * (PadicInt.toZMod Y)⁻¹ with hs
       have hBs : PadicInt.toZMod B = s ^ 2 := by
         have e : PadicInt.toZMod Z ^ 2 = PadicInt.toZMod B * PadicInt.toZMod Y ^ 2 :=
           sub_eq_zero.mp hred
@@ -288,15 +286,13 @@ private theorem isotropic_of_norm_sub_one_le (a b : ℚ_[2]) (ha : ‖a‖ = 1) 
     have := (r_two_mul_eq_zero_iff (A - 1)).mpr hA1
     rwa [map_mul, map_sub, map_one, map_ofNat] at this
   rcases two_mul_sub_one_eq_zero _ h2 with h1 | h5
-  ·
-    obtain ⟨w, hw⟩ := exists_sq_eq_of_r_eq_one h1
+  · obtain ⟨w, hw⟩ := exists_sq_eq_of_r_eq_one h1
     refine ⟨w, 1, 0, fun ⟨_, h1, _⟩ ↦ one_ne_zero h1, ?_⟩
     have : (w : ℚ_[2]) ^ 2 = a := by
       have := congrArg (fun s : ℤ_[2] ↦ (s : ℚ_[2])) hw
       simpa [hA] using this
     rw [this]; ring
-  ·
-    have hr : r (A + 4 * B) = 1 := by
+  · have hr : r (A + 4 * B) = 1 := by
       rw [map_add, map_mul, map_ofNat, h5]
       exact five_add_four_mul _ (r_mul_self_of_norm_eq_one hBn)
     obtain ⟨w, hw⟩ := exists_sq_eq_of_r_eq_one hr
@@ -1001,24 +997,20 @@ private theorem local_odd (hp2 : p ≠ 2) {u v : ℤ} (hu : ¬ (p : ℤ) ∣ u) 
   have hJv := jacobiSym_isSign hp.out hv
   have hpodd : Odd p := hp.out.odd_of_ne_two hp2
   rcases hi with rfl | rfl <;> rcases hj with rfl | rfl
-  ·
-    simp only [pow_zero, one_mul, mul_zero, mul_one, iff_true]
+  · simp only [pow_zero, one_mul, mul_zero, mul_one, iff_true]
     exact Padic.exists_ternary_isotropic_of_norm_eq_one_of_ne_two p hp2 _ _ hU hV
-  ·
-    simp only [pow_zero, one_mul, pow_one, mul_one]
+  · simp only [pow_zero, one_mul, pow_one, mul_one]
     rw [iso_comm]
     change (∃ z x y : ℚ_[p], ¬ (z = 0 ∧ x = 0 ∧ y = 0) ∧
       z ^ 2 - ((p : ℚ_[p]) * v) * x ^ 2 - u * y ^ 2 = 0) ↔ _
     rw [Padic.exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two p hp2 _ _ hV hU,
       isSquare_intCast_iff_jacobiSym hp2 hu]
-  ·
-    simp only [pow_zero, one_mul, pow_one, mul_zero, mul_one]
+  · simp only [pow_zero, one_mul, pow_one, mul_zero, mul_one]
     change (∃ z x y : ℚ_[p], ¬ (z = 0 ∧ x = 0 ∧ y = 0) ∧
       z ^ 2 - ((p : ℚ_[p]) * u) * x ^ 2 - v * y ^ 2 = 0) ↔ _
     rw [Padic.exists_ternary_isotropic_prime_mul_iff_isSquare_of_ne_two p hp2 _ _ hU hV,
       isSquare_intCast_iff_jacobiSym hp2 hv]
-  ·
-    simp only [pow_one, mul_one]
+  · simp only [pow_one, mul_one]
     have hnuv : ¬ (p : ℤ) ∣ -(u * v) := by
       rw [dvd_neg]
       intro h
@@ -1126,16 +1118,14 @@ private theorem local_two {u v : ℤ} (hu : ¬ (2 : ℤ) ∣ u) (hv : ¬ (2 : �
   have hU0 : (u : ℚ_[2]) ≠ 0 := fun h ↦ by simp [h] at hU
   have h20 : (2 : ℚ_[2]) ≠ 0 := by exact_mod_cast natCast_p_ne_zero (p := 2)
   rcases hi with rfl | rfl <;> rcases hj with rfl | rfl
-  ·
-    simp only [pow_zero, one_mul, mul_one]
+  · simp only [pow_zero, one_mul, mul_one]
     change (∃ z x y : ℚ_[2], ¬ (z = 0 ∧ x = 0 ∧ y = 0) ∧
       z ^ 2 - (u : ℚ_[2]) * x ^ 2 - v * y ^ 2 = 0) ↔ _
     rw [HilbertRecipDyadicUnitsPort.units_iff _ _ hU hV, L00 hu hv,
       show (u : ℚ_[2]) - 1 = ((u - 1 : ℤ) : ℚ_[2]) by push_cast; ring,
       show (v : ℚ_[2]) - 1 = ((v - 1 : ℤ) : ℚ_[2]) by push_cast; ring,
       norm_intCast_le_two, norm_intCast_le_two]
-  ·
-    simp only [pow_zero, one_mul, pow_one, mul_one]
+  · simp only [pow_zero, one_mul, pow_one, mul_one]
     rw [iso_comm]
     change (∃ z x y : ℚ_[2], ¬ (z = 0 ∧ x = 0 ∧ y = 0) ∧
       z ^ 2 - (2 * (v : ℚ_[2])) * x ^ 2 - u * y ^ 2 = 0) ↔ _
@@ -1143,16 +1133,14 @@ private theorem local_two {u v : ℤ} (hu : ¬ (2 : ℤ) ∣ u) (hv : ¬ (2 : �
       show (u : ℚ_[2]) - 1 = ((u - 1 : ℤ) : ℚ_[2]) by push_cast; ring,
       show 2 * (v : ℚ_[2]) + u - 1 = ((2 * v + u - 1 : ℤ) : ℚ_[2]) by push_cast; ring,
       norm_intCast_le_three, norm_intCast_le_three]
-  ·
-    simp only [pow_zero, pow_one, mul_one, one_mul]
+  · simp only [pow_zero, pow_one, mul_one, one_mul]
     change (∃ z x y : ℚ_[2], ¬ (z = 0 ∧ x = 0 ∧ y = 0) ∧
       z ^ 2 - (2 * (u : ℚ_[2])) * x ^ 2 - v * y ^ 2 = 0) ↔ _
     rw [HilbertRecipDyadicTwoMulPort.two_mul_iff _ _ hU hV, L10 hu hv,
       show (v : ℚ_[2]) - 1 = ((v - 1 : ℤ) : ℚ_[2]) by push_cast; ring,
       show 2 * (u : ℚ_[2]) + v - 1 = ((2 * u + v - 1 : ℤ) : ℚ_[2]) by push_cast; ring,
       norm_intCast_le_three, norm_intCast_le_three]
-  ·
-    simp only [pow_one]
+  · simp only [pow_one]
     have hnuv : ¬ ((2 : ℕ) : ℤ) ∣ -(u * v) := by
       rw [dvd_neg]
       intro h
@@ -1330,12 +1318,10 @@ public theorem Rat.hilbertReciprocity_even_card_not_ternary_isotropic
         by_contra hps
         exact h (sym_eq_one_of_not_dvd hp (fun hd ↦ hps (hsc p hp hd)))
   refine ⟨T.preimage π (Set.injOn_of_injective hπinj), fun v ↦ ?_, ?_⟩
-  ·
-    rw [Finset.mem_preimage, hmemT _ (Rat.HeightOneSpectrum.primesEquiv v).2]
+  · rw [Finset.mem_preimage, hmemT _ (Rat.HeightOneSpectrum.primesEquiv v).2]
     change ¬ _ ↔ ¬ Iso _ _
     rw [iso_adicCompletion_iff, iso_ratCast_padic_iff_sym ha hb]
-  ·
-    have hcard : (T.preimage π (Set.injOn_of_injective hπinj)).card = T.card := by
+  · have hcard : (T.preimage π (Set.injOn_of_injective hπinj)).card = T.card := by
       rw [Finset.card_preimage]
       congr 1
       apply Finset.filter_true_of_mem

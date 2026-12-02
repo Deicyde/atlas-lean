@@ -154,8 +154,7 @@ theorem AlgebraicGeometry.exists_eq_pullback_snd_comp_of_isProper
         (IsLocallyClosed.inter
           (hy₀closed.preimage (φ ≫ pullback.snd z y).base.hom.2).isLocallyClosed
           (hdclosed.preimage φ.base.hom.2).isOpen_compl.isLocallyClosed)
-      ·
-        obtain ⟨⟨c, hc⟩, e⟩ :=
+      · obtain ⟨⟨c, hc⟩, e⟩ :=
           (pointEquivClosedPoint (pullback.snd x y ≫ y)).surjective ⟨c₀, hc₃⟩
         obtain rfl : c (IsLocalRing.closedPoint K) = c₀ := congr(($e).1)
         have hcy : (c ≫ pullback.snd x y) ≫ y = 𝟙 _ := by
@@ -251,8 +250,7 @@ theorem AlgebraicGeometry.exists_eq_pullback_snd_comp_of_isProper
         simp only [Set.mem_preimage, Set.mem_singleton_iff]
         rw [← Scheme.Hom.comp_apply, hσv_snd, Scheme.Hom.comp_apply]
         rw [Subsingleton.elim (x p) (IsLocalRing.closedPoint K), hvpt_apply]
-      ·
-        have e₂ : y ≫ 𝟙 _ = (y ≫ vpt) ≫ y := by
+      · have e₂ : y ≫ 𝟙 _ = (y ≫ vpt) ≫ y := by
           rw [Category.assoc, hvpt]
         let γv : pullback x y ⟶ pullback x y :=
           pullback.map x y x y (𝟙 X) (y ≫ vpt) (𝟙 _) (by simp) e₂

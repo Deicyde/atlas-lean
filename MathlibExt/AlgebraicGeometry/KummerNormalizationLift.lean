@@ -128,8 +128,7 @@ private theorem integralClosure_eq_adjoin (n : ℕ) (u : A) (hn : IsUnit ((n : �
   haveI : Algebra.Smooth A (AdjoinRoot (fA n u)) :=
     (Algebra.Etale.iff_formallyUnramified_and_smooth.mp hE).2
   apply le_antisymm
-  ·
-    intro x hx
+  · intro x hx
     have hx' : IsIntegral A x := hx
     have h1 : IsIntegral A ((tensorEquiv (K := K) n u).symm x) := hx'.map (tensorEquiv n u).symm
     have h2 : IsIntegral (AdjoinRoot (fA n u)) ((tensorEquiv (K := K) n u).symm x) :=
@@ -147,8 +146,7 @@ private theorem integralClosure_eq_adjoin (n : ℕ) (u : A) (hn : IsUnit ((n : �
     refine ⟨s, ?_⟩
     change tensorEquiv (K := K) n u (s ⊗ₜ[A] (1 : K)) = x
     rw [hs, AlgEquiv.apply_symm_apply]
-  ·
-    rw [Algebra.adjoin_le_iff, Set.singleton_subset_iff]
+  · rw [Algebra.adjoin_le_iff, Set.singleton_subset_iff]
     change IsIntegral A (AdjoinRoot.root (fK K n u))
     refine ⟨fA n u, Polynomial.monic_X_pow_sub_C u hn0, ?_⟩
     simp only [eval₂_sub, eval₂_X_pow, eval₂_C, root_fK_pow, sub_self]
@@ -860,8 +858,7 @@ public theorem AlgebraicGeometry.existsUnique_lift_fromNormalization_kummer_of_i
   have hcomp : ((Z.toSpecΓ ≫ Spec.map φ) ≫ hπV.fromSpec) ≫ (fK k g).fromNormalization = z := by
     rw [Category.assoc, Category.assoc, F1, ← Spec.map_comp_assoc, hφA, ← F2]
   refine ⟨(Z.toSpecΓ ≫ Spec.map φ) ≫ hπV.fromSpec, ⟨hcomp, ?_⟩, ?_⟩
-  ·
-    have e : (⊤ : Z.Opens) ≤ ((Z.toSpecΓ ≫ Spec.map φ) ≫ hπV.fromSpec) ⁻¹ᵁ ((fK k
+  · have e : (⊤ : Z.Opens) ≤ ((Z.toSpecΓ ≫ Spec.map φ) ≫ hπV.fromSpec) ⁻¹ᵁ ((fK k
       g).fromNormalization ⁻¹ᵁ V) := by
       rw [← Scheme.Hom.comp_preimage, hcomp, hz]
     have happLE : ((Z.toSpecΓ ≫ Spec.map φ) ≫ hπV.fromSpec).appLE ((fK k g).fromNormalization ⁻¹ᵁ
@@ -880,8 +877,7 @@ public theorem AlgebraicGeometry.existsUnique_lift_fromNormalization_kummer_of_i
         htest
     rw [map_map _ _ (𝟙 _), op_id, CategoryTheory.Functor.map_id, ConcreteCategory.id_apply] at h2
     exact h2
-  ·
-    rintro s' ⟨h1', h2'⟩
+  · rintro s' ⟨h1', h2'⟩
     have hrange : Set.range s' ⊆ Set.range hπV.fromSpec := by
       rw [IsAffineOpen.range_fromSpec]
       rintro _ ⟨x, rfl⟩

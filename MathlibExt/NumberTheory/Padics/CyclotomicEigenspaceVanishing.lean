@@ -1468,8 +1468,7 @@ theorem main (n : ℕ) : ∀ (K : IntermediateField ℚ_[p] Ω) (α : Ω) (δ : 
         rw [← mul_assoc]
         exact mul_le_mul_of_nonneg_right (hBΛ.trans (B_mono p hdeg)) hδ
     by_cases hcase : p ^ L < n₀
-    ·
-      refine cont (p ^ L) 1 (pow_pos hp.out.pos L) hcase le_rfl ?_ ?_ ?_
+    · refine cont (p ^ L) 1 (pow_pos hp.out.pos L) hcase le_rfl ?_ ?_ ?_
       · rw [Nat.choose_symm hpL]
         have h := not_dvd_choose_prime_pow p hpL hn₀lt
         intro h0
@@ -1479,8 +1478,7 @@ theorem main (n : ℕ) : ∀ (K : IntermediateField ℚ_[p] Ω) (α : Ω) (δ : 
       · rw [Nat.choose_symm hpL, norm_natCast_eq_one p (not_dvd_choose_prime_pow p hpL hn₀lt),
           inv_one, one_pow]
       · rw [mul_one]; exact B_mono p hpL
-    ·
-      have hn₀eq : n₀ = p ^ L := le_antisymm (not_lt.mp hcase) hpL
+    · have hn₀eq : n₀ = p ^ L := le_antisymm (not_lt.mp hcase) hpL
       have hL1 : 1 ≤ L := by
         by_contra hL0
         push Not at hL0
@@ -1508,8 +1506,7 @@ theorem main (n : ℕ) : ∀ (K : IntermediateField ℚ_[p] Ω) (α : Ω) (δ : 
         rw [hΛm]
         rw [inv_le_comm₀ (norm_natCast_pos p hNne) (p_pos p)]
         exact hle
-      ·
-        have hL' : L = (L - 1) + 1 := by omega
+      · have hL' : L = (L - 1) + 1 := by omega
         have hΛ' : Λ = (p : ℝ) ^ (((p : ℝ)⁻¹) ^ (L - 1)) := by
           rw [hΛ, hm]
           congr 1
@@ -2509,15 +2506,13 @@ lemma isClosed_range_coe (m : ℕ) :
 theorem isTateTrace (m : ℕ) : PadicComplex.IsTateTrace p Km m (dconst p C) (R p H m) := by
   have hX := mem_towerClosure_iff p H
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  ·
-    intro x hx y hy
+  · intro x hx y hy
     rw [hX] at hx hy
     have hxy : x + y ∈ (towerSubmodule p H).topologicalClosure := add_mem hx hy
     unfold R
     rw [dif_pos hx, dif_pos hy, dif_pos hxy, ← map_add]
     rfl
-  ·
-    intro k x hx
+  · intro k x hx
     rw [hX] at hx
     let g : (towerSubmodule p H).topologicalClosure → (towerSubmodule p H).topologicalClosure :=
       fun w => ⟨((k : Ω) : ℂ_[p]) * w, coe_mul_mem_closure p H (k : Ω) k.2 w.2⟩
@@ -2546,11 +2541,9 @@ theorem isTateTrace (m : ℕ) : PadicComplex.IsTateTrace p Km m (dconst p C) (R 
     have : ((k : Ω) : ℂ_[p]) * x = ((g ⟨x, hx⟩ : (towerSubmodule p H).topologicalClosure) : ℂ_[p])
       := rfl
     rw [this, R_coe, key]
-  ·
-    intro k
+  · intro k
     rw [R_apply_coe p H m (k : Ω) k.2, tΩ_self p H m (k : Ω) k.2]
-  ·
-    intro x hx
+  · intro x hx
     rw [hX] at hx
     have key : ∀ w : (towerSubmodule p H).topologicalClosure,
         Fext p H m w ∈ Set.range fun k : Km m => ((k : Ω) : ℂ_[p]) := by
@@ -2565,8 +2558,7 @@ theorem isTateTrace (m : ℕ) : PadicComplex.IsTateTrace p Km m (dconst p C) (R 
     refine ⟨k, ?_⟩
     rw [R_coe p H m ⟨x, hx⟩]
     exact hk.symm
-  ·
-    intro τ hτ x hx
+  · intro τ hτ x hx
     rw [hX] at hx
     have h0 : (Km m).fixingSubgroup ≤ (Km 0).fixingSubgroup :=
       IntermediateField.fixingSubgroup_le (H.mono (Nat.zero_le m))
@@ -2590,8 +2582,7 @@ theorem isTateTrace (m : ℕ) : PadicComplex.IsTateTrace p Km m (dconst p C) (R 
         rw [hg1, Fext_coe p H m _ hτy, Fext_coe p H m y hy, tΩ_apply p H m τ hτ y hy]
     have : τ • x = ((g ⟨x, hx⟩ : (towerSubmodule p H).topologicalClosure) : ℂ_[p]) := rfl
     rw [this, R_coe, key, ← R_coe p H m ⟨x, hx⟩]
-  ·
-    intro σ' hσ' hσ'' x hx
+  · intro σ' hσ' hσ'' x hx
     rw [hX] at hx
     have hgen : IsGen p Km m σ' := ⟨hσ', hσ''⟩
     have key : ∀ w : (towerSubmodule p H).topologicalClosure,
@@ -2999,8 +2990,7 @@ lemma exists_level_trivial (hx : x ≠ 0)
     ∃ M : ℕ, ∀ σ : K.fixingSubgroup, (σ : Γ) ∈ (Km M).fixingSubgroup → ψ σ = 1 := by
   classical
   by_cases hstab : ∃ M, ∀ m, M ≤ m → (Km m).fixingSubgroup ≤ (Km (m + 1)).fixingSubgroup
-  ·
-    obtain ⟨M, hM⟩ := hstab
+  · obtain ⟨M, hM⟩ := hstab
     refine ⟨M, fun σ hσ => hψ' σ (fun m => ?_)⟩
     rcases le_total m M with hm | hm
     · exact IntermediateField.fixingSubgroup_le (hmono hm) hσ

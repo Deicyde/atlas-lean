@@ -1280,8 +1280,7 @@ theorem exists_peaked_exponent (N : ℕ) [NeZero N] (hN : 2 ≤ N) :
     fun _ _ => rfl, ?_, ?_, ?_, ?_⟩
   · simp [hm, hmZ00]
   · intro r s; simp only [hm, hmZ_inv]
-  ·
-    show 0 < ∑ r : ZMod N, ∑ s : ZMod N, (m r s : ℤ) * W N (r * 1 + s * 0).val
+  · show 0 < ∑ r : ZMod N, ∑ s : ZMod N, (m r s : ℤ) * W N (r * 1 + s * 0).val
     rw [hOrd 1 0 ⟨1, 0, by ring⟩, hE0]
     simp only [mul_zero, add_zero, Finset.sum_const, Finset.card_univ, ZMod.card, smul_eq_mul,
       nsmul_eq_mul]
@@ -1300,8 +1299,7 @@ theorem exists_peaked_exponent (N : ℕ) [NeZero N] (hN : 2 ≤ N) :
     simp only [mul_zero, add_zero, Finset.sum_const, Finset.card_univ, ZMod.card, smul_eq_mul,
       nsmul_eq_mul, ZMod.val_one]
     by_cases hy : y = 0
-    ·
-      subst hy
+    · subst hy
       have hx1 : x ≠ 1 := fun h => hinf ⟨rfl, Or.inl h⟩
       have hxm1 : x ≠ -1 := fun h => hinf ⟨rfl, Or.inr h⟩
       have hx0 : x ≠ 0 := by
