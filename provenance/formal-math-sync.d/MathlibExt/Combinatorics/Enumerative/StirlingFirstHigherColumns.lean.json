@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/Enumerative/StirlingFirstHigherColumns.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "94f061bba987f0f87f0bf85ab1055d49df6f389541a4ae4db66b6bfdd933a3b3", "rationale": "Move the higher-column identity from WantedExt/Combinatorics/Enumerative/StirlingIdentitiesWanted.lean into a proved module, preserving its name and statement. Also: The moved docstring keeps ATLAS-side text from WantedExt/Combinatorics/Enumerative/StirlingIdentitiesWanted.lean that Formal-Math does not have yet (its backport is still owed). Also: remove simp arguments that linter.unusedSimpArgs reports as unused."}
+  ]
+}

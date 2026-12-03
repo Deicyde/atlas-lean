@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/FibonacciPseudoprimeInfinitude.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "6cb3d5d641bbb402d7e48fe0aba34cf2c65053d7fc766056045804923b701fd1", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #972). Also: use the successors of deprecated Mathlib declarations (Measure.smul_apply, Measure.add_apply, Set.mem_setOf_eq, enorm lemmas and others). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "5bc39143b1b77b3378c908f347fa5fad863def41", "upstream_sha256": "cd537e8f710199ee2fdf6a2786b485a33fb33656fd7af4660d296a4e94c4447c"}
+  ]
+}

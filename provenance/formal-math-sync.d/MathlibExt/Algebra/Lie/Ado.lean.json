@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Algebra/Lie/Ado.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "806e8ff3e7e357b19c1025bb7ab133a210e90c8cd9846c102de016b39e5dde0b", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #264). Also adapted to the Lean, Mathlib, CSLib and Physlib v4.36.0 API changes (toolchain bump); formal-math needs the same changes when it moves to v4.36.0. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "f041ac9aea6c38faa6550b6a30f7ef333233dffa", "upstream_sha256": "0c1aa76894460c603a1630bbc53a53684d7ebd84216c55c9bcd4ce9fe7dca893"}
+  ]
+}

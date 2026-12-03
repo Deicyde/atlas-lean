@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Algebra/Homology/PartialTotalEvenTail.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "1645ca39c19c3a0abd6f9515ae6ee01c04448e23447dbef9a65ba880317f1b19", "rationale": "Import even-tail partial-total transport with Atlas documentation; migrate to native truncation component and dependent-conditional laws while preserving all even-shift signs, supports, finite totals, and universes. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "9a495da20622876d4a72852b4de7e0921e976bc0", "upstream_sha256": "d120461df514f138c1db34a2a6f1b2c10f502877c29fef13d98a0db3105581cf"}
+  ]
+}

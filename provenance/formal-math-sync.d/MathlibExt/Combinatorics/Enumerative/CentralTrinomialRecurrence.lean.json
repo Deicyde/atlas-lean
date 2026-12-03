@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/Enumerative/CentralTrinomialRecurrence.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "83b086413508128212d10ed0cf2e04954d287824a3c38f95c9d2995edb49e11f", "rationale": "ATLAS-side edit not in formal-math: merge private copies of the same lemma into one shared declaration (#1039); Restate docstrings to match the Lean statements (Atlas wiki audit, #970). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "6ccb11bfabc70df10e620ec205d572eba4f4567d", "upstream_sha256": "9a7128db6021ce341fe4f2445ecbcd860a0c518825777ed2d283c1d4d7eaed71"}
+  ]
+}

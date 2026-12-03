@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/SimpleGraph/KneserLovasz.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "7916bee6058b7bd52f760f683dee6fc6a0b143921a18040654ae2f4c6b0de2fc", "rationale": "ATLAS-side edit not in formal-math: retire private copies of Mathlib lemmas, citing the Mathlib lemmas at their uses (#1085 batch 1, #1867); Restate docstrings to match the Lean statements (Atlas wiki audit, #971). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "83dae0f39b82a5cf1231d96c16ed0c21be91e42c0a773160ef1c2859c99b6ad5"}
+  ]
+}

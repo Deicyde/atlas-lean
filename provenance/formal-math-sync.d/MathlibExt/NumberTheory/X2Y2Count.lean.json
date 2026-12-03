@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/X2Y2Count.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "49cec2df270614e577556a3f795503cc9972e60349e7be8631ec77f6e3995ac2", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: use the successors of the deprecated if_pos, if_neg, dif_pos, dif_neg, if_true and if_false. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "59238bb79318cba7f703869d3e3ae28129f9843c", "upstream_sha256": "427bc9becbc149250a36005c2b569700f5dc78e597da1d972da8d2bba1fb1488"}
+  ]
+}

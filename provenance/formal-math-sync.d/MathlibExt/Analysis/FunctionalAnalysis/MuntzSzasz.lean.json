@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/FunctionalAnalysis/MuntzSzasz.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "ecca0e719bb2ba807421a439fa457a30a85b8855dfafc245611b3ccfe6a900c5", "rationale": "Record the ATLAS-side changes already merged in f828988d6ce57b1156a4e6844b587d96ea4aa039 (Restate functional analysis docstrings flagged by the Atlas wiki audit); the previous published hash predates those changes. Also adapted to the v4.36.0 toolchain bump. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "4307cfbe2fc9eab7732ccab3ba1c74c3a09510d550926d524b246b722cdba0c8"}
+  ]
+}

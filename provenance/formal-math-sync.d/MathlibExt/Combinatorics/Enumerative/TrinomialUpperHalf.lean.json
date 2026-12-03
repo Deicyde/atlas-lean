@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/Enumerative/TrinomialUpperHalf.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "c365e471fa508cd1cfd762ac576550c5e3f9cc9c118874ecf41bfb22cf7cceea", "rationale": "Moved the upper-half trinomial row identity from WantedExt/Combinatorics/Enumerative/TwoPascalTriangleWanted.lean when proved, preserving its name and statement. Also: The moved docstring keeps ATLAS-side text from WantedExt/Combinatorics/Enumerative/TwoPascalTriangleWanted.lean that Formal-Math does not have yet (its backport is still owed). Also: remove simp arguments that linter.unusedSimpArgs reports as unused."}
+  ]
+}

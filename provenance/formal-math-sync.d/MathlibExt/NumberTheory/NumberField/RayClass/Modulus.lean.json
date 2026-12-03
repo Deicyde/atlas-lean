@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/NumberField/RayClass/Modulus.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "57ee63019dae5b08975260e4d5859908fb097ded3ed3517be16f78c7b511c685", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "20601c3106a92c121b3c42aebe47c88fa3a3903dd26bfb64fa76843bb7e05099"}
+  ]
+}

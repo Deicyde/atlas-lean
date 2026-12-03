@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Algebra/Homology/MixedComplex/ContractingBridge.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "062b883fb91adc35d5a068520ab18dcc2a7c7b4582f0f645e285e754b9381b22", "rationale": "Import the reusable MathlibExt API with Atlas copyright headers and mathematical module and declaration documentation, omitting source-campaign and textbook-consumer commentary. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "9a495da20622876d4a72852b4de7e0921e976bc0", "upstream_sha256": "cbe1889c6c864978124ac89280a60e83b221fb18ac6021fedc8aea79a80605c6"}
+  ]
+}

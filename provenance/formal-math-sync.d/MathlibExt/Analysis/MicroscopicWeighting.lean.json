@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/MicroscopicWeighting.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "3d9864b8952344673c85e8419d075576bb0f724a93d23ce142895ce0849361bd", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #992). Also: moved from WantedExt/Analysis/MicroscopicWeightingWanted.lean when the wanted statement was proved, preserving the declaration names and statements. Also: State the proposed equivalence, the prescribed gauging potential, and the singular-matrix weighting convention in the docstrings. Also: remove simp arguments that linter.unusedSimpArgs reports as unused."}
+  ]
+}

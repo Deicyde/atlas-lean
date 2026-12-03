@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/Height/AbsoluteLogHeightRoots.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "91b86a0cce2bc56654de4cf00139f9759060116240de440e58f7c911619a044a", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #972). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "a5b47e3838d4e1f0466b6521a17a8ca0f3867854759be116cf01d9ee4e0e97fd"}
+  ]
+}

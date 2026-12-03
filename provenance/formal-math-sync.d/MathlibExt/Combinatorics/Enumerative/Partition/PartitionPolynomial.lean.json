@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/Enumerative/Partition/PartitionPolynomial.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "f7dc88f2ac7c869045b641334055e22a3f376b2fd0685e593ace62eb0b72223b", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #970). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "401016a829754034b9467340a2c87485bd54da27135d8247c9fb6e976a67df66"}
+  ]
+}

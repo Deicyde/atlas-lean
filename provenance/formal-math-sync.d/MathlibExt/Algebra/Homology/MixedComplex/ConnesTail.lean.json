@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Algebra/Homology/MixedComplex/ConnesTail.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "efa4662d10359524a44e15bcf4502d857b73e39cdbd066e8597826dc3e8d37a1", "rationale": "Import the reusable MathlibExt API with Atlas copyright headers and mathematical module and declaration documentation, omitting source-campaign and textbook-consumer commentary. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "9a495da20622876d4a72852b4de7e0921e976bc0", "upstream_sha256": "acab12f7a24766a2a9837a1785fb10d4af7589272a59edec779ab03acce14d4c"}
+  ]
+}

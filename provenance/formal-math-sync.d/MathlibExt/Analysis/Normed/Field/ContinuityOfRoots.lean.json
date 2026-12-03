@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/Normed/Field/ContinuityOfRoots.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "6fa8b850e5034ba0adc6c144d6bb1f23978ac94b39888434dde2a7a7aabbeab4", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #268). Also adapted to the Lean, Mathlib, CSLib and Physlib v4.36.0 API changes (toolchain bump); formal-math needs the same changes when it moves to v4.36.0. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "5ea69300af1e1f46d401fe4849bdb45499a697a7aabe4a2da620d2b4b2ad7bb7"}
+  ]
+}

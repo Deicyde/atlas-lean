@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExtTest/Analysis/Convex/KarushKuhnTucker.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "121a0970ad484a12cef1cff6d9651497d4bf4eeaf2a945f9a4df6a9493e83312", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 31e58bef7 (Address Codex review (M06.T01): hexpand via Finset.univ_sum_single, active test 2, drop unused import). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "2d7fe02d13b16085fa5d49fb1e700f1dd38fe010c9f54df6573eda8441a9cd28"}
+  ]
+}

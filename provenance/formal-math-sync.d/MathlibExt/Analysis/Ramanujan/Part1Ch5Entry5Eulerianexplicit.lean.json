@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/Ramanujan/Part1Ch5Entry5Eulerianexplicit.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "9b048fa119223ed139089d1ac9414eb2dec86bcb9e20423cb4834f8844e40844", "rationale": "Record the ATLAS-side changes already merged in a795867a1b8c20598f67e3949f71177acbac4bfd (Restate Ramanujan docstrings flagged by the Atlas wiki audit); the previous published hash predates those changes. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "a20a13b295d72a13428dadd74cd602b212749ec980f74fae5b98221a16427502"}
+  ]
+}

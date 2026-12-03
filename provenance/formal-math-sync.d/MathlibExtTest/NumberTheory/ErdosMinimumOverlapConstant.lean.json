@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExtTest/NumberTheory/ErdosMinimumOverlapConstant.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "b969a49c1cfec7ed34c3242c4d62baf23620ca9880380c5dd50828556f5792d6", "rationale": "ATLAS-side edit not in formal-math: remove simp arguments that linter.unusedSimpArgs reports as unused", "upstream_commit": "159ef49ed34810e0ff9de8f100748b837f3d2ca9", "upstream_sha256": "88252e6948cced30ad0aaae7b2dfffdece97624161f860159b5b1480881deb50"}
+  ]
+}

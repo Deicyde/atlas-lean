@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/Enumerative/EulerianPolynomialHankel.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "1416699cd087fed06549c4084b1d354e0b9f9bae34704d352463c28a8901d27e", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #970). Also adapted to the Lean, Mathlib, CSLib and Physlib v4.36.0 API changes (toolchain bump); formal-math needs the same changes when it moves to v4.36.0. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "e9822b5dce7880b9cc747fcd33c93075741b1919010a17e255dc0c83ac06a86a"}
+  ]
+}

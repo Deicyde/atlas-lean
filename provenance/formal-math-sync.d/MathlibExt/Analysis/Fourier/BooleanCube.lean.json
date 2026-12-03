@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/Fourier/BooleanCube.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "63716353726b34b125c84dc205a1db1968e89311f3c04c5cfc1e6121e6150fbe", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 8720996f1 (Analysis/Fourier: retire theorems Mathlib already proves (pilot for #1083)) Record the ATLAS-side changes already merged in f828988d6ce57b1156a4e6844b587d96ea4aa039 (Restate functional analysis docstrings flagged by the Atlas wiki audit); the previous published hash predates those changes. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "53f75cba8608d4f6000057731ab181c0f7c69500c40974c53955f1ea4a9a917d"}
+  ]
+}
