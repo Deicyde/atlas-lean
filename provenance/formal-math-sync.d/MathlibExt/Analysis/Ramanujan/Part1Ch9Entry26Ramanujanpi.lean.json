@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/Ramanujan/Part1Ch9Entry26Ramanujanpi.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "1d5867b8f21d84ae9d8039d918a61abb2243054b1a684bc93073e7a87e8dcf3b", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #969). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "45146b5be213786c55d6f22b218b0172a632ef4ab80d0e2cae0b8a617fb6c5d1"}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Geometry/Polyhedra/PlatonicSolidsClassification.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "af5c9da54cb8f4c3023bd99d5f1b467a3c316a58309bba0c2f21e796e4952a0f", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_commit": "e86fec4fb5376c8dae85ee1458aee912db8b13e0", "upstream_sha256": "23205b1cdd9fefc47139819567523440601021e260f697175da3416bf33059ab"}
+  ]
+}

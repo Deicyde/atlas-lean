@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry4AlternatingForm.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "17a2b29efaaba3c8e6578f82d722213ffc49f224f98d62552791e8f15a16baec", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_commit": "b9fd91fd6f5fbe204ae8f6648ad78ba532f8f87f", "upstream_sha256": "be9f3cccef9981da28442e3c89020d6a194c6582ce081ff98931e7b3304c41a6"}
+  ]
+}

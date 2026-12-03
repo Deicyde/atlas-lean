@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/SimpleGraph/FleischnerStrong.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "d9edd92143ee543d55c2d9012018c90f154bc643ebe6998f65110db4b5a53081", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #971). Also adapted to the Lean, Mathlib, CSLib and Physlib v4.36.0 API changes (toolchain bump); formal-math needs the same changes when it moves to v4.36.0. Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "5f87351c9a592ed2660d4a8b3fe67073941822fda91fb8ecc969dbeb694c9fdd"}
+  ]
+}

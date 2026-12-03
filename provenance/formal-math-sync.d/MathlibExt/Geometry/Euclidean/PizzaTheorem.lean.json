@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Geometry/Euclidean/PizzaTheorem.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "38463cee1f57b1372c0c850c370a1a8d71bd0ba4be5e5352b5f8f963f2553606", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 2021d1115 (Probability, Biology, Geometry: retire private copies of Mathlib lemmas); Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "3861553009ec49d5374d485cb1a6ee92c2f2a409ddf0aede7479551af2ae60dc"}
+  ]
+}

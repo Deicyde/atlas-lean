@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Geometry/Euclidean/Routh.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "f7604dd0da3de06c074649a7298d0d2b56ebeddc048a7ea4afe318c8d6c7b961", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_commit": "2d49af63b298fd109c6e04beaf0d4e645608dd63", "upstream_sha256": "2c400cb37c921823fa2213b7ab4355277769eea13ffdd439827baccf4636724a"}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/Recurrences/CubicRecurrenceDiscriminant.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "8f6fc2b92d971f64beef254b76536f1406bfb9581446fe749095c8f1d5305bbe", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 8efc5507b (Migrate ATLAS root libraries to Lean 4.35.0); Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "7c17fad1c1cb58907f508ed9e86af6c89ffd187e8a0b59088a49d9d4f1c6e7fd"}
+  ]
+}

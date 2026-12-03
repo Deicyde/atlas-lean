@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example1Asymptotic.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "570a42d040da91fd34e654636dc9b307fb2501b3942f0aabc122a1cf9a460f16", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "65a182c3589e707b855600133ffbdb28c65ad66bed5190dffb24df1f395f6280"}
+  ]
+}

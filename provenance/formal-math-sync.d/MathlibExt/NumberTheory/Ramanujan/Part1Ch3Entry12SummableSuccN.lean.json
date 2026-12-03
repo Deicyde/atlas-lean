@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12SummableSuccN.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "972039095de50d5f6b49e0a19ab26efaa4b3de7b8dca8acb1bf1efed7f476eea", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_commit": "e85c6d3bcc97161e346e17057dd7be1de96becb8", "upstream_sha256": "8ed4e94eb3b33c1dd441767e93b5f828028481c76159fb44761e20307008e05d"}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "e97eef77af12af2ab9e9274ee4d0fa815a92e3f241f69ca89002604e9b737d41", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "c2fe039e997381b1480b87a5f76316a566c0535a02b4e6d8689acf662c11dc44"}
+  ]
+}

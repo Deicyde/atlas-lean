@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/ErdosMinimumOverlapConstant.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "ff4e9eb4aad9b5b76b77e2926bbfd67f2bb085ee27d6e8aa2f1b0becc7d61e49", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #972). Also adapted to the Lean, Mathlib, CSLib and Physlib v4.36.0 API changes (toolchain bump); formal-math needs the same changes when it moves to v4.36.0. Also: whitespace that linter.style.whitespace asks for. Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "3f6979b81ff1dfccebb1f2fdd7487bc277bffa072cfa3c1c4dccff5f40850568"}
+  ]
+}

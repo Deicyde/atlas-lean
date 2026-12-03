@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/Enumerative/Partition/PeakGeneratingFunction.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "89295d0f5fe8e044d399fb65a84bd8799bc1c7d6df01dc02c2895a750d390637", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #970). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "25a278d395e013b53294aa52d8bc5d16ec60d975a1b0a0d3f8d18e0209e9c745"}
+  ]
+}

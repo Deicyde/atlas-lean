@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "18e8f338515eb1dc5762360139ca4a7252936a933d4eebc0b63ae6694d4cb9bf", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #969). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "ada9a95c3fbac2f95ad859515d5046dea7822e7c04c05624ae8d51692ef82e1a"}
+  ]
+}

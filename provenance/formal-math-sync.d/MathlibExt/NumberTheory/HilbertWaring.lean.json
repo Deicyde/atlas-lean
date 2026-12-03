@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/HilbertWaring.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "3ef5f517c3f17afaa96fb793a180c319ab72ead76bb70460cbc7736d4a023024", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #972). Also adapted to the Lean, Mathlib, CSLib and Physlib v4.36.0 API changes (toolchain bump); formal-math needs the same changes when it moves to v4.36.0. Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "90c5635a2a309ddf4482796f4a1dc083ed80537d920f7aaff9507dede211f85c"}
+  ]
+}

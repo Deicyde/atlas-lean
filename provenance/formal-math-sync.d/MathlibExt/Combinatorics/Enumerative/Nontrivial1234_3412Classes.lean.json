@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/Enumerative/Nontrivial1234_3412Classes.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "313305522ac1abf5400508ecae757b50b504893f3bc1965741631f76d89dea34", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 8efc5507b (Migrate ATLAS root libraries to Lean 4.35.0). Also #1085 batch 1 (#1867): retire private copies of Mathlib lemmas, citing the Mathlib lemmas at their uses. Restate docstrings to match the Lean statements (Atlas wiki audit, #970). Also adapted to the Lean, Mathlib, CSLib and Physlib v4.36.0 API changes (toolchain bump); formal-math needs the same changes when it moves to v4.36.0. Also: move the definitions and structural lemmas into MathlibExt/Combinatorics/Enumerative/Nontrivial1234_3412Classes/Basic.lean, imported with `import all`, so that each file stays under 10,000 lines. Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "47a393df246669d9ffc4a576ec8cc4e5a08ba558741c08ac3c585270fa42f020"}
+  ]
+}

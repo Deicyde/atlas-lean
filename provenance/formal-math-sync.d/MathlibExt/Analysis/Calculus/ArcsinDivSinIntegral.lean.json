@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/Calculus/ArcsinDivSinIntegral.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "eff63d20df5724251040d87ba2dc6a11a75173ef1798de5d57340670bf742a48", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #969). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "38b123b55109c12557c4df181e3703fd3c7416bac291620242ee360d2baa8089"}
+  ]
+}

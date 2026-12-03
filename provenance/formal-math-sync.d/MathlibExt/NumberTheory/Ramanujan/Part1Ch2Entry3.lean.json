@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry3.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "b05a2b44d97af05065c45068c77bbe43cabdda8512465fd93537f7c144e077c9", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_commit": "98c356a904181de8bb01b5bb8f8d8e4b1a73dc5b", "upstream_sha256": "ddc90bf6bede95f7261eb3eb58c1015307574d297b3c8cffc27a96c94c5996f4"}
+  ]
+}

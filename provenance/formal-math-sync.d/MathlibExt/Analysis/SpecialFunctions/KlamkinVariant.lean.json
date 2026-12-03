@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/SpecialFunctions/KlamkinVariant.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "b6450a536176764690545d56da75ec6a45b65510e9bca08096faa52d0b363cba", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #969). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_commit": "96c3f20ef442f7beea65ff3951c9d59d827e2ce6", "upstream_sha256": "8244e381f96227cf4d144fbbb60ed7b6a6c903a9d1bf99de4941eec10ad481bf"}
+  ]
+}

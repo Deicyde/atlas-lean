@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/SylvesterSchur/ResidualLargeCertificates.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "e0b6a44987d44f8e4eb875dab2ffd5812e1e73405f2ce134bb1ae2e4109a5647", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 8efc5507b (Migrate ATLAS root libraries to Lean 4.35.0); Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "4c02df2a32664fdb895a20734f8565c27fd2f183141c24507f30dddfd19ee641"}
+  ]
+}

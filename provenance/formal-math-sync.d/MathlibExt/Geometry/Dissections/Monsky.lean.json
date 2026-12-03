@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Geometry/Dissections/Monsky.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "c14648af10e6fc1a99a68761991847b9af65b9e561a52fc0db1b4a7f7d36bbbd", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "c771ae30c460180a3cd486187b265453fb161bbe7d1946d0645480758b1a4488"}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/Enumerative/Nontrivial1234_3412Classes/Basic.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "8a6c2b63cd5a3b1b8d975365a0b51de5a7a32d570cee1a9659fe0138e61cebc6", "rationale": "Moved verbatim from MathlibExt/Combinatorics/Enumerative/Nontrivial1234_3412Classes.lean, whose definitions and structural lemmas it holds unchanged, so that each file stays under 10,000 lines; formal-math has no file at this path. scripts/sync_formal_math.py stops on rows without upstream history, so a resync must keep this row by hand unless formal-math adopts the split. Also: remove tactics that linter.unusedTactic reports as unused."}
+  ]
+}

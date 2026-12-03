@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/Ramanujan/Part1Ch8Entry19Gaussdigamma.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "e9275a6b0fcedc3b72ac209ccadbea1edf7f68a985b8eef6b6ef2f474051e213", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 61a182540 (Share bernoulliKernel through EulerMaclaurinFormula). Also #1039 pilot (#1977): merge private copies of the same lemma into one shared declaration. Restate docstrings to match the Lean statements (Atlas wiki audit, #969). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "cc550bf5fbdc3ae6cd5980ad999cd5288670fbf1ad05232002d487d13674621c"}
+  ]
+}

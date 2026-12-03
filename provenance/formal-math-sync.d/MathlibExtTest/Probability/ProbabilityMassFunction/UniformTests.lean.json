@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExtTest/Probability/ProbabilityMassFunction/UniformTests.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "f403f80b2144602bce40ee0acbc42d0a97b83f764a1b54986aa9c1aa43206e7c", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 5139654e5 (Consolidate uniform PMF tests into UniformTests.lean). Also: remove tactics that linter.unusedTactic reports as unused.", "upstream_sha256": "10dddebd83ad9e8701129290824f1bd02bf3f41436b2a6065bd8b87711d1d6c5"}
+  ]
+}
