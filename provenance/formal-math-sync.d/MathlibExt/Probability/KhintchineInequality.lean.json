@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Probability/KhintchineInequality.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "3e99f4f8751db8c4e178c60b21e52db90251271e5d3c6ad72f14dec56fa4bb75", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #974). Also: use the successors of deprecated Mathlib declarations (Measure.smul_apply, Measure.add_apply, Set.mem_setOf_eq, enorm lemmas and others). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "5255cc78860897854aab3c1e7fb1d9f61831d4b000fa3cad3b3677663ae5869f"}
+  ]
+}

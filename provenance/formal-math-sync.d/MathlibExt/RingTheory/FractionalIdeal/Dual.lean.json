@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/RingTheory/FractionalIdeal/Dual.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "9762c368e1ff7ae92ea9868c105faf1c25893e450bdec083e8d2ce28ac26272e", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #991). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "edc44ba5c6e8c68b8c8736396e9828ccc2c9c0b1", "upstream_sha256": "a98f7467e70e022ce5042e77fe7de43706fbfdddd28085655cb1451f50098a6a"}
+  ]
+}

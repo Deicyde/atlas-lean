@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Algebra/MvPolynomial/Stable.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "7dae0c518aad6337a322f298395c30b1eaf9421a48843b8660592693ef4563d4", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #264). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "a39b236618278d3c43fb00a13ba386a637a5cea2815d522bc1a78e3cdd39a59d"}
+  ]
+}

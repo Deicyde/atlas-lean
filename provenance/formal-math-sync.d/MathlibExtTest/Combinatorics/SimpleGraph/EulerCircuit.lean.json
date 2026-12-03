@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExtTest/Combinatorics/SimpleGraph/EulerCircuit.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "5fd45ab8168d66c173e1baa4ee32d857fdd0229cac03c9ff2927e1e43abd05da", "rationale": "ATLAS-side edit not in formal-math: use the successors of deprecated Mathlib aliases (remainder batch, 59 names)", "upstream_commit": "54c61cacc6c92f3c6b60b294012206fe4388649d", "upstream_sha256": "83c9f17cd85b9954efebf32704dc4142db38e495e347c0ba8dc70d95d82bcb0b"}
+  ]
+}

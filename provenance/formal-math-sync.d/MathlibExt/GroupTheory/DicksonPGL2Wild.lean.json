@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/GroupTheory/DicksonPGL2Wild.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "659567b5c9b39768f94d1c82ff975c2b18601cd6b389d25450cc61d6bd9b76c9", "rationale": "Record the ATLAS-side changes already merged in 5a030cc0faeb0949db37b2d51cc38cb02d2bec7d (MathlibExt: retire private copies of Mathlib lemmas); the previous published hash predates those changes. Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also adapted to the v4.36.0 toolchain bump. Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "1d4b3c8e963c4f9bf432fb9b6790a519ee42e35cb4cdf10393c1030574e2dcdf"}
+  ]
+}

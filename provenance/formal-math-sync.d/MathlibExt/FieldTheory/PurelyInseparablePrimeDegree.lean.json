@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/FieldTheory/PurelyInseparablePrimeDegree.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "027400b9e70e6e8543b51d9f5e8f7bbb51483c329f7d4924e9a6d3d7e0dc85dc", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "eda1aeb5fd05aeadfcf54abfc42888d7011e4c34", "upstream_sha256": "21322b16aa943ed22bcef5ab6b8c9d87e7bfb4e2189d36c0231f0dcf7eaf195c"}
+  ]
+}

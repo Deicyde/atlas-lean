@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/NumberField/ArakelovDivisor.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "91f2c6d91f8d2d032348e771d85186d27e02d45800a99c02bc775bd2b6e5e6ec", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "e8866b811e1d543322b00bc4e6ad69f2a8cd38c632723ecef898aa9999a691d0"}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/GroupTheory/AbelianRepresentation.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "cef23a5abe26fe24151c6cd1f770bd8d619dfe3946a7bdef4ede7f424ef849f3", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "7e75e12ce1e7b7966c8a3721fe5e2a25aae38c3d54313ae103fca5f863d6bac8"}
+  ]
+}

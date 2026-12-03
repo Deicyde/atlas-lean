@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/Calculus/CurveLength.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "11236b71864c90906cd1482de6ca3dcd4d3b83ab98909965d93f90616fac01eb", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #268). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "49c993d95041318857ce747a9c92d88208032718c86ce5474a40999fff379410"}
+  ]
+}

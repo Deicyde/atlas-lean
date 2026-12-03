@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/NumberField/LatticeDiscriminant.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "3eeff90d8fbc1904f2a38ad4cc40a4ae443b97cdf5ca5f482e6eaf8a79a5fe24", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "fde51c0f2dcac252cd7dbfcea411b9b2670d4abd30a2a2326e522ed3ebac9592"}
+  ]
+}

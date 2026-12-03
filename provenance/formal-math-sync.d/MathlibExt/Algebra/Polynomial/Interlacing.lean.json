@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Algebra/Polynomial/Interlacing.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "ab5124240e64c627a8054607f3b8d0252206a90543280cc68c569721e792b381", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #264). Also adapted to the Lean, Mathlib, CSLib and Physlib v4.36.0 API changes (toolchain bump); formal-math needs the same changes when it moves to v4.36.0. Also: use the successors of deprecated Mathlib declarations (Measure.smul_apply, Measure.add_apply, Set.mem_setOf_eq, enorm lemmas and others). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "089a76a60cbac08e7ab550ddbf3f0309787045ad34d981e9011270da97ba14f2"}
+  ]
+}

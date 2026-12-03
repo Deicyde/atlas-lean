@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/CeilQuotientOddCount.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "8b552ced334ee1aa175bdb2c405941eeb14a60d66b8b8775a07b6be51ae9c2fe", "rationale": "Moved the ceiling parity count successor identity from WantedExt/NumberTheory/RoundedShiftedFractionResiduesWanted.lean when it was proved, together with the two parity counts and their numerical examples, preserving names, statements and docstrings. Also: The moved docstring keeps ATLAS-side text from WantedExt/NumberTheory/RoundedShiftedFractionResiduesWanted.lean that Formal-Math does not have yet (its backport is still owed). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names)."}
+  ]
+}

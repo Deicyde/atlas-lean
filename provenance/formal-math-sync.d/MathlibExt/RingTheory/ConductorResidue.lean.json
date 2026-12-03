@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/RingTheory/ConductorResidue.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "adfdbd5855cc50f11a7d215fd94618aef6773a1c308fa3a957693cab93c5b9f0", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #991). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "88b1da92115ae896b78e79de002a99705ff0b03a", "upstream_sha256": "dcd1799f03e46c3cb45515d6ea01f57e7c680569cecad34c6086ffa5fd3b6eaf"}
+  ]
+}

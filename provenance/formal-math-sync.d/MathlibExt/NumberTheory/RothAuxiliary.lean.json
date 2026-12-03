@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/RothAuxiliary.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "85cdf06ff5d977e5a8d0b550f23f7393dce1c62e35981752b15d29fe0e521d5e", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "94d92a50507e4cf8f7199f3089d46673f672a815541badb9af1da6f3d19b4396"}
+  ]
+}

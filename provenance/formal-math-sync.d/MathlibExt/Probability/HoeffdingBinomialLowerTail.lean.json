@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Probability/HoeffdingBinomialLowerTail.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "911ae71593b647fa5cefe0734b6af611ae29a5a4400726b97836ff3687832b10", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #974). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "b46cf69a46346864a8b2b62d00c4388ae9f65afacaa8d1d9a3c4760f10931847"}
+  ]
+}

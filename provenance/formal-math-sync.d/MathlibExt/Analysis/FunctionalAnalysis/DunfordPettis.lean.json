@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/FunctionalAnalysis/DunfordPettis.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "f6bc103c12deb9c6ca0e1f1b9f36d48293bccbc1f6311a44a868d63696a023a3", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 8efc5507b (Migrate ATLAS root libraries to Lean 4.35.0); Restate docstrings to match the Lean statements (Atlas wiki audit, #969). Also adapted to the v4.36.0 toolchain bump. Also: use the successors of deprecated Mathlib declarations (Measure.smul_apply, Measure.add_apply, Set.mem_setOf_eq, enorm lemmas and others). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "74bb6ba9911f563b87a90807e9f7c999e33bc69a38771478b13e5964f9355029"}
+  ]
+}

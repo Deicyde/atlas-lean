@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/SylvesterSchur/LargePrimeCriteria.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "7d389eca71fbc528d8103e29c865a68a65a7e7723c7eb4098756f4608d944da1", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "a744961ce3e12106bee47f4fb9b8d4e9ff169594", "upstream_sha256": "00d5223bf900e3f655a9bda66778750974257ff900f29174a84e61cd68c347b6"}
+  ]
+}

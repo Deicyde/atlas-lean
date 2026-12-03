@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/SylvesterSchur/ErdosLayers.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "bb83d0dcc6d8c77d10067f35cb941311c1ee30db3ba854cadef67de688560052", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "a744961ce3e12106bee47f4fb9b8d4e9ff169594", "upstream_sha256": "58493f8501f7d91798726f805d3e2eb01071d31247e75412b7a0e286ce7b2925"}
+  ]
+}

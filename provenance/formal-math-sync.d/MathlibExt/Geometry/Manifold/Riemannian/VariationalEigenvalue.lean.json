@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Geometry/Manifold/Riemannian/VariationalEigenvalue.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "916fb63b4cb43390e45c7dc0c16043c1f4d5c31a529cb967b181a3fb583590e1", "rationale": "ATLAS-side edit not in formal-math: use the successors of deprecated Mathlib declarations (Measure.smul_apply, Measure.add_apply, Set.mem_setOf_eq, enorm lemmas and others). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "20cce0ed77e371d61dd7ea6fc471d226fd477e684875ba4286b5bf0fdc6c6e0b"}
+  ]
+}

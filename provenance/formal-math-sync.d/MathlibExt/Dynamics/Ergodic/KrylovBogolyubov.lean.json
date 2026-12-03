@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Dynamics/Ergodic/KrylovBogolyubov.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "65333bb3385b84db1671f813e022e010f005939bf9ea925c613de51c8c44994c", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also: use the successors of deprecated Mathlib declarations (Measure.smul_apply, Measure.add_apply, Set.mem_setOf_eq, enorm lemmas and others). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "364e171bc1824a68183f7c2a0967f387b989a0faa2789b606f7ce1d432f7085c"}
+  ]
+}

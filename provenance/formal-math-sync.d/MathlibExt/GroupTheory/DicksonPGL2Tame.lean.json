@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/GroupTheory/DicksonPGL2Tame.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "57260069d867543f994e10e54d0bd4837cfd355cf831c40608fdbf1e7bfe25b3", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 57327e9f3 (Drop the unnecessary order-at-least-two premise from the dihedral criterion); Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also adapted to the v4.36.0 toolchain bump. Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "63517b330dffa155cd5092e0d504cc05b92ff5251bcb918e74fbb1e07b4842af"}
+  ]
+}

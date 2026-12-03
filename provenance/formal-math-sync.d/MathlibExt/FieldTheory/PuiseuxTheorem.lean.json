@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/FieldTheory/PuiseuxTheorem.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "6ad1ab65edd8d321a4c624f61116cf1cbdd806a374b8be642555b82396db8095", "rationale": "Generalized HahnSeries.isAlgClosed_rat to arbitrary characteristic: the theorem now lives in MathlibExt/FieldTheory/HahnSeriesRatAlgClosed.lean and is re-exported here by a public import, dropping the CharZero hypothesis. Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also adapted to the v4.36.0 toolchain bump. Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "2be3af1cff5c3477fb8aca9f6ce85d1bb9495cf06420a97a2a37311571a05c1c"}
+  ]
+}

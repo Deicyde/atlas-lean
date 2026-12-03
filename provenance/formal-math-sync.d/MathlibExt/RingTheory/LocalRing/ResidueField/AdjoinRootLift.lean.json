@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/RingTheory/LocalRing/ResidueField/AdjoinRootLift.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "574384d65d1f9bfd12537f853a74442c46cb7f4b30d31d2c54640f9d839b5c5f", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #991). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "be6e5252116a5147b032daa623e38f53c7d8d1d789f5e2059be5709a7cbd9ae3"}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Dynamics/MoebiusSingularDual.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "9f28afbae864953227c4d62dd010d37ccf41216ee5860fc25e219f9b070cc189", "rationale": "Moved moebius_dual_central_equations from WantedExt/Dynamics/MoebiusSingularDualWanted.lean when it was proved, preserving its full name, statement and docstring. Also: Move the singularity theorem here from the same wanted file, preserving its full name, statement and docstring. Also: Move the dual branch inequality at −1 here from the same wanted file, preserving its full name, statement and docstring. Also: When `moebius_dual_central_equations` (#6186), `moebius_naturalDual_singular` (#6423) and `moebius_dual_endpoint_ne_neg_one` (#7040) moved here, their docstrings carried the Atlas wiki audit restatement of #992, which the row of WantedExt/Dynamics/MoebiusSingularDualWanted.lean records as a pending backport; Formal-Math does not have that text yet (its backport is still owed). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names)."}
+  ]
+}

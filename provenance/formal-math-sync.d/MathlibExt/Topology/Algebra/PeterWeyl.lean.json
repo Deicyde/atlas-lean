@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Topology/Algebra/PeterWeyl.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "b7ae61493d9330547308e2afd690ed416223430ce31658646225377b4bc15930", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #991). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "5754bb9fa5e3f43abf85fa99610f94361694b58c5e016765f77699becf1095c9"}
+  ]
+}

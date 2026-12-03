@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Probability/Statistics/EstimationRisk.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "a67166d0e9f85a8baeb89d2b52c6e4899611c5f57e0e51b6a5f60f967953dac1", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #974). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "7850108eb523f729d727dcd96898a638d9230139", "upstream_sha256": "dbce47655965dc7604b0d2d4b353afe39f2a9f3167fa705a36a6cc4ac59a9ffa"}
+  ]
+}

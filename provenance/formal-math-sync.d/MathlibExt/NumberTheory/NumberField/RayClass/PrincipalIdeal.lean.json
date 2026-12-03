@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/NumberField/RayClass/PrincipalIdeal.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "716c2f3192b0ff86d8f8d11204154e6783d946b9290e0692d5f701e5f3806974", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "7849124cf55a19b8f48a8f7aa463f43ec226fa56", "upstream_sha256": "ba82fcc7462513e79d2b3570349879bf483e2f81349027ee2fb2a8019a24c979"}
+  ]
+}

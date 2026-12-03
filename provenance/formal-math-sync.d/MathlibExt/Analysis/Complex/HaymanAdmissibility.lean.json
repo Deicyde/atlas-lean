@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/Complex/HaymanAdmissibility.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "9654e8f68239798c6984302f55302db1424e5fa76c49cbd2dd7ed3da9b758270", "rationale": "Record the ATLAS-side changes already merged in 59e4f9950d98b221258e28b261726b9733f68317 (Restate complex analysis docstrings flagged by the Atlas wiki audit); the previous published hash predates those changes. Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "a321c9e151d383ab80db9214d7c31ad0a6ae8759853ea0081bd6eb18f3b4eadb"}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/Bernoulli/KummerCongruence.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "04b8d502a1f0c985eba79cd880e76581c8d6738d9db0638ab6d99b0f451c05f3", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #972). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "9d6784e6e305c951025f58f21ac1acc7b2db99edc35bbd1daa2d32e003a41dac"}
+  ]
+}

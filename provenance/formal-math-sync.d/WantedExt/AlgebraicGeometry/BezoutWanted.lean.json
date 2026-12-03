@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "WantedExt/AlgebraicGeometry/BezoutWanted.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "61a46ade5efc54691025c8b53612c710afeeace9349e64f7126e97dc8f2718ec", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #265). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "99d313aa52fa8d4db9a5f7b424edc0cd493cb0f0", "upstream_sha256": "555f7c430d308b54debd9b19ff4a24753953dbfb024b21e81b04644ad8c3d749"}
+  ]
+}

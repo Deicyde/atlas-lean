@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Analysis/Calculus/NowhereDifferentiable.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "fd57ae2e22e927902fdcb66efa16ac77ec1556cda0fc4e710b701803ce00e65d", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #268). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "929db3628eb56dcfa72c4c080afa2bb2b39a428329d782cb59e17c2227893832"}
+  ]
+}

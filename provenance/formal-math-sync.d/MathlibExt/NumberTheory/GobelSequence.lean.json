@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/GobelSequence.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "5488a48e6d14b0467fd374cae190f403e17254fb07163776b9f3d411123da40f", "rationale": "Moved from WantedExt/NumberTheory/GobelSequenceWanted.lean when the propagation congruence was proved, preserving the names and statements of all moved declarations. Also: re-export ratResidue and ratResidue_intCast from MathlibExt/NumberTheory/RatResidue.lean. Also: The moved docstring keeps ATLAS-side text from WantedExt/NumberTheory/GobelSequenceWanted.lean that Formal-Math does not have yet (its backport is still owed). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names)."}
+  ]
+}

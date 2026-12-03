@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/RingTheory/Frobenius/Restriction.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "35c9a313c9d971d3e8413ab820c167011fa8a712903ed48687884d87b096c300", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #991). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "24c2d01eacd151a9e996f131a6088925e057b87b", "upstream_sha256": "759d06bd368519e23400e95ff7d388bfe7583edfa2392ed1f86acff4a861fe6b"}
+  ]
+}

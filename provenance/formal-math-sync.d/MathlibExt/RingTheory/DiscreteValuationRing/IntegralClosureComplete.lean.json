@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/RingTheory/DiscreteValuationRing/IntegralClosureComplete.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "1a0f478e44c3abf0fb9287b8f9215829a971399a6db1c338b10661f3bae4080f", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #991). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "02df719e88e86ffc09f5aa1a639c3e26162d2aac", "upstream_sha256": "3574cddd1b04ed643de9cadc20e3921788a2ee371a407b8e9dccf7c0bdf0de28"}
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Probability/Donsker.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "9d6ce28947863a19c85490f8ae21bbb323f94efed3bfdb59b0fb98faf60844cc", "rationale": "ATLAS-side edit not in formal-math; last ATLAS change 2995e1dc9 (Merge pull request #1725 from facebookresearch/akiezun/t110-continuous-tightness); Restate docstrings to match the Lean statements (Atlas wiki audit, #974). Also: use the successors of deprecated Mathlib declarations (Measure.smul_apply, Measure.add_apply, Set.mem_setOf_eq, enorm lemmas and others). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "24932cfc5250e77bb10dd7f63e7d4b30d6a286164c93f22fedb40a8ef4fdc414"}
+  ]
+}

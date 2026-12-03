@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/FieldTheory/Galois/Infinite.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "bc353fb77c15a218b48ceeca0cd655990634c6d64c57ac82c5888b56cf688b8b", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #990). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "126a666dec3ad7adb125f1a0472e91c573b5193faa661d6a828b13fc8f0e2148"}
+  ]
+}

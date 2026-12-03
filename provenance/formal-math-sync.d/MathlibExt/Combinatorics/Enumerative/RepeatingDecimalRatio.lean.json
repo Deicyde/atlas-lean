@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/Combinatorics/Enumerative/RepeatingDecimalRatio.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "ab897e480f455755ebeb8413354e78742318b3c30316d6ffc139b533fcc429ee", "rationale": "Moved from WantedExt/Combinatorics/Enumerative/TenOeisConjecturesWanted.lean when the repeating-decimal ratio count was proved, preserving its name, statement and docstring. Also: The moved docstring keeps ATLAS-side text from WantedExt/Combinatorics/Enumerative/TenOeisConjecturesWanted.lean that Formal-Math does not have yet (its backport is still owed). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names)."}
+  ]
+}

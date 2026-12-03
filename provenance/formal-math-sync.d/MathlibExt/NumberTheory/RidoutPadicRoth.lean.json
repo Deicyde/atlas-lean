@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/RidoutPadicRoth.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "41b0dbf7345f053ad734992814637a07581225c31f45eb40b89ed5a2b55e2eaa", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also adapted to the Lean, Mathlib, CSLib and Physlib v4.36.0 API changes (toolchain bump); formal-math needs the same changes when it moves to v4.36.0. Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "e71c6c7397babb5911308480e1bd365bbe92f862a0af7bb1ca568d197055dca8"}
+  ]
+}

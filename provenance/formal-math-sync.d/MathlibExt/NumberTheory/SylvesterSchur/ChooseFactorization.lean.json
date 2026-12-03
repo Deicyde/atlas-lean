@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "MathlibExt/NumberTheory/SylvesterSchur/ChooseFactorization.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "c0e93ced695462311544fa1ddc55520eefe2292847b0fca7c006b1c1b247b177", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #973). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_commit": "a744961ce3e12106bee47f4fb9b8d4e9ff169594", "upstream_sha256": "804cee9abb242c9b70707e09bff627d6bd4d20b50577faf0ff2dc12d759481eb"}
+  ]
+}

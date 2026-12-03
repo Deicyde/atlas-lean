@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/MachineLearning/Bayesian/DirichletMultinomial.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "72f31696e7e074a8152df310a8b8e2d2d482732fec206b50fdf786bbea02a816", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #989). Also: use the successors of deprecated Mathlib declarations (Measure.smul_apply, Measure.add_apply, Set.mem_setOf_eq, enorm lemmas and others). Also: use the successors of deprecated Mathlib aliases (remainder batch, 59 names).", "upstream_sha256": "fcf9d5cc46acdab700a887f19fb8b876c43aa2f634bd4406f1a636abb42e54b8"}
+  ]
+}
