@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Algorithms/Lean/Graph/ShortestPath/DAG/Basic.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "40bfd12d16ee290e9881f8130a411d1ebc6053ea749cc5825f7164fe575b9b27", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #963). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "42490d5dbdedbec12b9db7aa14a4269ef43c45da", "upstream_sha256": "f977eecc11f5a8a3e74ccc6ba50e3d92d63c4fdf450566312908c9fabc7447e7"}
+  ]
+}

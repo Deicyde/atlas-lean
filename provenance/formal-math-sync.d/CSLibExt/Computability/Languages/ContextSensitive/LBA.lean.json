@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Computability/Languages/ContextSensitive/LBA.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "e2417faeff8d304ccde157467308b0d1c6f77b978dc004e4e49136e96768e939", "rationale": "ATLAS-side cleanup in #3789 (part of #1060): `omit` unused DecidableEq/Fintype instance hypotheses on three lemmas; statements otherwise unchanged. Builds on earlier ATLAS-side edits to this file. Also: use the successors of the deprecated if_pos, if_neg, dif_pos, dif_neg, if_true and if_false. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "9d9c8728f221ae59ad12c2e8114539de1825ac5a55ab33350fd51177e82f66f1"}
+  ]
+}

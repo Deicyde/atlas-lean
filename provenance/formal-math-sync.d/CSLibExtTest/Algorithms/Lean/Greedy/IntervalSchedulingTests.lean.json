@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExtTest/Algorithms/Lean/Greedy/IntervalSchedulingTests.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "85940839699bebcd475865fa773a4ac8eac78eeb9593b17c1a3f1e868c2f95b1", "rationale": "ATLAS-side edit not in formal-math: remove simp arguments that linter.unusedSimpArgs reports as unused", "upstream_commit": "a6c551953eab3d9f00153e5e06789ec27869443e", "upstream_sha256": "304ab5bd73f23f48da99deb1c088d4400fcee97836d02d60af07ee9037507aa4"}
+  ]
+}

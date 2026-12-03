@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Computability/Complexity/Karp/ColorComplete.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "e43f6d38002c4b2486c5f3e61911842cd88b3949d6c96e8fa1ba5d09eef948a3", "rationale": "Record the ATLAS-side changes already merged in b00e7e777b8ab3a0b72f5c7d27ca48f938461ab0 (Restate CSLibExt computability docstrings flagged by the Atlas wiki audit (2 of 4)); the previous published hash predates those changes. For the v4.36.0 toolchain bump, it now refers to the declarations formerly in the namespace `Cslib.Logic.PL` by their names in `Cslib.Logic.LegacyPL`, because CSLib v4.36.0 declares its new `Proposition` as `Cslib.Logic.PL.Proposition`; formal-math needs the same renaming when it moves to v4.36.0. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "b3f400edaf86c2fa26f69e853fdee63cc7fea84a1e0d4e49697373e9153d77a3"}
+  ]
+}

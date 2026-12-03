@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Algorithms/Lean/DynamicProgramming/HirschbergAlignment.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "82eaef6c14e64f05d3f0727c23de3bbf768d3d4f4c40cbc29737139695484dcb", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #963). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "6244b22981c647df0934bbc2988e82c683a940d4", "upstream_sha256": "7661fc9caab0ceeeb3eb8ff9f295748d185d68686e7dc569587bb3a49f676727"}
+  ]
+}

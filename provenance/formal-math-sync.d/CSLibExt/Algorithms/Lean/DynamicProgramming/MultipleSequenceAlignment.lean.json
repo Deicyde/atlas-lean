@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Algorithms/Lean/DynamicProgramming/MultipleSequenceAlignment.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "1d0e667c3946c573fd5774b5c8afcc3e9bcbc22f697ee4bebf7bbbd723f0e581", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #963). Also: use the successors of the deprecated if_pos, if_neg, dif_pos, dif_neg, if_true and if_false. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "233d4eab9fbf8b45430477f9fdbb348e8770863d", "upstream_sha256": "9f0216d2241b3abaff1c0ab6ae18dc62da5a80c3f20fd6d226290e332c896001"}
+  ]
+}

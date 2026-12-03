@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Computability/Complexity/Karp/CliqueComplete.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "6bb0aaa14c3a67852d15a350700bcd53f2abe4404a9c50c811a2f93e6cebb91f", "rationale": "Record the ATLAS-side changes already merged in b00e7e777b8ab3a0b72f5c7d27ca48f938461ab0 (Restate CSLibExt computability docstrings flagged by the Atlas wiki audit (2 of 4)); the previous published hash predates those changes. For the v4.36.0 toolchain bump, it now refers to the declarations formerly in the namespace `Cslib.Logic.PL` by their names in `Cslib.Logic.LegacyPL`, because CSLib v4.36.0 declares its new `Proposition` as `Cslib.Logic.PL.Proposition`; formal-math needs the same renaming when it moves to v4.36.0. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "b57027f6684686c70387ab34e2ac80bad17bb6943808f208ddfd196fb4b9d8d3"}
+  ]
+}

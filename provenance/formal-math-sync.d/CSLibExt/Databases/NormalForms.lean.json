@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Databases/NormalForms.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "1dae7b33759f8e421942ea00483649526e0c98645fb71d853a23f59e83cba67d", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #988). Appends minimal covers (IsMinimalCover, computable minimalCover with correctness) and third normal form (IsSchemeKey, IsPrime, Is3NF), proving synthesis from a minimal cover is in 3NF (AHV Thm 11.2.14); formal-math has no equivalent yet. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "fddbcfd9f81c2bb9ff97059b17d0a334ecaec86cc66942f3392bf109848c1587"}
+  ]
+}

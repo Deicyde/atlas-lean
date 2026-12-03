@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExtTest/Coding/CRCTests.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "ad79923f8d27fac4765e85de6da608e1b47b48ea223a43af2e7edbd61e08288c", "rationale": "Adapted to the Lean, Mathlib, CSLib and Physlib v4.36.0 API changes (toolchain bump); formal-math needs the same changes when it moves to v4.36.0. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "bf474b54b205e657600943b29f8830fc4d9de082db4fa7ea6642bbae926c9498"}
+  ]
+}

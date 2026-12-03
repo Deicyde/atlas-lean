@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Algorithms/Lean/DynamicProgramming/SemiGlobalAlignment.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "6b7505de9d0f8bba2ac2b86c4e957e08e2385ad5f08ccc4a3958c3d5a59bbaea", "rationale": "ATLAS-side edit not in formal-math: merge private copies of the same lemma into one shared declaration (#1039). Also: Restate docstrings to match the Lean statements (Atlas wiki audit, #963). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "488bfb3563f27644c9fedd01b93319c8247023ea", "upstream_sha256": "2c95b0828cdf3883975f853d01e8c649b2410b665d2a2e704acae4780be5ab2a"}
+  ]
+}

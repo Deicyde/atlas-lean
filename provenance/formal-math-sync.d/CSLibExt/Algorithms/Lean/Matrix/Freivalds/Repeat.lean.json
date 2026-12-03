@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Algorithms/Lean/Matrix/Freivalds/Repeat.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "739284b922c3c4230817b8faf1b6a9a619a4450176709b012753b7576768cf85", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #964). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "fa386eb2fd0c9237dd6da269ea8849bdb967f296", "upstream_sha256": "ecb42d374dc232a490dc6cf2a854cda76cbcc2d984619fe6df805bb96591c2b4"}
+  ]
+}

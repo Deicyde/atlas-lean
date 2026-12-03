@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Algorithms/Lean/DataStructures/SplayTree.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "d6cdcadf1620201cdb740ea087b7cf068de531a7b51731586cf0ab21d1304fab", "rationale": "ATLAS-side docstring edit not in formal-math, from the Lean behind the ATLAS wiki (#4302); no declaration changes. Also #1039: merge private copies of the same lemma into one shared declaration. Also: Restate docstrings to match the Lean statements (Atlas wiki audit, #962). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "a46d174cb4bd9383cc76540beada5fdaf67e980f", "upstream_sha256": "d0844203720809bf636112fc7969b3cc1df966f586679ed7c1b927f971e7320f"}
+  ]
+}

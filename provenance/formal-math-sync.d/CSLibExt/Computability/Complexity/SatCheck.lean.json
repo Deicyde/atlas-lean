@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Computability/Complexity/SatCheck.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "fdc24a467ec377d990130bfaabe171d26782e532e3ec0327cbcaae461a436764", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #967). Also: ATLAS-side edit for the v4.36.0 toolchain bump: it now refers to the declarations formerly in the namespace `Cslib.Logic.PL` by their names in `Cslib.Logic.LegacyPL`, because CSLib v4.36.0 declares its new `Proposition` as `Cslib.Logic.PL.Proposition`; formal-math needs the same renaming when it moves to v4.36.0. Also: remove tactics that linter.unusedTactic reports as unused. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "857d7f2418b6db7cb7f8f85961fbec5d2a31b74d", "upstream_sha256": "6b68054c53a86bf1c4234b0295a034756107fc22d6ed27b1fa38be41fa7d11b8"}
+  ]
+}

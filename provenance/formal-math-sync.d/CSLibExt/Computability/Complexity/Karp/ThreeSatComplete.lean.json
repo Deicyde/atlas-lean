@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Computability/Complexity/Karp/ThreeSatComplete.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "3a9bb615dc6e69445341d8d98b4a7c88ed4b9e464b000716633e58515ca48352", "rationale": "Imports Complexity.Basic and replaces the local polyManyOneRed_trans / npHard_of_polyManyOneRed proofs with deprecated aliases to the canonical lemmas, matching formal-math at the pin; retains Atlas-side expanded doc comments and the simp [emit3] proof detail. For the v4.36.0 toolchain bump, it now refers to the declarations formerly in the namespace `Cslib.Logic.PL` by their names in `Cslib.Logic.LegacyPL`, because CSLib v4.36.0 declares its new `Proposition` as `Cslib.Logic.PL.Proposition`; formal-math needs the same renaming when it moves to v4.36.0. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "686faa0077df946ba58c099b38b6c569eb66a7cd5d8fd58b29dd42bce17dadab"}
+  ]
+}

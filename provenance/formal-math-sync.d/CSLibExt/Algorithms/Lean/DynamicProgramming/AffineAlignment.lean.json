@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Algorithms/Lean/DynamicProgramming/AffineAlignment.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "f314cc993f257d2be79ade40f248cfe364c3b10c6c909071b302d786aef79a7b", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #963). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "488bfb3563f27644c9fedd01b93319c8247023ea", "upstream_sha256": "e8f331dff35855428b39d3d5efaff33eadac9940d9b1760b54f973cc35ce6429"}
+  ]
+}

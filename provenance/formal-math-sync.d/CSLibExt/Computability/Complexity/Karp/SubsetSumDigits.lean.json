@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Computability/Complexity/Karp/SubsetSumDigits.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "859430714c987be0c2c4ee34a31265bcf62e3283914b252fc503e9fcdc85c6ae", "rationale": "Record the ATLAS-side changes already merged in b00e7e777b8ab3a0b72f5c7d27ca48f938461ab0 (Restate CSLibExt computability docstrings flagged by the Atlas wiki audit (2 of 4)); the previous published hash predates those changes. Also: remove tactics that linter.unusedTactic reports as unused. Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_sha256": "778943c6b749a67555e10c53c6dda9ee77a3515f8c9d783ad40a95ecd34f2ce2"}
+  ]
+}

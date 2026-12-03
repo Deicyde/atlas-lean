@@ -1,0 +1,5 @@
+{
+  "rows": [
+    {"path": "CSLibExt/Algorithms/Lean/Matrix/Freivalds/Sharpness.lean", "backport": "pending", "disposition": "diverged", "published_sha256": "1eb244f8ed0ff48a4f393ca16b11964612c47f97f2b8eda22128469c02cb1604", "rationale": "Restate docstrings to match the Lean statements (Atlas wiki audit, #964). Also: remove simp arguments that linter.unusedSimpArgs reports as unused.", "upstream_commit": "fa386eb2fd0c9237dd6da269ea8849bdb967f296", "upstream_sha256": "78d9512c2251bf967353b8e458ffe61915b246e7aa66ad01258b0500a60336e9"}
+  ]
+}
