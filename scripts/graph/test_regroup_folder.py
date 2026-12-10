@@ -32,7 +32,7 @@ else:
 SCRIPTS = Path(__file__).resolve().parent  # scripts/graph/
 ROOT = SCRIPTS.parents[1]
 COPIED = ("regroup_folder.py", "sync_wiki.py", "card_moves.py", "generate_wiki.py", "extract_v2_lean_dependencies.py",
-          "cards.py", "graph_folder.py")
+          "cards.py", "graph_folder.py", "graph_batch.py")
 
 TAXONOMY = {
     "schema": "atlas-wiki-taxonomy/v1",
@@ -3085,6 +3085,352 @@ class CheckoutFirst(unittest.TestCase):
             self.assertIn(f"the checkout {root} has neither graph/roadmap nor blueprint/roadmap (nothing written)",
                           stderr.getvalue())
             self.assertEqual(sorted(path.name for path in root.iterdir()), [".git", "README.md"])
+
+
+MIXED = "MathlibExt/Algebra/Mixed/Basic"
+SHAPES = "MathlibExt/Geometry/Shapes/Basic"
+LONELY = "MathlibExt/Algebra/Lonely"
+UNPLACED = "Algebra/not-yet-classified"
+# A not-yet-classified folder that mixes two modules named Basic, as generate_wiki makes one, and a page right in it.
+PLACE_PAGES = {
+    "README.md": ("# ATLAS roadmap\n\n## Algebra & Number Theory\n\n- [Algebra](Algebra/README.md)\n\n"
+                  "## Geometry & Topology\n\n- [Geometry](Geometry/README.md)\n"),
+    # A subject's page groups its fields under headings, not-yet-classified under its own.
+    "Algebra/README.md": ("# Algebra\n\nOperations.\n\n## Fields\n\n- [Polynomials](polynomials/README.md)\n"
+                          "- [Groups](groups/README.md)\n\n## Unclassified\n\n"
+                          "- [Not yet classified](not-yet-classified/README.md)\n"),
+    # Its item for basic/ reads otherwise than basic/'s own title.
+    f"{UNPLACED}/README.md": ("# Not yet classified\n\nTopics added since this subject's fields were last revised.\n\n"
+                              "- [Basic modules](basic/README.md)\n- [Lonely](lonely.md)\n"),
+    f"{UNPLACED}/basic/README.md": ("# Basic\n\n- [Mix a1](mix-a1.md)\n- [Shape b1](shape-b1.md)\n- [Mix a2](mix-a2.md)\n"
+                                    "- [Shape b2](shape-b2.md)\n- [Mix a3](mix-a3.md)\n"),
+    f"{UNPLACED}/basic/mix-a1.md": "# Mix a1\n\nThe statement mix_a1.\n",
+    f"{UNPLACED}/basic/mix-a2.md": "# Mix a2\n\nThe statement mix_a2, which uses [Shape b1](shape-b1.md).\n",
+    f"{UNPLACED}/basic/mix-a3.md": "# Mix a3\n\nThe statement mix_a3.\n",
+    f"{UNPLACED}/basic/shape-b1.md": "# Shape b1\n\nThe statement shape_b1.\n",
+    f"{UNPLACED}/basic/shape-b2.md": "# Shape b2\n\nThe statement shape_b2, which uses [Mix a1](mix-a1.md).\n",
+    f"{UNPLACED}/lonely.md": "# Lonely\n\nThe statement lonely.\n",
+    "Geometry/README.md": "# Geometry\n\nShapes.\n\n- [Shapes](shapes/README.md)\n",
+    "Geometry/shapes/README.md": "# Shapes\n\nShapes.\n\n- [Circle](circle.md)\n",
+    "Geometry/shapes/circle.md": "# Circle\n\nA planned statement.\n",
+}
+PLACE_DECLARATIONS = {f"{UNPLACED}/basic/{name.replace('_', '-')}.md": f"Ext.{name}"
+                      for name in ("mix_a1", "mix_a2", "mix_a3", "shape_b1", "shape_b2")}
+PLACE_DECLARATIONS[f"{UNPLACED}/lonely.md"] = "Ext.lonely"
+# The plan: the two modules in two topics, one that exists and one new, in a new subfield of another subject; the page
+# right in not-yet-classified in a new topic of one page.
+PLAN = {
+    "subfields": [{"in": "Geometry/shapes", "slug": "planar", "title": "Planar shapes",
+                   "description": "Shapes in the plane."}],
+    "placements": {
+        MIXED: {"to": "Algebra/polynomials", "title": "Planned topic"},
+        SHAPES: {"to": "Geometry/shapes/planar", "title": "Plane shapes"},
+        LONELY: {"to": "Algebra/groups", "title": "Lonely results"},
+    },
+}
+
+
+def place_fixture(case: unittest.TestCase) -> Fixture:
+    """The fixture with a second subject, Geometry, and an Algebra/not-yet-classified folder, committed as the base."""
+    fixture = Fixture(case)
+    # The site hook, which the cards' check asks where an emptied folder's old address leads.
+    fixture.write("website/hooks/card_pages.py", (ROOT / "website/hooks/card_pages.py").read_text())
+    # graph_batch, whose placements editor place uses, imports the site check and the merge list from beside graph/.
+    for name in ("website/check_blueprint_site.py", "landing/merged_list.py"):
+        fixture.write(f"scripts/{name}", (SCRIPTS.parent / name).read_text())
+    taxonomy = json.loads(json.dumps(TAXONOMY))
+    taxonomy["regions"]["Geometry & Topology"] = ["Geometry"]
+    # Two fields of the taxonomy have no folder yet: one, with a subfield, before Shapes, and one after it.
+    taxonomy["subjects"]["Geometry"] = {"title": "Geometry", "description": "Shapes.", "fields": [
+        {"slug": "curves", "title": "Curves", "description": "Plane curves.", "msc": ["14H"], "subfields": [
+            {"slug": "conics", "title": "Conics", "description": "Conic sections."}]},
+        {"slug": "shapes", "title": "Shapes", "description": "Shapes.", "msc": ["51"], "subfields": []},
+        {"slug": "solids", "title": "Solids", "description": "Solids.", "msc": ["52"], "subfields": []}]}
+    fixture.write("scripts/taxonomy.json", taxonomy_text(taxonomy))
+    fixture.write(f"{MIXED}.lean", module(["mix_a1", "mix_a2", "mix_a3"]))
+    fixture.write(f"{SHAPES}.lean", module(["shape_b1", "shape_b2", "shape_b3"]))
+    fixture.write(f"{LONELY}.lean", module(["lonely"]))
+    rows = {"Algebra": fixture.rows("Algebra"), "Geometry": []}
+    for number, (page, text) in enumerate(sorted(PLACE_PAGES.items()), 0xb00):
+        fixture.write(f"graph/roadmap/{page}", text)
+        subject = page.split("/")[0] if "/" in page else None
+        if subject is None:
+            continue
+        found = [row for row in rows[subject] if row["subject"][0]["uri"] == f"../roadmap/{page}"]
+        if found:
+            continue
+        row: dict = {"subject": [{"type": "generic", "uri": f"../roadmap/{page}"}], "id": f"af_{number:024x}"}
+        if page in PLACE_DECLARATIONS:
+            row["object"] = [{"location": {"declaration": PLACE_DECLARATIONS[page]}}]
+            row["extensions"] = {"org.atlas-wiki": {"from": "docstring"}}
+        if page == f"{UNPLACED}/basic/README.md":
+            row["extensions"] = {"org.autoform": {"navigation": "module"}}
+        rows[subject].append(row)
+    for subject, subject_rows in rows.items():
+        fixture.write(f"graph/links/{subject}.jsonl",
+                      "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in subject_rows))
+    fixture.base = fixture.commit("a not-yet-classified folder and a second subject")
+    return fixture
+
+
+def write_plan(fixture: Fixture, plan: dict) -> str:
+    """*plan* in a file beside the fixture's checkout, outside it; its path."""
+    path = fixture.root.parent / f"{fixture.root.name}-plan.json"
+    path.write_text(json.dumps(plan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return str(path)
+
+
+@unittest.skipUnless(shutil.which("git"), "git is needed")
+class Place(unittest.TestCase):
+    """place: the modules of a not-yet-classified folder that mixes two, placed in two topics, one new in a new subfield
+    of another subject, then the ledger check, the cards' check of every move and autoform check; and its refusals."""
+
+    def planned(self, fixture: Fixture, plan: dict):
+        """place's plan for *plan*, read in place (sync_wiki.relocated)."""
+        with sync.relocated(root=fixture.root, vault=fixture.root / "graph"):
+            saved = wiki.TAXONOMY
+            wiki.TAXONOMY = fixture.root / "scripts" / "taxonomy.json"
+            try:
+                return regroup.place_plan(Path(write_plan(fixture, plan)), options(base_sha=fixture.base))
+            finally:
+                wiki.TAXONOMY = saved
+
+    def refused(self, fixture: Fixture, plan: dict) -> str:
+        with self.assertRaises(regroup.Refused) as raised:
+            self.planned(fixture, plan)
+        return str(raised.exception)
+
+    def test_place_moves_each_module_s_pages_into_its_topic(self) -> None:
+        fixture = place_fixture(self)
+        result = fixture.tool("place", write_plan(fixture, PLAN))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("card_moves.py check: exit 0", result.stdout)
+        self.assertIn("autoform check: exit 0", result.stdout)
+        cards = fixture.cards_check()
+        self.assertEqual(cards.returncode, 0, cards.stdout + cards.stderr)
+        self.assertNotIn("no row moves it", cards.stdout + cards.stderr)
+        roadmap = fixture.root / "graph/roadmap"
+        topic = "Algebra/polynomials/planned-topic"
+        shapes = "Geometry/shapes/planar/plane-shapes"
+        # The folder moved whole with the module holding most of its pages, into the topic that exists; the other
+        # module's pages left it first, into a new topic of a new subfield of Geometry; the page right in
+        # not-yet-classified went right into its field, as generate_wiki lays out a topic of one page.
+        self.assertEqual(sorted(path.name for path in (roadmap / topic / "basic").iterdir()),
+                         ["README.md", "mix-a1.md", "mix-a2.md", "mix-a3.md"])
+        self.assertEqual(sorted(path.name for path in (roadmap / shapes).iterdir()),
+                         ["README.md", "shape-b1.md", "shape-b2.md"])
+        self.assertTrue((roadmap / "Algebra/groups/lonely.md").is_file())
+        # not-yet-classified, emptied, went with its row, and its item and heading left the subject's page.
+        self.assertFalse((roadmap / UNPLACED).exists())
+        self.assertFalse(any(row["subject"][0]["uri"].endswith("not-yet-classified/README.md")
+                             for row in fixture.rows("Algebra")))
+        self.assertEqual(fixture.read("graph/roadmap/Algebra/README.md"),
+                         "# Algebra\n\nOperations.\n\n## Fields\n\n- [Polynomials](polynomials/README.md)\n"
+                         "- [Groups](groups/README.md)\n")
+        # The taxonomy: the subfield, and the three placements, as the generator reads them.
+        taxonomy = json.loads(fixture.read("scripts/taxonomy.json"))
+        field = next(field for field in taxonomy["subjects"]["Geometry"]["fields"] if field["slug"] == "shapes")
+        self.assertEqual(field["subfields"],
+                         [{"slug": "planar", "title": "Planar shapes", "description": "Shapes in the plane."}])
+        for key, spot in PLAN["placements"].items():
+            self.assertEqual(taxonomy["placements"][key], spot)
+            self.assertEqual(wiki.placement(tuple(key.split("/")), taxonomy["placements"])[1], spot)
+        before = taxonomy_text(json.loads(fixture.git("show", f"{fixture.base}:scripts/taxonomy.json"))).split("\n")
+        after = fixture.read("scripts/taxonomy.json").split("\n")
+        # Three placement lines, and the field's line opening a subfield list of one line.
+        self.assertEqual(len(after), len(before) + 5)
+        # The folder pages: each list loses what left it and gains what came, a folder under its own page's title.
+        self.assertEqual(fixture.read(f"graph/roadmap/{topic}/README.md"),
+                         "# Planned topic\n\n- [Wish](wish.md)\n- [Basic](basic/README.md)\n")
+        self.assertEqual(fixture.read(f"graph/roadmap/{topic}/basic/README.md"),
+                         "# Basic\n\n- [Mix a1](mix-a1.md)\n- [Mix a2](mix-a2.md)\n- [Mix a3](mix-a3.md)\n")
+        self.assertEqual(fixture.read("graph/roadmap/Algebra/groups/README.md"),
+                         PAGES["Algebra/groups/README.md"] + "- [Lonely](lonely.md)\n")
+        self.assertEqual(fixture.read("graph/roadmap/Geometry/shapes/README.md"),
+                         "# Shapes\n\nShapes.\n\n- [Planar shapes](planar/README.md)\n- [Circle](circle.md)\n")
+        self.assertEqual(fixture.read("graph/roadmap/Geometry/shapes/planar/README.md"),
+                         "# Planar shapes\n\nShapes in the plane.\n\n- [Plane shapes](plane-shapes/README.md)\n")
+        self.assertEqual(fixture.read(f"graph/roadmap/{shapes}/README.md"),
+                         "# Plane shapes\n\n- [Shape b1](shape-b1.md)\n- [Shape b2](shape-b2.md)\n")
+        # Links between the modules' pages were rewritten across the subjects.
+        self.assertIn("[Shape b1](../../../../Geometry/shapes/planar/plane-shapes/shape-b1.md)",
+                      fixture.read(f"graph/roadmap/{topic}/basic/mix-a2.md"))
+        self.assertIn("[Mix a1](../../../../Algebra/polynomials/planned-topic/basic/mix-a1.md)",
+                      fixture.read(f"graph/roadmap/{shapes}/shape-b2.md"))
+        # The links rows: every page's row in its subject's links file, each moved page's with the id it had; the new
+        # folders' rows.
+        before = {row["subject"][0]["uri"].removeprefix("../roadmap/"): row["id"] for subject in ("Algebra", "Geometry")
+                  for row in (json.loads(line) for line in
+                              fixture.git("show", f"{fixture.base}:graph/links/{subject}.jsonl").splitlines())}
+        ids = {}
+        for subject in ("Algebra", "Geometry"):
+            named = {row["subject"][0]["uri"].removeprefix("../roadmap/"): row for row in fixture.rows(subject)}
+            self.assertEqual(set(named), {path.relative_to(roadmap).as_posix()
+                                          for path in (roadmap / subject).rglob("*.md")})
+            ids.update((page, row["id"]) for page, row in named.items())
+        self.assertEqual(set(before.values()) - set(ids.values()), {before[f"{UNPLACED}/README.md"]})
+        for old, new in ((f"{UNPLACED}/basic/shape-b1.md", f"{shapes}/shape-b1.md"),
+                         (f"{UNPLACED}/basic/README.md", f"{topic}/basic/README.md"),
+                         (f"{UNPLACED}/lonely.md", "Algebra/groups/lonely.md")):
+            self.assertEqual(ids[new], before[old])
+        geometry = {row["subject"][0]["uri"].removeprefix("../roadmap/"): row for row in fixture.rows("Geometry")}
+        self.assertEqual(geometry[f"{shapes}/shape-b1.md"]["object"], [{"location": {"declaration": "Ext.shape_b1"}}])
+        self.assertEqual(geometry[f"{shapes}/README.md"]["extensions"], {"org.autoform": {"navigation": "module"}})
+        self.assertNotIn("extensions", geometry["Geometry/shapes/planar/README.md"])
+        # The ledger: a row per page that moved alone, then the folder and the pages it kept, in the order they moved.
+        self.assertEqual(fixture.fragment(), [
+            {"page": f"{UNPLACED}/basic/shape-b1", "to": f"{shapes}/shape-b1", "article_id": ids[f"{shapes}/shape-b1.md"]},
+            {"page": f"{UNPLACED}/basic/shape-b2", "to": f"{shapes}/shape-b2", "article_id": ids[f"{shapes}/shape-b2.md"]},
+            {"page": f"{UNPLACED}/lonely", "to": "Algebra/groups/lonely", "article_id": ids["Algebra/groups/lonely.md"]},
+            {"folder": f"{UNPLACED}/basic", "to": f"{topic}/basic", "article_id": ids[f"{topic}/basic/README.md"]},
+            *({"page": f"{UNPLACED}/basic/{name}", "to": f"{topic}/basic/{name}",
+               "article_id": ids[f"{topic}/basic/{name}.md"]} for name in ("mix-a1", "mix-a2", "mix-a3")),
+        ])
+
+    def test_a_dry_run_writes_nothing_and_a_folder_that_keeps_other_modules_stays(self) -> None:
+        fixture = place_fixture(self)
+        result = fixture.tool("place", write_plan(fixture, PLAN), "--dry-run")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("dry run: nothing written in the checkout", result.stdout)
+        self.assertIn("autoform move: 4 moves", result.stdout)
+        self.assertEqual(fixture.status(), "")
+        # Placing only the shapes, the folder keeps the other module's pages, and stays, listing them.
+        plan = self.planned(fixture, {"placements": {SHAPES: {"to": "Geometry/shapes", "title": "Plane shapes"}}})
+        self.assertEqual(plan.moves, [(f"{UNPLACED}/basic/shape-b1.md", "Geometry/shapes/plane-shapes/shape-b1.md"),
+                                      (f"{UNPLACED}/basic/shape-b2.md", "Geometry/shapes/plane-shapes/shape-b2.md")])
+        self.assertEqual(plan.pages[f"{UNPLACED}/basic/README.md"],
+                         "# Basic\n\n- [Mix a1](mix-a1.md)\n- [Mix a2](mix-a2.md)\n- [Mix a3](mix-a3.md)\n")
+        self.assertNotIn(f"{UNPLACED}/README.md", plan.pages)
+        self.assertIn(f"{UNPLACED}/basic: stays, with 3 pages of modules the plan does not place", plan.notes)
+        # The shapes alone in a topic that exists: a new folder of their own there, named as by-module names one.
+        plan = self.planned(fixture, {"placements": {SHAPES: {"to": "Algebra/polynomials", "title": "Planned topic"}}})
+        self.assertEqual([group.path for group in plan.groups], ["Algebra/polynomials/planned-topic/basic"])
+        self.assertEqual(plan.rows, [{"subject": [{"type": "generic",
+                                                   "uri": "../roadmap/Algebra/polynomials/planned-topic/basic/README.md"}],
+                                      "id": None, "extensions": {"org.autoform": {"navigation": "module"}}}])
+        self.assertEqual(plan.pages["Algebra/polynomials/planned-topic/README.md"],
+                         "# Planned topic\n\n- [Wish](wish.md)\n- [Basic](basic/README.md)\n")
+        # Both modules in one new topic: the folder moves whole and becomes the topic's folder, retitled.
+        plan = self.planned(fixture, {"placements": {MIXED: {"to": "Algebra/polynomials", "title": "Basic results"},
+                                                     SHAPES: {"to": "Algebra/polynomials", "title": "Basic results"}}})
+        self.assertEqual(plan.moves, [(f"{UNPLACED}/basic/README.md", "Algebra/polynomials/basic-results/README.md")])
+        self.assertEqual(plan.pages["Algebra/polynomials/basic-results/README.md"].split("\n")[0], "# Basic results")
+        self.assertTrue(plan.pages["Algebra/polynomials/README.md"].endswith(
+            "- [Basic results](basic-results/README.md)\n"))
+        self.assertEqual(len(plan.ledger), 6)
+
+    def test_the_narrowed_copy_places_as_the_whole_vault_does(self) -> None:
+        narrowed, whole = place_fixture(self), place_fixture(self)
+        for fixture, extra in ((narrowed, ()), (whole, ("--whole-vault",))):
+            result = fixture.tool("place", write_plan(fixture, PLAN), "--skip-checks", *extra)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+        def tree(fixture: Fixture) -> str:
+            """The vault's files, each new folder's row id written as its page."""
+            text = json.dumps({path.relative_to(fixture.root).as_posix(): path.read_text()
+                               for path in sorted((fixture.root / "graph").rglob("*")) if path.is_file()})
+            base = fixture.git("show", f"{fixture.base}:graph/links/Algebra.jsonl")
+            for subject in ("Algebra", "Geometry"):
+                for row in fixture.rows(subject):
+                    if row["id"] not in base and row["id"] not in fixture.git(
+                            "show", f"{fixture.base}:graph/links/Geometry.jsonl"):
+                        text = text.replace(row["id"], row["subject"][0]["uri"])
+            return text
+
+        self.assertEqual(tree(narrowed), tree(whole))
+        self.assertEqual(narrowed.fragment(), whole.fragment())
+
+    def test_fields_and_subfields_without_folders_are_made(self) -> None:
+        fixture = place_fixture(self)
+        # Each listed where the generator orders it: a subject's fields, then a field's subfields before its topics.
+        plan = self.planned(fixture, {"placements": {
+            LONELY: {"to": "Geometry/solids", "title": "Lonely solids"},
+            MIXED: {"to": "Geometry/curves", "title": "Mixed curves"},
+            SHAPES: {"to": "Geometry/curves/conics", "title": "Conic shapes"}}})
+        self.assertEqual(plan.pages["Geometry/README.md"], "# Geometry\n\nShapes.\n\n- [Curves](curves/README.md)\n"
+                         "- [Shapes](shapes/README.md)\n- [Solids](solids/README.md)\n")
+        self.assertEqual(plan.pages["Geometry/curves/README.md"], "# Curves\n\nPlane curves.\n\n"
+                         "- [Conics](conics/README.md)\n- [Mixed curves](mixed-curves/README.md)\n")
+        self.assertEqual(plan.pages["Geometry/solids/README.md"], "# Solids\n\nSolids.\n\n- [Lonely](lonely.md)\n")
+        # Applied: a field and a subfield below it, made parent first, each with its row.
+        result = fixture.tool("place", write_plan(fixture, {"placements": {
+            LONELY: {"to": "Geometry/curves/conics", "title": "Lonely conics"}}}))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("card_moves.py check: exit 0", result.stdout)
+        self.assertIn("autoform check: exit 0", result.stdout)
+        cards = fixture.cards_check()
+        self.assertEqual(cards.returncode, 0, cards.stdout + cards.stderr)
+        self.assertEqual(fixture.read("graph/roadmap/Geometry/README.md"),
+                         "# Geometry\n\nShapes.\n\n- [Curves](curves/README.md)\n- [Shapes](shapes/README.md)\n")
+        self.assertEqual(fixture.read("graph/roadmap/Geometry/curves/README.md"),
+                         "# Curves\n\nPlane curves.\n\n- [Conics](conics/README.md)\n")
+        self.assertEqual(fixture.read("graph/roadmap/Geometry/curves/conics/README.md"),
+                         "# Conics\n\nConic sections.\n\n- [Lonely](lonely.md)\n")
+        self.assertEqual(fixture.read(f"graph/roadmap/{UNPLACED}/README.md"),
+                         "# Not yet classified\n\nTopics added since this subject's fields were last revised.\n\n"
+                         "- [Basic modules](basic/README.md)\n")
+        rows = {row["subject"][0]["uri"].removeprefix("../roadmap/"): row for row in fixture.rows("Geometry")}
+        for folder in ("Geometry/curves", "Geometry/curves/conics"):
+            self.assertRegex(rows[f"{folder}/README.md"]["id"], r"^af_[0-9a-f]{24}$")
+            self.assertNotIn("extensions", rows[f"{folder}/README.md"])
+        before = {row["subject"][0]["uri"]: row["id"] for row in (
+            json.loads(line) for line in fixture.git("show", f"{fixture.base}:graph/links/Algebra.jsonl").splitlines())}
+        self.assertEqual(rows["Geometry/curves/conics/lonely.md"]["id"], before[f"../roadmap/{UNPLACED}/lonely.md"])
+        self.assertEqual(fixture.fragment(), [{"page": f"{UNPLACED}/lonely", "to": "Geometry/curves/conics/lonely",
+                                               "article_id": before[f"../roadmap/{UNPLACED}/lonely.md"]}])
+
+    def test_refusals_write_nothing(self) -> None:
+        fixture = place_fixture(self)
+        # A folder above 24 entries once placed: big-topic holds 24 already.
+        message = self.refused(fixture, {"placements": {LONELY: {"to": "Algebra/groups", "title": "Big topic"}}})
+        self.assertIn("Algebra/groups/big-topic (25 entries, more than 24)", message)
+        # A module that keeps a page elsewhere, which its placement would place too.
+        fixture.add_page("Algebra/polynomials/shape-b3.md", "# Shape b3\n\nThe statement shape_b3.\n", "Ext.shape_b3")
+        message = self.refused(fixture, PLAN)
+        self.assertIn(f"Algebra/polynomials/shape-b3.md ({SHAPES})", message)
+        fixture.git("checkout", "-q", "--", ".")
+        fixture.git("clean", "-qfd")
+        cases = [
+            ({"placements": {MIXED: {"to": UNPLACED, "title": "X"}}}, "no field or subfield"),
+            # A placement keyed by its declarations' namespace, not its module's file path.
+            ({"placements": {"WantedExt.Algebra.LonelyWanted": {"to": "Algebra/groups", "title": "X"}}},
+             "a module's file path without .lean"),
+            # A title that would take the folder of another topic of the field.
+            ({"placements": {LONELY: {"to": "Algebra/groups", "title": "Big Topic"}}},
+             "would share the folder 'big-topic' with the topic 'Big topic'"),
+            ({"placements": {MIXED: {"to": "Geometry/tori", "title": "X"}}}, "no field or subfield"),
+            ({"placements": {"MathlibExt/Algebra/Missing": {"to": "Algebra/groups", "title": "X"}}}, "no module file"),
+            ({"placements": {MIXED: {"to": "Algebra/groups", "title": "Two\nlines"}}}, "a title on one line"),
+            ({"placements": {MIXED: {"to": "Algebra/groups"}}}, "its placement is not"),
+            ({"placements": {}}, "at least one placement"),
+            ({"subfields": [{"in": "Algebra/groups", "slug": "finite-groups", "title": "X"}],
+              "placements": {MIXED: {"to": "Algebra/groups", "title": "X"}}}, "has that subfield already"),
+            ({"subfields": [{"in": "Algebra/groups", "slug": "big-topic", "title": "X"}],
+              "placements": {MIXED: {"to": "Algebra/groups", "title": "X"}}}, "the folder of a topic"),
+            ({"subfields": [{"in": "Algebra", "slug": "x", "title": "X"}],
+              "placements": {MIXED: {"to": "Algebra/groups", "title": "X"}}}, "no field or subfield"),
+        ]
+        for plan, expected in cases:
+            with self.subTest(plan=plan):
+                self.assertIn(expected, self.refused(fixture, plan))
+        result = fixture.tool("place", write_plan(fixture, cases[0][0]))
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("(nothing written)", result.stderr)
+        self.assertEqual(fixture.status(), "")
+        # A proof module beside a module the plan places, with a page in not-yet-classified: placed too, or listed as
+        # left there knowingly; placing it needs its file at the base.
+        fixture.write(f"{LONELY}Proofs.lean", module(["lonely_proof"]))
+        fixture.add_page(f"{UNPLACED}/lonely-proofs.md", "# Lonely proof\n\nThe statement lonely_proof.\n",
+                         "Ext.lonely_proof")
+        message = self.refused(fixture, PLAN)
+        self.assertIn(f'"{LONELY}Proofs": {{"to": "Algebra/groups", "title": "Lonely results"}}', message)
+        self.planned(fixture, {**PLAN, "unplaced": [f"{LONELY}Proofs"]})
+        with_proofs = {**PLAN, "placements": {**PLAN["placements"], f"{LONELY}Proofs": PLAN["placements"][LONELY]}}
+        self.assertIn(f"no module file at the base and in the checkout for {LONELY}Proofs",
+                      self.refused(fixture, with_proofs))
+        fixture.base = fixture.commit("a proof module")
+        plan = self.planned(fixture, with_proofs)
+        self.assertIn((f"{UNPLACED}/lonely-proofs.md", "Algebra/groups/lonely-results/lonely-proofs.md"), plan.moves)
 
 
 if __name__ == "__main__":

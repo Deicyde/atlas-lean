@@ -253,6 +253,20 @@ changes, and runs the checks. Merge its `--base` (`origin/main`) first; run it
 once per PR, or name the PR's fragment with `--fragment`. What to group, and
 the new folder's title, stay your choice.
 
+To place modules that sit in a subject's `not-yet-classified/`, use
+`regroup_folder.py place PLAN.json`, with placements written as the taxonomy
+writes them, keyed by the module's file path (`{"placements": {MODULE: {"to":
+FIELD, "title": TITLE}}, "subfields": [...], "unplaced": [...]}`). In one run
+it adds the placements and subfields to the taxonomy and moves each module's
+pages, found from the declarations their rows credit, into its topic,
+splitting a folder that mixes modules. It lists them on the folder pages,
+moves their rows across subjects, writes the ledger rows and runs the checks.
+A field or subfield with no folder yet gets one, as the generator writes it,
+and an emptied `not-yet-classified/` goes with its row and its item. It
+refuses, naming them, a folder above 24 entries, a topic taking another
+topic's folder, a proof or helper module left behind unless listed in
+`"unplaced"`, and a module that keeps pages elsewhere.
+
 ### Expanding a node
 
 1. Add the new pages beside the node and list them on the folder page. Move

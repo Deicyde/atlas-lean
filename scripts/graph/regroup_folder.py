@@ -5,12 +5,14 @@
                                                          [--navigation topic|module|transparent]
     python scripts/graph/regroup_folder.py parts FOLDER [--part-titles numbered|ranges]
     python scripts/graph/regroup_folder.py by-module FOLDER
+    python scripts/graph/regroup_folder.py place PLAN.json
 
     common options: --dry-run | --plan-only, --slug SLUG, --base REVISION, --skip-checks, --whole-vault,
                     --claim-repo REPO, --worker-id ID, --keep-scratch
 
 FOLDER is a folder below graph/roadmap/, given from the repository's root (`graph/roadmap/A/b`) or from the
-roadmap (`A/b`); an ENTRY is one of its pages (`x.md`) or subfolders (`x` or `x/`).
+roadmap (`A/b`); an ENTRY is one of its pages (`x.md`) or subfolders (`x` or `x/`). place moves Lean modules out of
+not-yet-classified with the same moves, copy, journal, ledger and checks (see place, below).
 
 The primitive moves entries of FOLDER into a new folder G inside it (docs/graph/rules.md, "Moving a page"):
 
@@ -62,6 +64,48 @@ The modes choose the entries and G:
   module of a page is that of the declaration its row credits (sync_wiki.annotation_key), found by Autoform's Lean
   source index.
 
+place moves modules out of not-yet-classified as PLAN.json places them: `{"placements": {MODULE: {"to": FIELD, "title":
+TITLE}, ...}, "subfields": [{"in": FIELD, "slug": SLUG, "title": TITLE, "description": TEXT}, ...], "unplaced": [MODULE,
+...]}`, each MODULE a Lean module of this project keyed as scripts/taxonomy.json keys one, by its file path without
+.lean (as generate_wiki.placement looks it up, never by the namespace of its declarations), each FIELD a field or
+subfield of the taxonomy, at any depth and in any subject, or one of the plan's subfields, and each placement as the
+taxonomy writes one (a "folder" key naming the existing folder of its topic). It adds the subfields, in order
+(with_subfield), and the placements, changing in place those of modules the taxonomy places already and adding the
+others where graph_batch.edit_placements adds a batch's. It moves each module's pages, found by the declarations their
+rows credit (page_modules), into the folder of its topic, `FIELD/<slug of TITLE>` or the folder its placements name,
+made when it is new, titled TITLE:
+- a not-yet-classified folder whose pages all come from the plan's modules, or credit none, moves whole, with the module
+  holding most of its pages, once the pages of its modules placed in other topics have left it one by one; a folder
+  that also holds pages of other modules stays, and the plan's pages leave it one by one;
+- the pages of a module that leave one by one go into a new folder of their own in the topic, titled and named as
+  by-module names a module's folder, with navigation `module`, or alone for one page; a page right in
+  not-yet-classified leaves as such a page;
+- a new topic of one folder is that folder, retitled; of one module's pages, a new folder of them with navigation
+  `module`; of one page, that page right in the field, as generate_wiki lays out a topic of one page; a name taken in
+  the folder a page or folder goes to gets a number, as the sync numbers a page's;
+- a field or subfield of the taxonomy that a placement or a new subfield needs and that has no folder yet gets one,
+  parent before child, its page as generate_wiki writes a field's (its title, the taxonomy's description, its list),
+  with its row and a fresh article id;
+- each folder page that loses entries loses their items, a moved folder's edited where it lands, and each that gains
+  topics lists them after its own list's last item, a moved folder under its own page's title; a new field or subfield
+  is listed where the generator orders it, after the last folder its parent's page lists that the taxonomy puts before
+  it, else before the first it puts after it, else first on a field's page (before its topics) and last on a
+  subject's; each new folder's page lists what it holds; a subject's not-yet-classified folder the plan empties is
+  removed, its folder page and its row, and its item leaves the subject's page (subject_folder), with a heading left
+  with nothing under it (`## Unclassified`), as sync_wiki.without_empty_headings drops one;
+- each moved page's and folder page's row goes to the links file of the subject it moved to, where sync_wiki.inserted
+  puts a row (`autoform move` leaves it where it was); the ledger rows, a fragment as nest writes, one per page and
+  folder moved, a folder's without the pages that left it first.
+It refuses a placement whose module has no file at BASE and in the checkout, or that names no field or subfield; a topic
+whose folder another topic of the field has or would take (generate_wiki.topic_folders: a folder holds one topic); a
+module the taxonomy would leave unplaced that belongs with one the plan places (sibling_modules: a proof, helper or
+statement module, beside it in any library, or below it) and keeps pages in not-yet-classified, naming each with the
+placement to add, unless "unplaced" lists it; a module with a page outside not-yet-classified, which its placement would
+place too, naming those pages; a page in a part of not-yet-classified, or a folder that would give another topic pages
+from its subfolders, which it does not split; a new subfield the taxonomy has, or named as a topic's folder there; and a
+plan that would leave a folder it adds entries to above 24 entries, or above 120 for a folder whose navigation is
+`module`, naming each.
+
 --dry-run writes nothing in the checkout: it prints the new folders, each move and the ledger rows, and runs every
 `autoform move` in a scratch copy, so that a move Autoform refuses shows; --plan-only prints the plan alone. Both run
 the planning checks an apply runs first: what `autoform move` would refuse for what the moves carry (a symbolic link
@@ -75,7 +119,8 @@ at their destinations; every page and read-back card one of whose links `autofor
 warn about, a link to a carried note or card included (move._pages, move._cards, move._retargeter, which read a
 destination percent-decoded, with its escapes and in any relative spelling); every annotation row it would rebase
 (move._rebaser) and the page of each; the roadmap's root page and the folder pages above what the copy holds, the
-sources, `graph/atlas.json`, and a one-line page for each page those pages link to.
+sources, `graph/atlas.json`, and a one-line page for each page those pages link to. For place, FOLDER is each
+not-yet-classified folder its pages leave, with every folder page it edits.
 The files Autoform writes there are copied back, and each links row it rewrote over the checkout's row with its id,
 which must still read as it was copied. Each move checks the claim board `autoform move` reads in the checkout, its
 origin, unless --claim-repo names another. --whole-vault moves in the checkout itself instead, for a small checkout or
@@ -134,6 +179,8 @@ import stat
 import subprocess
 import sys
 import tempfile
+from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlsplit
@@ -213,11 +260,16 @@ class Plan:
     #: scripts/taxonomy.json's new text, or None.
     taxonomy: str | None = None
     notes: list[str] = field(default_factory=list)
-    source: Folder | None = None
+    #: The folder pages that exist and that the regroup edits once the moves are made.
+    edits: list[Edit] = field(default_factory=list)
     #: scripts/taxonomy.json's text the new text was made from: the file must still read so when it is written.
     taxonomy_base: str | None = None
     #: The commits whose fragments came from elsewhere, besides BASE's (published_commits).
     published: Sources | None = None
+    #: The folders the narrowed copy takes whole, below the roadmap.
+    trees: list[str] = field(default_factory=list)
+    #: The folder pages the apply removes once the moves are made, with their rows: below the roadmap, and article id.
+    removed: list[tuple[str, str]] = field(default_factory=list)
 
 
 def roadmap_id(given: str) -> str:
@@ -328,6 +380,18 @@ class Folder:
         return [self.entry(name) for name in sorted(names, key=lambda name: (order.get(name, len(order)), name))]
 
 
+@dataclass
+class Edit:
+    """A folder page that exists and that the regroup edits once the moves are made: where the plan read it and where
+    it is once the moves are made, below the roadmap; the folder as read; and its new body, made from the body the
+    moves left it by the line numbers read with the folder (`autoform move` rewrites links in place)."""
+
+    old: str
+    path: str
+    source: Folder
+    body: Callable[[str], str]
+
+
 def read_folder(folder: str, taxonomy: dict) -> Folder:
     readme = under(folder) / "README.md"
     if not folder or folder == ".":
@@ -434,11 +498,15 @@ def group_page(group: Group) -> str:
     return "\n".join(lines) + "\n"
 
 
-def edited_body(folder: Folder, body: str, groups: list[Group], parts: bool) -> str:
+def edited_body(folder: Folder, body: str, groups: list[Group], parts: bool, gone: frozenset[str] = frozenset(),
+                added: list[str] | tuple = (), beside: list[tuple[str, str, str]] | tuple = ()) -> str:
     """The folder page's *body*, as written or as `autoform move` left it, with the moved entries' items taken off
     its own list and the new folders listed: for parts, the whole own list replaced by the part sections; else each
     new folder's item in place of the first item of an entry it receives, or at the end of the own list when the page
-    lists none of them. `autoform move` rewrites links in place, so the items are found on the lines the page had."""
+    lists none of them. The items linking an entry of *gone* (`x.md`, `x/README.md`) are taken off with nothing in
+    their place, the lines *added* follow the own list's last item, after the new folders listed there, and each line of
+    *beside*, (line, "before" or "after", href), goes before or after the item linking href.
+    `autoform move` rewrites links in place, so the items are found on the lines the page had."""
     lines = body.rstrip("\n").split("\n")
     tail = body[len(body.rstrip("\n")):]
     if len(lines) != len(folder.body.rstrip("\n").split("\n")):
@@ -475,10 +543,20 @@ def edited_body(folder: Folder, body: str, groups: list[Group], parts: bool) -> 
                 out[number] = None
         else:
             appended.append(item_line(group, folder.path))
+    for number, href, _ in items:
+        if href in gone:
+            out[number] = None
+    appended += added
+    around: dict[tuple[str, int], list[str]] = {}
+    for line, how, anchor in beside:
+        number = next(number for number, href, _ in items if href == anchor)
+        around.setdefault((how, number), []).append(line)
     kept: list[str] = []
     for number, row in enumerate(out):
+        kept += around.get(("before", number), [])
         if row is not None:
             kept.append(row)
+            kept += around.get(("after", number), [])
         elif kept and not kept[-1].strip() and (number + 1 >= len(out) or not (out[number + 1] or "x").strip()):
             # A blank line on either side of a removed item, or before one that ended the page, would be left over.
             kept.pop()
@@ -720,8 +798,10 @@ def plan(mode: str, folder_path: str, options: argparse.Namespace) -> Plan:
     unlisted = [child.name for child, _ in moved_entries if child.item is None]
     if unlisted:
         notes.append(f"not listed on {folder_path}/README.md, now listed after the listed ones: {', '.join(unlisted)}")
+    edit = Edit(f"{folder_path}/README.md", f"{folder_path}/README.md", folder,
+                lambda body: edited_body(folder, body, groups, mode == "parts"))
     return Plan(mode, folder_path, options.base_sha, groups, moves, ledger, pages, new_rows, moved, taxonomy_text,
-                notes, folder, taxonomy_base)
+                notes, [edit], taxonomy_base, trees=[folder_path])
 
 
 def all_groups(group: Group):
@@ -793,15 +873,8 @@ def module_groups(folder: Folder, notes: list[str]) -> list[Group]:
     taken = set(wiki.RESERVED_SLUGS) | {name.removesuffix(".md") for name in folder.entries}
     groups = []
     for module, members in grouped.items():
-        source = (wiki.ROOT / Path(*module)).with_suffix(".lean")
-        heading = wiki.module_heading(source.read_text(encoding="utf-8")) if source.is_file() else ""
-        title = wiki.page_title(heading) or wiki.topic_title(module[-1])
-        base = slug = wiki.slugify(title)
-        number = 1
-        while slug in taken:
-            number += 1
-            slug = f"{base}-{number}"
-        taken.add(slug)
+        title = module_title(module)
+        slug = free_name(wiki.slugify(title), taken)
         group = Group(f"{folder.path}/{slug}", title, "module")
         entries = [folder.entry(name) for name in members]
         if len(entries) > wiki.MAX_MODULE_CHILDREN:
@@ -816,6 +889,25 @@ def module_groups(folder: Folder, notes: list[str]) -> list[Group]:
             notes.append(f"by-module: {'/'.join(module)} -> {slug}/ ({len(members)} pages)")
         groups.append(group)
     return groups
+
+
+def module_title(module: tuple[str, ...]) -> str:
+    """The title generate_wiki gives a module's page: its docstring's heading if it makes a title, else its humanized
+    name."""
+    source = (wiki.ROOT / Path(*module)).with_suffix(".lean")
+    heading = wiki.module_heading(source.read_text(encoding="utf-8")) if source.is_file() else ""
+    return wiki.page_title(heading) or wiki.topic_title(module[-1])
+
+
+def free_name(base: str, taken: set[str], suffix: str = "") -> str:
+    """*base*, or *base* and a number, the first not in *taken* (names without *suffix*), as the sync numbers a page's
+    name; taken too from then on."""
+    name, number = base, 1
+    while name in taken:
+        number += 1
+        name = f"{base}-{number}"
+    taken.add(name)
+    return name + suffix
 
 
 def subfield_taxonomy(field_path: str, group: Group, folder: Folder, taxonomy: dict,
@@ -990,6 +1082,570 @@ def with_places(text: str, changed: dict[str, dict]) -> str:
     return edited
 
 
+# Placing modules -----------------------------------------------------------------------------------------------------
+
+#: What a plan's placement may say, as scripts/taxonomy.json writes a placement, and what a new subfield says.
+PLACEMENT_KEYS = frozenset({"to", "title", "folder"})
+SUBFIELD_KEYS = frozenset({"in", "slug", "title", "description"})
+#: A name for a new folder: words of lowercase letters and digits joined by hyphens.
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+#: Each declaration a links row names, as its JSON string, read without parsing the row.
+DECLARATION = re.compile(r'"declaration": "((?:[^"\\]|\\.)*)"')
+#: What separates the words of a Lean source, read generously, so that a name's last component is one of the words of
+#: every source that writes it.
+WORD_BREAK = re.compile(r"[\s.()\[\]{}⟨⟩,:;`\"@]+")
+
+
+def graph_batch():
+    """scripts/graph/graph_batch.py, whose placements editor (edit_placements) and module pattern the batches use."""
+    if __package__:
+        from . import graph_batch as batch
+    else:
+        import graph_batch as batch
+    return batch
+
+
+def one_line(text: str) -> bool:
+    return bool(text.strip()) and "\n" not in text and "\r" not in text
+
+
+def read_place_plan(path: Path) -> tuple[dict[str, dict], list[dict], set[str]]:
+    """PLAN.json's placements, by module, its new subfields, in order, and the modules it leaves in not-yet-classified
+    knowingly ("unplaced"), checked for their shape."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as error:
+        raise Refused(f"{path}: no plan that can be read ({error})") from None
+    placements = data.get("placements") if isinstance(data, dict) else None
+    subfields = data.get("subfields", []) if isinstance(data, dict) else None
+    unplaced = data.get("unplaced", []) if isinstance(data, dict) else None
+    if (not isinstance(placements, dict) or not placements or not isinstance(subfields, list)
+            or not isinstance(unplaced, list) or not all(isinstance(module, str) for module in unplaced)
+            or set(data) - {"placements", "subfields", "unplaced"}):
+        raise Refused(f'{path}: expected {{"placements": {{MODULE: {{"to": FIELD, "title": TITLE}}, ...}}, '
+                      '"subfields": [...], "unplaced": [MODULE, ...]}, with at least one placement')
+    for module in [*placements, *unplaced]:
+        if not graph_batch().MODULE.fullmatch(module):
+            raise Refused(f"{module}: no Lean module as scripts/taxonomy.json keys one: a module's file path without "
+                          ".lean (`Domains/Biology/Biophysics/KineticProofreading`), as generate_wiki.placement looks "
+                          "it up, not the namespace of its declarations")
+    for module, spot in placements.items():
+        if (not isinstance(spot, dict) or not {"to", "title"} <= set(spot) <= PLACEMENT_KEYS
+                or not all(isinstance(value, str) for value in spot.values()) or not one_line(spot["title"])):
+            raise Refused(f'{module}: its placement is not {{"to": FIELD, "title": TITLE[, "folder": NAME]}}, with '
+                          "a title on one line")
+    for sub in subfields:
+        if (not isinstance(sub, dict) or not {"in", "slug", "title"} <= set(sub) <= SUBFIELD_KEYS
+                or not all(isinstance(value, str) for value in sub.values()) or not one_line(sub["title"])):
+            raise Refused(f'{path}: a subfield is not {{"in": FIELD, "slug": NAME, "title": TITLE[, "description": '
+                          'TEXT]}, with a title on one line')
+        if not SLUG.fullmatch(sub["slug"]) or sub["slug"] in wiki.RESERVED_SLUGS or sync.PART.fullmatch(sub["slug"]):
+            raise Refused(f"{sub['slug']}: not a folder name for a new subfield (words of lowercase letters and digits "
+                          "joined by hyphens, not a part's name)")
+    return placements, subfields, set(unplaced)
+
+
+def module_pages(modules: set[str]) -> dict[str, str]:
+    """Every page whose row credits a declaration of one of *modules* (keyed as scripts/taxonomy.json keys them), in
+    any links file, with its module. A row is read only when it could be one: when a declaration it names has a last
+    component that one of their sources writes (Autoform's index finds a name only where its source writes it), or
+    when it names one of them as the module an earlier sync wrote; the rows read are resolved as page_modules resolves
+    them."""
+    words: set[str] = set()
+    for module in modules:
+        words.update(WORD_BREAK.split((wiki.ROOT / f"{module}.lean").read_text(encoding="utf-8")))
+    spelt = {spelling for module in modules for spelling in (module, module.replace("/", "."))}
+    rows: dict[str, tuple[int, dict]] = {}
+    for path in sorted(sync.LINKS.glob("*.jsonl")):
+        lines, _ = sync.records(path.read_text(encoding="utf-8"))
+        for number, line in enumerate(lines):
+            if not line.strip():
+                continue
+            names = [json.loads(f'"{raw}"') for raw in DECLARATION.findall(line)]
+            if not (any(name.split(".")[-1] in words for name in names)
+                    or ('"module"' in line and any(spelling in line for spelling in spelt))):
+                continue
+            row = json.loads(line)
+            rows[sync.page_key(row)] = (number, row)
+    found = {page: "/".join(module) for page, module in page_modules(rows).items()}
+    return {page: module for page, module in found.items() if module in modules}
+
+
+def retitled(body: str, title: str) -> str:
+    """*body* with its `# ` heading, its title, reading *title*."""
+    lines = body.split("\n")
+    at = next((number for number, line in enumerate(lines) if line.startswith("# ")), None)
+    if at is None:
+        raise Refused(f"no `# ` heading to retitle {title!r} on")
+    lines[at] = f"# {title}"
+    return "\n".join(lines)
+
+
+def page_folder(folder: str) -> Folder:
+    """A folder's page alone, for an edit of its heading: no entries, items or rows, read as read_folder reads it."""
+    page = (under(folder) / "README.md").read_bytes()
+    text = page.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    _, body = sync.split_frontmatter(text)
+    return Folder(folder, text[: len(text) - len(body)], body, {}, [], {}, page)
+
+
+def sibling_modules(placements: dict[str, dict], placed: dict) -> dict[str, str]:
+    """The modules of this project that the taxonomy, with *placed* as its placements, does not place and that belong
+    with a module of *placements*, each with that module: in any library, in the module's folder (its path but for the
+    library and the name), a module whose name, without its `Wanted` suffix, starts with the module's, as a proof or
+    helper module or a statement file is named; and every module below the module's own name there."""
+    found: dict[str, str] = {}
+    for module in placements:
+        _, *folders, name = module.split("/")
+        stem = name.removesuffix("Wanted")
+        for library in wiki.LIBRARIES:
+            folder = wiki.ROOT / library / Path(*folders)
+            if not folder.is_dir():
+                continue
+            paths = [path for path in folder.glob("*.lean") if path.stem.removesuffix("Wanted").startswith(stem)]
+            paths += [path for below in {name, stem} if (folder / below).is_dir()
+                      for path in (folder / below).rglob("*.lean")]
+            for path in sorted(paths):
+                key = path.relative_to(wiki.ROOT).with_suffix("").as_posix()
+                if (key not in placements and not path.is_symlink() and graph_batch().MODULE.fullmatch(key)
+                        and wiki.placement(tuple(key.split("/")), placed) is None):
+                    found.setdefault(key, module)
+    return found
+
+
+def subject_folder(subject: str) -> Folder:
+    """A subject's folder page, read as read_folder reads a folder's, for an edit of its own list alone: a subject's
+    page need not be a simple folder page (its fields grouped under headings, reading routes after them)."""
+    readme = under(subject) / "README.md"
+    page = readme.read_bytes()
+    text = page.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    _, body = sync.split_frontmatter(text)
+    lines = body.split("\n")
+    items = []
+    for number in sorted(sync.own_list(lines)):
+        match = sync.simple_item(lines[number], code=True)
+        if match and sync.destination(match.group(2)) == "child":
+            items.append((number, match.group(2), match))
+    return Folder(subject, text[: len(text) - len(body)], body, {}, items, {}, page)
+
+
+def place_plan(plan_path: Path, options: argparse.Namespace) -> Plan:
+    """place's plan: the taxonomy's new subfields and placements, then each module's pages, found by what their rows
+    credit, moved to their topics; see the module's docstring."""
+    if problem := shared_files_problem():
+        raise Refused(problem)
+    placements, subfields, leave = read_place_plan(plan_path)
+    taxonomy = wiki.load_taxonomy()
+    unplaced = wiki.UNPLACED["slug"]
+    notes: list[str] = []
+    retired = sync.retired_addresses()
+    text = base = (wiki.ROOT / "scripts" / "taxonomy.json").read_text(encoding="utf-8")
+    if json.loads(text) != taxonomy:
+        raise Refused("scripts/taxonomy.json changed while this planned; run again")
+    if missing := sorted(module for module in placements if not (wiki.ROOT / f"{module}.lean").is_file()
+                         or subprocess.run(["git", "cat-file", "-e", f"{options.base_sha}:{module}.lean"],
+                                           cwd=wiki.ROOT, capture_output=True).returncode != 0):
+        raise Refused(f"no module file at the base and in the checkout for {', '.join(missing[:8])}"
+                      + (" ..." if len(missing) > 8 else "") + ": a placement names a module of this project by its "
+                      "file path without .lean, as generate_wiki.placement looks it up, and its source tells which "
+                      "pages are its")
+    folders: dict[str, Folder] = {}
+
+    def folder_of(path: str) -> Folder:
+        if path not in folders:
+            folders[path] = read_folder(path, taxonomy)
+        return folders[path]
+
+    # Each existing folder page the run edits, by where the plan reads it: the entries it loses, the lines it gains, a
+    # new title, and where it is once the moves are made.
+    edits: dict[str, dict] = {}
+
+    def edit(folder: str) -> dict:
+        return edits.setdefault(f"{folder}/README.md", {"folder": folder, "path": f"{folder}/README.md",
+                                                        "subject": "/" not in folder, "gone": set(), "added": [],
+                                                        "beside": [], "title": None})
+
+    # How many entries each existing folder gains.
+    grown: Counter = Counter()
+
+    made: dict[str, Group] = {}
+    groups: list[Group] = []
+
+    def order(current: dict, folder: str) -> list[str]:
+        """The folders a field's or subject's page lists before its topics, in the generator's order: a subject's
+        fields, then not-yet-classified; a field's or subfield's subfields, as the taxonomy orders them."""
+        subject, _, below = folder.partition("/")
+        specs = current["subjects"][subject]["fields"]
+        if below:
+            specs = dict(wiki.taxonomy_folders(specs))[below].get("subfields", [])
+        return [f"{folder}/{spec['slug']}" for spec in specs] + ([] if below else [f"{folder}/{unplaced}"])
+
+    def listed_in(folder: str, group: Group, current: dict) -> None:
+        """*group*, a new field or subfield, listed on its parent's page where the generator orders it: after the
+        last folder of the parent's page that comes before it, else before the first that comes after it, else first
+        in a field's list (before its topics) and last in a subject's."""
+        siblings = order(current, folder)
+        if folder in made:
+            children = made[folder].children
+            rank = {path: number for number, path in enumerate(siblings)}
+            # Before the first child that is a topic (no folder of the taxonomy) or a folder the taxonomy orders after
+            # it.
+            at = next((number for number, child in enumerate(children) if not isinstance(child, Group)
+                       or child.path not in rank or rank[child.path] > rank[group.path]), len(children))
+            children.insert(at, group)
+            return
+        groups.append(group)
+        spec = edit(folder)
+        source = subject_folder(folder) if spec["subject"] else folder_of(folder)
+        hrefs = [href for _, href, _ in source.items]
+        line = item_line(group, folder)
+        rank = siblings.index(group.path)
+        before = [path for path in siblings[:rank] if f"{path[len(folder) + 1:]}/README.md" in hrefs]
+        after = [path for path in siblings[rank + 1:] if f"{path[len(folder) + 1:]}/README.md" in hrefs]
+        if before:
+            spec["beside"].append((line, "after", f"{before[-1][len(folder) + 1:]}/README.md"))
+        elif after:
+            spec["beside"].append((line, "before", f"{after[0][len(folder) + 1:]}/README.md"))
+        elif hrefs and not spec["subject"]:
+            spec["beside"].append((line, "before", hrefs[0]))
+        else:
+            spec["added"].append(line)
+        if not spec["subject"]:
+            grown[folder] += 1
+
+    def ensure(folder: str, current: dict) -> None:
+        """A folder page for the field or subfield *folder* of the taxonomy, and each one above it, when it has none:
+        made as generate_wiki writes a field's page (its title, the taxonomy's description, its list), parent before
+        child, each listed on its parent's page."""
+        if folder in made or (under(folder) / "README.md").is_file() or "/" not in folder:
+            return
+        parent = folder.rsplit("/", 1)[0]
+        ensure(parent, current)
+        if os.path.lexists(under(folder)) or os.path.lexists(under(folder + ".md")):
+            raise Refused(f"{folder}: a field or subfield of the taxonomy that exists without a folder page")
+        if folder in retired:
+            raise Refused(f"{folder}: the move ledger records that address as left, so no folder of the taxonomy "
+                          "can be made there; move its field in scripts/taxonomy.json")
+        subject, below = folder.split("/", 1)
+        spec = dict(wiki.taxonomy_folders(current["subjects"][subject]["fields"]))[below]
+        group = made[folder] = Group(folder, spec["title"], None, description=spec.get("description", ""))
+        listed_in(parent, group, current)
+        notes.append(f"{folder}: a {'field' if '/' not in below else 'subfield'} of the taxonomy with no folder yet, "
+                     "made")
+
+    # The new subfields, in the plan's order, each in a field or subfield the taxonomy has or the plan made before it.
+    for sub in subfields:
+        holder, path = sub["in"], f"{sub['in']}/{sub['slug']}"
+        current = json.loads(text)
+        if level(holder, current) not in ("field", "subfield"):
+            raise Refused(f"{holder}: no field or subfield of scripts/taxonomy.json, so no subfield goes in it")
+        subject, below = holder.split("/", 1)
+        spec = dict(wiki.taxonomy_folders(current["subjects"][subject]["fields"]))[below]
+        if sub["slug"] in {child["slug"] for child in spec.get("subfields", [])}:
+            raise Refused(f"{path}: the taxonomy has that subfield already")
+        topics = {spot.get("folder") or wiki.slugify(spot["title"])
+                  for spot in [*current["placements"].values(), *placements.values()] if spot.get("to") == holder}
+        if sub["slug"] in topics:
+            raise Refused(f"{path}: the folder of a topic placed in {holder}; choose another name")
+        if os.path.lexists(under(path)) or os.path.lexists(under(path + ".md")):
+            raise Refused(f"{path}: exists already")
+        if path in retired:
+            raise Refused(f"{path}: the move ledger records that address as left; choose another name")
+        ensure(holder, current)
+        description = sub.get("description", "")
+        if not description:
+            notes.append(f"taxonomy: the new subfield {path} has no description; the generator reads an empty one as "
+                         "no prose")
+        text = with_subfield(text, subject, below, {"slug": sub["slug"], "title": sub["title"],
+                                                    "description": description})
+        group = made[path] = Group(path, sub["title"], None, description=description)
+        listed_in(holder, group, json.loads(text))
+
+    # The placements: those of modules the taxonomy places already changed in place, the others added in order.
+    edited = json.loads(text)
+    fields = {f"{subject}/{path}" for subject, entry in edited["subjects"].items()
+              for path, _ in wiki.taxonomy_folders(entry["fields"])}
+    if strays := sorted({spot["to"] for spot in placements.values()} - fields):
+        raise Refused(f"{', '.join(strays)}: no field or subfield of scripts/taxonomy.json or of the plan's subfields, "
+                      "so no module is placed there (not-yet-classified holds the modules no placement covers)")
+    updated = {module: spot for module, spot in placements.items() if module in edited["placements"]}
+    added = {module: spot for module, spot in placements.items() if module not in edited["placements"]}
+    if updated:
+        text = with_places(text, updated)
+    try:
+        if added:
+            text = graph_batch().edit_placements(text, added, [])
+        after = json.loads(text)
+        named = wiki.topic_folders(after["placements"], after.get("subjects"))
+    except (ValueError, SystemExit) as error:
+        raise Refused(f"scripts/taxonomy.json: {error}") from None
+    topics = {(spot["to"], spot["title"]) for spot in after["placements"].values() if "to" in spot}
+    for to, title in dict.fromkeys((spot["to"], spot["title"]) for spot in placements.values()):
+        folder = named.get((to, title)) or wiki.slugify(title)
+        if clash := sorted(other for other_to, other in topics if other_to == to and other != title
+                           and (named.get((to, other)) or wiki.slugify(other)) == folder):
+            raise Refused(f"topic {title!r} in {to} would share the folder {folder!r} with the topic {clash[0]!r} of "
+                          "the field, and a folder holds one topic: use that title, or another")
+    siblings = {key: module for key, module in sibling_modules(placements, after["placements"]).items()
+                if key not in leave}
+    if siblings:
+        kept = module_pages(set(siblings))
+        if waiting := sorted({module for page, module in kept.items() if page.split("/")[1:2] == [unplaced]}):
+            raise Refused("these modules belong with modules the plan places (proof, helper or statement modules) and "
+                          "keep pages in not-yet-classified, which stay there unless each is placed too: add them "
+                          "with the same place, or list them under \"unplaced\": " + ", ".join(
+                              f"\"{key}\": {json.dumps(placements[siblings[key]], ensure_ascii=False)}"
+                              for key in waiting[:8]) + (" ..." if len(waiting) > 8 else ""))
+    notes.append(f"taxonomy: {len(added)} placements added, {len(updated)} changed in place"
+                 + (f", {len(made)} subfields added ({', '.join(made)})" if made else ""))
+    topic_of = {module: (spot["to"], spot["title"]) for module, spot in placements.items()}
+    for to in dict.fromkeys(spot["to"] for spot in placements.values()):
+        ensure(to, after)
+
+    # The modules' pages: all in a subject's not-yet-classified folder, outside its parts, or the plan is refused.
+    modules = module_pages(set(placements))
+    if elsewhere := sorted(page for page in modules if page.split("/")[1:2] != [unplaced] or page.count("/") < 2):
+        raise Refused("these pages of the plan's modules are outside not-yet-classified, and their modules' "
+                      "placements would place them too, which this does not move: "
+                      + ", ".join(f"{page} ({modules[page]})" for page in elsewhere[:8])
+                      + (" ..." if len(elsewhere) > 8 else "") + "; move them by hand, or leave their modules out")
+    if parted := sorted(page for page in modules if sync.PART.fullmatch(page.split("/")[2])):
+        raise Refused(f"these pages are in parts of a not-yet-classified folder, whose part lists this does not edit: "
+                      f"{', '.join(parted[:8])}" + (" ..." if len(parted) > 8 else "") + "; move them by hand")
+    if without := sorted(set(placements) - set(modules.values())):
+        notes.append(f"no page credits a declaration of {', '.join(without)}: placed for the pages to come")
+    rows: dict[str, tuple[int, dict]] = {}
+    for subject in sorted({page.split("/")[0] for page in modules}):
+        rows.update(folder_rows(f"{subject}/{unplaced}"))
+    holders = sorted({"/".join(page.split("/")[:3]) for page in modules if page.count("/") > 2})
+    inside = {page: row for page, row in rows.items() if any(page.startswith(f"{holder}/") for holder in holders)}
+    known = {page: "/".join(module) for page, module in page_modules(inside).items()}
+
+    # What moves: a folder whose pages all come from the plan's modules, or credit none, moves whole, with the module
+    # holding most of its pages; the pages of its modules placed in other topics leave it first, one by one, as do the
+    # plan's pages of a folder that keeps pages of other modules, and the pages right in not-yet-classified.
+    units: dict[tuple[str, str], list[tuple[str, object, str]]] = {}
+    alone: dict[str, str] = {}
+    for holder in holders:
+        pages = [path.relative_to(wiki.ROADMAP).as_posix() for path in sorted(under(holder).rglob("*.md"))
+                 if path.name != "README.md" and not path.is_symlink()]
+        leaving = {page: known[page] for page in pages if known.get(page) in placements}
+        staying = [page for page in pages if page in known and known[page] not in placements]
+        if not leaving:
+            continue
+        if staying:
+            out = leaving
+            notes.append(f"{holder}: stays, with {len(staying)} pages of modules the plan does not place")
+        else:
+            counts = Counter(leaving.values())
+            module = max(sorted(counts), key=lambda key: counts[key])
+            units.setdefault(topic_of[module], []).append(("folder", holder, module))
+            out = {page: key for page, key in leaving.items() if topic_of[key] != topic_of[module]}
+            if bare := [page for page in pages if page not in known]:
+                notes.append(f"{holder}: moves whole with {module}, and with it {len(bare)} pages that credit no "
+                             f"module: {', '.join(bare[:5])}" + (" ..." if len(bare) > 5 else ""))
+        if deep := sorted(page for page in out if page.count("/") != holder.count("/") + 1):
+            raise Refused(f"{holder}: pages it gives to other topics are in its subfolders ({', '.join(deep[:3])}), "
+                          "which this does not split; split the folder by hand first")
+        alone.update(out)
+    alone.update((page, module) for page, module in modules.items() if page.count("/") == 2)
+    by_module: dict[tuple[str, str], dict[str, list[str]]] = {}
+    for page, module in sorted(alone.items()):
+        by_module.setdefault(topic_of[module], {}).setdefault(module, []).append(page)
+    for topic, members in by_module.items():
+        for module, pages in members.items():
+            units.setdefault(topic, []).append(("pages" if len(pages) > 1 else "page", pages, module))
+
+    # Where each moves: into its topic's folder, new or existing; a new topic of one folder is that folder, retitled;
+    # of one module's pages, a new folder of them; of one page, that page right in the field, as generate_wiki lays a
+    # topic out.
+    taken: dict[str, set[str]] = {}
+
+    def names_in(folder: str) -> set[str]:
+        if folder not in taken:
+            on_disk = os.listdir(under(folder)) if under(folder).is_dir() else []
+            taken[folder] = set(wiki.RESERVED_SLUGS) | {name.removesuffix(".md") for name in on_disk}
+        return taken[folder]
+
+    single_moves: list[tuple[str, str]] = []
+    folder_moves: list[tuple[str, str]] = []
+    new_of: dict[str, str] = {}
+
+    def listed(page: str, name: str, at: str) -> Entry:
+        """The entry for *page* (a page, or a folder by its page) moved to *at* as *name*, titled and listed as the
+        folder holding it lists it, then losing it there."""
+        holder, base_name = page.removesuffix("/README.md").rsplit("/", 1)
+        entry = folder_of(holder).entry(base_name)
+        edit(holder)["gone"].add(entry.page)
+        if name != base_name or entry.folder:
+            # A folder is listed with its own page's title; a page as its folder listed it, unless renamed.
+            entry = Entry(name, entry.folder, entry.title)
+        entry.at = at
+        return entry
+
+    def put_unit(unit: tuple[str, object, str], at: str) -> Entry | Group:
+        """*unit* moved into the folder *at*, named so as to take no name there: what its folder page lists."""
+        kind, what, module = unit
+        if kind == "folder":
+            name = free_name(PurePosixPath(what).name, names_in(at))
+            folder_moves.append((f"{what}/README.md", f"{at}/{name}/README.md"))
+            new_of[what] = f"{at}/{name}"
+            return listed(f"{what}/README.md", name, at)
+        if kind == "page":
+            (page,) = what
+            name = free_name(PurePosixPath(page).stem, names_in(at), ".md")
+            single_moves.append((page, f"{at}/{name}"))
+            return listed(page, name, at)
+        title = module_title(tuple(module.split("/")))
+        group = Group(f"{at}/{free_name(wiki.slugify(title), names_in(at))}", title, "module")
+        fill(group, what)
+        return group
+
+    def fill(group: Group, pages: list[str]) -> None:
+        for page in pages:
+            name = free_name(PurePosixPath(page).stem, names_in(group.path), ".md")
+            single_moves.append((page, f"{group.path}/{name}"))
+            group.children.append(listed(page, name, group.path))
+
+    sizes: dict[str, tuple[int, str | None]] = {}
+    for topic in dict.fromkeys(topic_of[module] for module in placements):
+        if topic not in units:
+            continue
+        to, title = topic
+        found = units[topic]
+        folder = f"{to}/{named.get(topic) or wiki.slugify(title)}"
+        parent = made.get(to)
+        if (under(folder) / "README.md").is_file():
+            # An existing topic folder: read now, so that a card or a folder page that is not simple refuses the plan.
+            folder_of(folder)
+            entries = [put_unit(unit, folder) for unit in found]
+            groups += [entry for entry in entries if isinstance(entry, Group)]
+            edit(folder)["added"].extend(item_line(entry, folder) for entry in entries)
+            grown[folder] += len(entries)
+            notes.append(f"topic {title!r}: joins {folder}/, with {len(found)} entries")
+            continue
+        if os.path.lexists(under(folder)) or os.path.lexists(under(folder + ".md")):
+            raise Refused(f"{folder}: exists, and is no folder of topic {title!r} (it has no folder page)")
+        names_in(to).add(PurePosixPath(folder).name)
+        if len(found) > 1:
+            group = Group(folder, title, None)
+            group.children = [put_unit(unit, folder) for unit in found]
+            shown: Entry | Group = group
+        elif found[0][0] == "folder":
+            holder = found[0][1]
+            folder_moves.append((f"{holder}/README.md", f"{folder}/README.md"))
+            new_of[holder] = folder
+            listed(f"{holder}/README.md", PurePosixPath(holder).name, to)
+            edit(holder)["title"] = title
+            shown = Entry(PurePosixPath(folder).name, True, title, at=to)
+        elif found[0][0] == "pages":
+            group = Group(folder, title, "module")
+            fill(group, found[0][1])
+            shown = group
+        else:
+            names_in(to).discard(PurePosixPath(folder).name)
+            (page,) = found[0][1]
+            name = free_name(PurePosixPath(page).stem, names_in(to), ".md")
+            single_moves.append((page, f"{to}/{name}"))
+            shown = listed(page, name, to)
+        notes.append(f"topic {title!r}: new, " + (f"{folder}/" if isinstance(shown, Group) or shown.folder else
+                                                   f"its one page right in {to}") + f", with {len(found)} entries")
+        if isinstance(shown, Group):
+            (parent.children if parent else groups).append(shown)
+        elif parent:
+            parent.children.append(shown)
+        if not parent:
+            edit(to)["added"].append(item_line(shown, to))
+            grown[to] += 1
+
+    # A not-yet-classified folder the plan empties goes, with its row, and its item leaves the subject's page, with a
+    # heading that has nothing left under it (sync_wiki.without_empty_headings).
+    removed: list[tuple[str, str]] = []
+    for subject in sorted({page.split("/")[0] for page in modules}):
+        folder = f"{subject}/{unplaced}"
+        spec = edits.get(f"{folder}/README.md")
+        left_there = [name for name in os.listdir(under(folder)) if name != "README.md"
+                      and (name if name.endswith(".md") else f"{name}/README.md") not in (spec or {}).get("gone", ())]
+        if spec is None or left_there:
+            continue
+        del edits[f"{folder}/README.md"]
+        row = rows.get(f"{folder}/README.md")
+        article_id = row[1].get("id") if row else None
+        if not (isinstance(article_id, str) and sync.ARTICLE_ID.fullmatch(article_id)):
+            raise Refused(f"{folder}/README.md: no row with an article id, so its removal cannot be checked")
+        removed.append((f"{folder}/README.md", article_id))
+        edit(subject)["gone"].add(f"{unplaced}/README.md")
+        notes.append(f"{folder}: emptied, so its folder page and row go, and its item on {subject}/README.md")
+
+    # The folder pages that exist and change: a folder that moves is edited where it lands.
+    plan_edits: list[Edit] = []
+    for old, spec in edits.items():
+        holder = spec["folder"]
+        if holder in new_of:
+            spec["path"] = f"{new_of[holder]}/README.md"
+        gone, lines, beside, title = frozenset(spec["gone"]), list(spec["added"]), list(spec["beside"]), spec["title"]
+        source = (subject_folder(holder) if spec["subject"] else folder_of(holder) if gone or lines or beside
+                  else page_folder(holder))
+
+        def body(text: str, source=source, gone=gone, lines=lines, beside=beside, title=title) -> str:
+            if gone or lines or beside:
+                text = edited_body(source, text, [], False, gone, lines, beside)
+            return retitled(text, title) if title else text
+
+        plan_edits.append(Edit(old, spec["path"], source, body))
+    new_folders = [group for top in groups for group in all_groups(top)]
+    for path, more in grown.items():
+        if path not in made:
+            sizes[path] = (len(folder_of(path).entries) + more, navigation_of(folder_of(path)))
+    sizes.update({group.path: (len(group.children), group.navigation) for group in new_folders})
+    over = [f"{path} ({size} entries, more than {wiki.MAX_MODULE_CHILDREN if navigation == 'module' else LARGE})"
+            for path, (size, navigation) in sorted(sizes.items())
+            if size > (wiki.MAX_MODULE_CHILDREN if navigation == "module" else LARGE)]
+    if over:
+        raise Refused("these folders would hold more entries than `autoform audit` allows once placed: "
+                      + ", ".join(over) + "; regroup them first (nest, parts), or give the plan more topics")
+
+    # The moves, each page leaving a folder before the folder moves; the ledger's rows, a folder's without the pages
+    # that left it.
+    moves = single_moves + folder_moves
+    left = {old for old, _ in single_moves}
+    walked = []
+    for old, new in moves:
+        if old.endswith("/README.md"):
+            walked += [step for step in walk_moved(old.removesuffix("/README.md"), new.removesuffix("/README.md"), True,
+                                                   rows) if step[1] not in left]
+        else:
+            walked += walk_moved(old, new, False, rows)
+    ledger = [{kind: ledger_path(old, kind), "to": ledger_path(new, kind), "article_id": article_id}
+              for kind, old, new, article_id in walked]
+    moved = [(old + ("/README.md" if kind == "folder" else ""), new + ("/README.md" if kind == "folder" else ""),
+              article_id) for kind, old, new, article_id in walked]
+    for group in new_folders:
+        if group.path in retired:
+            raise Refused(f"{group.path}: the move ledger records that address as left, so no new folder takes it")
+    for _, new in moves:
+        if os.path.lexists(under(new.removesuffix("/README.md"))):
+            raise Refused(f"{new.removesuffix('/README.md')}: exists already")
+    for _, new, _ in moved:
+        address = ledger_path(new, "folder" if new.endswith("/README.md") else "page")
+        if address in retired:
+            raise Refused(f"{address}: the move ledger records that address as left, so nothing moves into it")
+
+    pages = {f"{group.path}/README.md": group_page(group) for group in new_folders}
+    for change in plan_edits:
+        pages[change.path] = change.source.head + change.body(change.source.body)
+    new_rows = []
+    for group in new_folders:
+        row: dict = {"subject": [{"type": "generic", "uri": f"../roadmap/{group.path}/README.md"}], "id": None}
+        if group.navigation:
+            row["extensions"] = {sync.NAMESPACE: {"navigation": group.navigation}}
+        new_rows.append(row)
+    if across := sum(1 for old, new, _ in moved if old.split("/")[0] != new.split("/")[0]):
+        notes.append(f"rows: {across} moved pages' rows go to their new subject's links file")
+    return Plan("place", str(plan_path), options.base_sha, groups, moves, ledger, pages, new_rows, moved,
+                text if text != base else None, notes, plan_edits, base, trees=holders, removed=removed)
+
+
 # The scratch copy and autoform move ----------------------------------------------------------------------------------
 
 
@@ -1028,9 +1684,11 @@ def move_map(plan_: Plan, vault: Path) -> tuple[dict[str, str], list[tuple[str, 
         if source.name == "README.md":
             folder = (str(source.parent), str(target.parent))
             # Its regular files, as `autoform move` collects them (move._files): a symbolic link or anything else that
-            # is no regular file or folder is an issue, which refuses the whole plan, as autoform move refuses it.
+            # is no regular file or folder is an issue, which refuses the whole plan, as autoform move refuses it. A
+            # file an earlier move of the plan takes (a page that leaves the folder before it moves) keeps that move.
             for path in move._files(source.parent, vault, issues):
-                mine[str(path)] = str(target.parent / path.relative_to(source.parent))
+                if str(path) not in moves:
+                    mine[str(path)] = str(target.parent / path.relative_to(source.parent))
         else:
             mine[str(source)] = str(target)
         carried, mirrors = move._carried(vault, source, target, folder, issues)
@@ -1181,7 +1839,10 @@ def build_scratch(plan_: Plan, root: Path) -> Scratch:
                     take(path.relative_to(real).as_posix())
 
     take("roadmap/README.md")
-    take_tree(f"roadmap/{plan_.folder}")
+    for tree in plan_.trees:
+        take_tree(f"roadmap/{tree}")
+    for change in plan_.edits:
+        take(f"roadmap/{change.old}")
     for name in ("atlas.json",):
         take(name)
     take_tree("sources")
@@ -1327,10 +1988,10 @@ def run_moves_journaled(plan_: Plan, options: argparse.Namespace, log, journal: 
 
     results = []
     blueprint = wiki.VAULT
-    # The folder's page is edited after the moves by line numbers read when the plan was made (edited_body): each move
-    # must read it as the plan did, as the run's own moves left it, or the run stops.
-    readme = (blueprint / "roadmap" / plan_.folder / "README.md").resolve()
-    expected = plan_.source.page
+    # The folder pages are edited after the moves by line numbers read when the plan was made (edited_body): each move
+    # must read each as the plan did, as the run's own moves left it, or the run stops. A folder page that moves with
+    # its folder is watched where it lands.
+    watched = {(blueprint / "roadmap" / change.old).resolve(): change.source.page for change in plan_.edits}
     for number, (old, new) in enumerate(plan_.moves, 1):
         try:
             planned = plan_move(blueprint, str(blueprint / "roadmap" / old), str(blueprint / "roadmap" / new),
@@ -1338,8 +1999,10 @@ def run_moves_journaled(plan_: Plan, options: argparse.Namespace, log, journal: 
         except (MoveError, GraphValidationError) as error:
             raise Refused(f"autoform move {old} {new} refused: {'; '.join(error.issues)}") from None
         for path in planned.changes:
-            if path.resolve() == readme and planned.expected.get(path) != hashlib.sha256(expected).hexdigest():
-                raise Changed(readme)
+            if (path.resolve() in watched
+                    and planned.expected.get(path) != hashlib.sha256(watched[path.resolve()]).hexdigest()):
+                raise Changed(path.resolve())
+        source, target = (blueprint / "roadmap" / old).resolve(), (blueprint / "roadmap" / new).resolve()
         absorbing = set()
         for path, data in planned.changes.items():
             # Kept as it was before the run (an earlier move of the run may have written it already), then checked as
@@ -1381,8 +2044,12 @@ def run_moves_journaled(plan_: Plan, options: argparse.Namespace, log, journal: 
             left = f"; autoform move could not restore {', '.join(error.left)}" if error.left else ""
             raise Refused(f"autoform move {old} {new} stopped: {'; '.join(error.issues)}{left}") from None
         for path, data in planned.changes.items():
-            if path.resolve() == readme:
-                expected = data
+            if path.resolve() in watched and data is not None:
+                watched[path.resolve()] = data
+            elif path.resolve() == target and source in watched:
+                watched[target] = data
+        if source in watched and target in watched:
+            del watched[source]
         if done.interrupted:
             raise KeyboardInterrupt
         results.append(json.loads(planned.to_json(dry_run=False)))
@@ -1432,31 +2099,35 @@ def fix_subjects(vault: Path, plan_: Plan, journal: Journal | None = None) -> li
 
 def placeholders(vault: Path, plan_: Plan, journal: Journal | None = None) -> None:
     """Each new folder's page, its title alone, written before the moves so that each moves into a folder article."""
-    for relative, text in plan_.pages.items():
-        if relative != f"{plan_.folder}/README.md":
-            put(vault / "roadmap" / relative, (text.split("\n", 1)[0] + "\n").encode("utf-8"), journal, None)
+    for row in plan_.rows:
+        relative = row["subject"][0]["uri"].removeprefix("../roadmap/")
+        text = plan_.pages[relative]
+        put(vault / "roadmap" / relative, (text.split("\n", 1)[0] + "\n").encode("utf-8"), journal, None)
 
 
-def write_pages(vault: Path, plan_: Plan, folder: Folder, journal: Journal | None = None) -> None:
-    """The new folders' pages, and the folder's page edited from what `autoform move` left of it."""
-    readme = vault / "roadmap" / plan_.folder / "README.md"
-    read = readme.read_bytes()
-    if journal is not None:
-        # The edit applies line numbers read when the plan was made: the page must be the one the plan read, as this
-        # run's moves left it (in the scratch copy, the copy was checked to hold the page the plan read).
-        known, last = journal.last(journal.find(readme))
-        if read != (last if known else folder.page):
-            raise Changed(readme)
-    text = read.decode("utf-8")
-    _, body = sync.split_frontmatter(text)
-    plan_.pages[f"{plan_.folder}/README.md"] = text[: len(text) - len(body)] + edited_body(
-        folder, body, plan_.groups, plan_.mode == "parts")
+def write_pages(vault: Path, plan_: Plan, journal: Journal | None = None) -> None:
+    """The new folders' pages, and each folder page the plan edits (plan_.edits), edited from what `autoform move` left
+    of it."""
+    reads: dict[str, bytes] = {}
+    for change in plan_.edits:
+        readme = vault / "roadmap" / change.path
+        read = readme.read_bytes()
+        if journal is not None:
+            # The edit applies line numbers read when the plan was made: the page must be the one the plan read, as
+            # this run's moves left it (in the scratch copy, the copy was checked to hold the page the plan read).
+            known, last = journal.last(journal.find(readme))
+            if read != (last if known else change.source.page):
+                raise Changed(readme)
+        text = read.decode("utf-8")
+        _, body = sync.split_frontmatter(text)
+        plan_.pages[change.path] = text[: len(text) - len(body)] + change.body(body)
+        reads[change.path] = read
     for relative, text in plan_.pages.items():
         path = vault / "roadmap" / relative
-        # The folder's page is edited from what it held just now; a new folder's page was this run's (its stand-in, as
+        # An edited page is edited from what it held just now; a new folder's page was this run's (its stand-in, as
         # the moves left it): the last bytes the journal has this run leave in it.
         last = journal.wrote.get(path) if journal is not None else None
-        put(path, text.encode("utf-8"), journal, read if relative == f"{plan_.folder}/README.md" else
+        put(path, text.encode("utf-8"), journal, reads[relative] if relative in reads else
             (last[-1] if last else None))
 
 
@@ -2105,6 +2776,51 @@ def insert_new_rows(plan_: Plan, journal: Journal) -> list[dict]:
     return plan_.rows
 
 
+def rows_to_subjects(plan_: Plan, journal: Journal) -> list[str]:
+    """Move each moved page's or folder page's row, found by its id, out of a links file that is not its new subject's
+    (sync_wiki.links_file) into that subject's, where sync_wiki.inserted puts a row, as `autoform move` does not; every
+    other byte of each file stays. The ids moved."""
+    wanted = {article_id: sync.links_file(under(new)) for _, new, article_id in plan_.moved}
+    taken: dict[Path, list[int]] = {}
+    rows: dict[Path, list[dict]] = {}
+    texts: dict[Path, bytes | None] = {}
+    for path in sorted(sync.LINKS.glob("*.jsonl")):
+        texts[path] = path.read_bytes()
+        for number, line in enumerate(sync.records(texts[path].decode("utf-8"))[0]):
+            match = sync.ARTICLE_ID.search(line) if line.strip() else None
+            if match and match.group() in wanted and (article := row_id(line)) in wanted and wanted[article] != path:
+                taken.setdefault(path, []).append(number)
+                rows.setdefault(wanted[article], []).append(json.loads(line))
+    moved = [row["id"] for found in rows.values() for row in found]
+    for path in sorted(set(taken) | set(rows)):
+        if path not in texts:
+            texts[path] = path.read_bytes() if path.exists() else None
+        base = texts[path]
+        records, ends = sync.records(base.decode("utf-8") if base is not None else "")
+        drop = set(taken.get(path, ()))
+        text = "".join(line + end for number, (line, end) in enumerate(zip(records, ends)) if number not in drop)
+        journal.write(path, sync.inserted(text, rows.get(path, [])).encode("utf-8"), base=base)
+    return moved
+
+
+def remove_pages(plan_: Plan, journal: Journal) -> None:
+    """Remove each folder page the plan empties (plan_.removed), its row, found by its id, and its folder once empty;
+    each file through the journal, only while it holds what this run read."""
+    for page, article_id in plan_.removed:
+        path = under(page)
+        links = sync.links_file(path)
+        base = links.read_bytes()
+        records, ends = sync.records(base.decode("utf-8"))
+        found = [number for number, line in enumerate(records) if article_id in line and row_id(line) == article_id]
+        if len(found) != 1:
+            raise RuntimeError(f"{page}: {len(found)} rows with its id {article_id}, where one goes with it")
+        journal.write(links, "".join(line + end for number, (line, end) in enumerate(zip(records, ends))
+                                     if number != found[0]).encode("utf-8"), base=base)
+        journal.remove(path, base=path.read_bytes())
+        with contextlib.suppress(OSError):
+            path.parent.rmdir()
+
+
 def base_problem(slug: str, base: str, published: Sources, named: str | None = None,
                  shown: str | None = None) -> str | None:
     """Why this run's ledger rows could not be written against *base*, read before anything is written: why
@@ -2178,6 +2894,8 @@ def describe(plan_: Plan, log) -> None:
         for line in difflib.unified_diff(before, plan_.taxonomy.split("\n"), lineterm="", n=0):
             if not line.startswith(("---", "+++", "@@")):
                 log(f"  {line[:1]} {line[1:]}")
+    for page, article_id in plan_.removed:
+        log(f"removed once the moves are made: {page} and its row ({article_id})")
     for note in plan_.notes:
         log(f"note: {note}")
 
@@ -2210,11 +2928,11 @@ def _held():
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Move entries of a wiki folder into a new folder below it.",
+    parser = argparse.ArgumentParser(description="Move entries of a wiki folder into a new folder below it, or place "
+                                     "modules of not-yet-classified in their topics.",
                                      formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("folder")
     common.add_argument("--dry-run", action="store_true", help="write nothing in the checkout")
     common.add_argument("--plan-only", action="store_true", help="print the plan; run no autoform move")
     common.add_argument("--slug", help="the ledger fragment's slug (default regroup-MODE-FOLDER)")
@@ -2230,14 +2948,17 @@ def main(argv: list[str]) -> int:
     common.add_argument("--worker-id", help="passed to autoform move")
     common.add_argument("--keep-scratch", action="store_true")
     nest = sub.add_parser("nest", parents=[common])
+    nest.add_argument("folder")
     nest.add_argument("entries", nargs="+")
     nest.add_argument("--title", required=True)
     nest.add_argument("--name")
     nest.add_argument("--description")
     nest.add_argument("--navigation", choices=NAVIGATIONS)
     parts = sub.add_parser("parts", parents=[common])
+    parts.add_argument("folder")
     parts.add_argument("--part-titles", choices=("numbered", "ranges"))
-    sub.add_parser("by-module", parents=[common])
+    sub.add_parser("by-module", parents=[common]).add_argument("folder")
+    sub.add_parser("place", parents=[common]).add_argument("plan", metavar="PLAN.json")
     options = parser.parse_args(argv)
 
     def log(line: str) -> None:
@@ -2266,9 +2987,11 @@ def main(argv: list[str]) -> int:
     if problem := operation_in_progress():
         print(f"error: {problem} (nothing written)", file=sys.stderr)
         return 1
-    folder = roadmap_id(options.folder)
     try:
-        plan_ = plan(options.mode, folder, options)
+        if options.mode == "place":
+            plan_ = place_plan(Path(options.plan), options)
+        else:
+            plan_ = plan(options.mode, roadmap_id(options.folder), options)
     except Refused as refused:
         print(f"error: {refused} (nothing written)", file=sys.stderr)
         return 1
@@ -2280,7 +3003,8 @@ def main(argv: list[str]) -> int:
     except Refused as refused:
         print(f"error: {refused} (nothing written)", file=sys.stderr)
         return 1
-    slug = options.slug or f"regroup-{options.mode}-{wiki.slugify(PurePosixPath(folder).name)}"
+    named = Path(options.plan).stem if options.mode == "place" else PurePosixPath(plan_.folder).name
+    slug = options.slug or f"regroup-{options.mode}-{wiki.slugify(named)}"
     if not card_moves.SLUG.fullmatch(slug):
         print(f"error: --slug {slug}: lowercase letters, digits and hyphens", file=sys.stderr)
         return 2
@@ -2316,27 +3040,28 @@ def main(argv: list[str]) -> int:
             placeholders(wiki.VAULT, plan_, journal)
             log("autoform move, on the checkout, in this process (autoform_cli.move.plan_move and apply_move):")
             results = run_moves_journaled(plan_, options, log, journal)
-            write_pages(wiki.VAULT, plan_, plan_.source, journal)
+            write_pages(wiki.VAULT, plan_, journal)
             fixed = fix_subjects(wiki.VAULT, plan_, journal)
         else:
             repo = claim_board() if not options.claim_repo else None
             log("building the narrowed copy of the vault")
             scratch = build_scratch(plan_, scratch_root)
-            if scratch.snapshot.get(f"roadmap/{plan_.folder}/README.md") != plan_.source.page:
-                # The folder's page is edited by line numbers read when the plan was made.
-                raise Changed(wiki.VAULT / "roadmap" / plan_.folder / "README.md")
+            for change in plan_.edits:
+                if scratch.snapshot.get(f"roadmap/{change.old}") != change.source.page:
+                    # The folder page is edited by line numbers read when the plan was made.
+                    raise Changed(wiki.VAULT / "roadmap" / change.old)
             log(f"  {len(scratch.snapshot)} files, {len(scratch.stubs)} stand-in pages, "
                 f"{sum(len(rows) for rows in scratch.rows.values())} rows")
             placeholders(scratch.vault, plan_)
             log("autoform move, in the copy" + (f", claims read from {repo}:" if repo or options.claim_repo else ":"))
             results = run_moves(plan_, scratch.root, options, log, repo)
-            write_pages(scratch.vault, plan_, plan_.source)
+            write_pages(scratch.vault, plan_)
             with sync.relocated(vault=scratch.vault):
                 fixed = fix_subjects(scratch.vault, plan_)
             written, removed = changes_of(scratch)
             moved_away = {f"roadmap/{old}" for old, _ in plan_.moves}
-            others = sorted(path for path in written if not path.startswith(f"roadmap/{folder}/")
-                            and path not in moved_away)
+            others = sorted(path for path in written if path not in moved_away
+                            and not any(path.startswith(f"roadmap/{tree}/") for tree in plan_.trees))
             log(f"autoform and the pages write {len(written)} files and remove {len(removed)}; outside the folder: "
                 + (", ".join(others) if others else "none"))
         warnings = sorted({warning for result in results for warning in result.get("warnings", [])})
@@ -2354,6 +3079,11 @@ def main(argv: list[str]) -> int:
         rows = insert_new_rows(plan_, journal)
         for row in rows:
             log(f"row: {json.dumps(row, ensure_ascii=False)}")
+        if across := rows_to_subjects(plan_, journal):
+            log(f"rows: {len(across)} moved to their new subject's links file")
+        remove_pages(plan_, journal)
+        for page, article_id in plan_.removed:
+            log(f"removed {page} and its row ({article_id})")
         if problems := moved_rows_problems(plan_):
             raise RuntimeError("rows left behind: " + "; ".join(problems[:10]))
         log(f"rows: the {len(plan_.moved)} moved pages' rows name their new paths, ids kept")
@@ -2370,8 +3100,11 @@ def main(argv: list[str]) -> int:
             journal.write(wiki.ROOT / "scripts" / "taxonomy.json", plan_.taxonomy.encode("utf-8"),
                           base=plan_.taxonomy_base.encode("utf-8"))
             log("wrote scripts/taxonomy.json")
-        fragment = write_fragment(slug, plan_.base, plan_.ledger, journal, options.fragment, options.base)
-        log(f"wrote {fragment.relative_to(wiki.ROOT)} ({len(plan_.ledger)} rows)")
+        if plan_.ledger:
+            fragment = write_fragment(slug, plan_.base, plan_.ledger, journal, options.fragment, options.base)
+            log(f"wrote {fragment.relative_to(wiki.ROOT)} ({len(plan_.ledger)} rows)")
+        else:
+            log("ledger: nothing moved, so no rows and no fragment")
         if options.skip_checks:
             writing = False
             return 0
