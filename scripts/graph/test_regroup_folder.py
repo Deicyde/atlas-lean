@@ -3433,5 +3433,241 @@ class Place(unittest.TestCase):
         self.assertIn((f"{UNPLACED}/lonely-proofs.md", "Algebra/groups/lonely-results/lonely-proofs.md"), plan.moves)
 
 
+
+ALPHA = "MathlibExt/Algebra/Alpha"
+BETA = "MathlibExt/Algebra/Beta"
+POLY_A = "MathlibExt/Algebra/PolyA"
+SECOND_MODULE = "MathlibExt/Algebra/Second"
+TWO = "Algebra/groups/two-modules"
+# The plan: topic-a, one module's topic folder, moves whole to the other field, as a new topic; big-topic loses one of
+# its two modules to a new topic of another subject.
+REPLAN = {"placements": {
+    POLY_A: {"to": "Algebra/groups", "title": "Polynomial actions"},
+    SECOND_MODULE: {"to": "Geometry/shapes", "title": "Second shapes"},
+}}
+
+
+def replace_fixture(case: unittest.TestCase) -> Fixture:
+    """place's fixture with a topic folder of two modules in Algebra/groups, one in a module folder of its own and one a
+    page right in the topic folder, committed as the base."""
+    fixture = place_fixture(case)
+    fixture.write(f"{ALPHA}.lean", module(["alpha_1", "alpha_2"]))
+    fixture.write(f"{BETA}.lean", module(["beta"]))
+    taxonomy = json.loads(fixture.read("scripts/taxonomy.json"))
+    for key in (ALPHA, BETA):
+        taxonomy["placements"][key] = {"to": "Algebra/groups", "title": "Two modules"}
+    taxonomy["placements"] = dict(sorted(taxonomy["placements"].items()))
+    fixture.write("scripts/taxonomy.json", taxonomy_text(taxonomy))
+    fixture.write("graph/roadmap/Algebra/groups/README.md",
+                  PAGES["Algebra/groups/README.md"] + "- [Two modules](two-modules/README.md)\n")
+    fixture.add_page(f"{TWO}/README.md", "# Two modules\n\n- [Alpha](alpha/README.md)\n- [Beta](beta.md)\n")
+    fixture.add_page(f"{TWO}/alpha/README.md", "# Alpha\n\n- [Alpha 1](alpha-1.md)\n- [Alpha 2](alpha-2.md)\n")
+    fixture.add_page(f"{TWO}/alpha/alpha-1.md", "# Alpha 1\n\nThe statement alpha_1.\n", "Ext.alpha_1")
+    fixture.add_page(f"{TWO}/alpha/alpha-2.md", "# Alpha 2\n\nThe statement alpha_2.\n", "Ext.alpha_2")
+    fixture.add_page(f"{TWO}/beta.md", "# Beta\n\nThe statement beta, which uses [Alpha 1](alpha/alpha-1.md).\n",
+                     "Ext.beta")
+    fixture.base = fixture.commit("a topic folder of two modules")
+    return fixture
+
+
+def ids_at(fixture: Fixture, *subjects: str) -> dict[str, str]:
+    """Each page's article id at the base, by page below the roadmap."""
+    return {row["subject"][0]["uri"].removeprefix("../roadmap/"): row["id"] for subject in subjects
+            for row in (json.loads(line) for line in
+                        fixture.git("show", f"{fixture.base}:graph/links/{subject}.jsonl").splitlines())}
+
+
+@unittest.skipUnless(shutil.which("git"), "git is needed")
+class Replace(unittest.TestCase):
+    """replace: placed modules moved to other topics, a topic folder whole to the other field, a module out of a topic
+    folder that keeps another, across subjects, and a topic folder emptied and removed; then the checks; and its
+    refusals."""
+
+    def planned(self, fixture: Fixture, plan: dict):
+        """replace's plan for *plan*, read in place (sync_wiki.relocated)."""
+        with sync.relocated(root=fixture.root, vault=fixture.root / "graph"):
+            saved = wiki.TAXONOMY
+            wiki.TAXONOMY = fixture.root / "scripts" / "taxonomy.json"
+            try:
+                return regroup.place_plan(Path(write_plan(fixture, plan)), options(base_sha=fixture.base), "replace")
+            finally:
+                wiki.TAXONOMY = saved
+
+    def refused(self, fixture: Fixture, plan: dict) -> str:
+        with self.assertRaises(regroup.Refused) as raised:
+            self.planned(fixture, plan)
+        return str(raised.exception)
+
+    def test_replace_moves_a_topic_folder_whole_and_a_module_across_subjects(self) -> None:
+        fixture = replace_fixture(self)
+        before = ids_at(fixture, "Algebra", "Geometry")
+        result = fixture.tool("replace", write_plan(fixture, REPLAN))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("card_moves.py check: exit 0", result.stdout)
+        self.assertIn("autoform check: exit 0", result.stdout)
+        cards = fixture.cards_check()
+        self.assertEqual(cards.returncode, 0, cards.stdout + cards.stderr)
+        roadmap = fixture.root / "graph/roadmap"
+        actions, shapes = "Algebra/groups/polynomial-actions", "Geometry/shapes/second-shapes"
+        # topic-a moved whole into the other field, retitled as its new topic; its old field lists it no more.
+        self.assertFalse((roadmap / "Algebra/polynomials/topic-a").exists())
+        self.assertEqual(sorted(path.name for path in (roadmap / actions).iterdir()),
+                         ["README.md", "poly-a1.md", "poly-a2.md"])
+        self.assertEqual(fixture.read(f"graph/roadmap/{actions}/README.md"),
+                         "# Polynomial actions\n\n- [Poly a1](poly-a1.md)\n- [Poly a2](poly-a2.md)\n")
+        self.assertEqual(fixture.read("graph/roadmap/Algebra/polynomials/README.md"),
+                         "# Polynomials\n\nPolynomials.\n\n- [Single](single.md)\n- [Topic B](topic-b/README.md)\n"
+                         "- [Planned topic](planned-topic/README.md)\n")
+        self.assertEqual(fixture.read("graph/roadmap/Algebra/groups/README.md"),
+                         PAGES["Algebra/groups/README.md"] + "- [Two modules](two-modules/README.md)\n"
+                         "- [Polynomial actions](polynomial-actions/README.md)\n")
+        # big-topic keeps the first module, without the second's pages, which went to a new topic in Geometry.
+        self.assertEqual(sorted(path.name for path in (roadmap / shapes).iterdir()),
+                         ["README.md", *sorted(f"second-{number}.md" for number in range(1, 10))])
+        self.assertFalse(any((roadmap / "Algebra/groups/big-topic").glob("second-*.md")))
+        self.assertTrue((roadmap / "Algebra/groups/big-topic/first-1.md").is_file())
+        self.assertNotIn("second", fixture.read("graph/roadmap/Algebra/groups/big-topic/README.md"))
+        self.assertEqual(fixture.read(f"graph/roadmap/{shapes}/README.md"), "# Second shapes\n\n" + "".join(
+            f"- [Second {number}](second-{number}.md)\n" for number in range(1, 10)))
+        self.assertEqual(fixture.read("graph/roadmap/Geometry/shapes/README.md"),
+                         "# Shapes\n\nShapes.\n\n- [Circle](circle.md)\n- [Second shapes](second-shapes/README.md)\n")
+        # Links to the moved pages were rewritten, across the subjects.
+        self.assertIn("[Second 3](../../../Geometry/shapes/second-shapes/second-3.md)",
+                      fixture.read("graph/roadmap/Algebra/groups/finite-groups/far.md"))
+        self.assertIn("[Poly a1](../../groups/polynomial-actions/poly-a1.md)",
+                      fixture.read("graph/roadmap/Algebra/polynomials/planned-topic/wish.md"))
+        # The taxonomy: the two placements changed in place, nothing else.
+        taxonomy = json.loads(fixture.read("scripts/taxonomy.json"))
+        for key, spot in REPLAN["placements"].items():
+            self.assertEqual(taxonomy["placements"][key], spot)
+        self.assertEqual(len(fixture.read("scripts/taxonomy.json").split("\n")),
+                         len(fixture.git("show", f"{fixture.base}:scripts/taxonomy.json").split("\n")) + 1)
+        # The rows: the second module's in Geometry's links file now, with their ids; topic-a's kept theirs; the new
+        # topic folder's row, with navigation `module`.
+        algebra = {row["subject"][0]["uri"].removeprefix("../roadmap/"): row for row in fixture.rows("Algebra")}
+        geometry = {row["subject"][0]["uri"].removeprefix("../roadmap/"): row for row in fixture.rows("Geometry")}
+        for number in range(1, 10):
+            self.assertNotIn(f"Algebra/groups/big-topic/second-{number}.md", algebra)
+            self.assertEqual(geometry[f"{shapes}/second-{number}.md"]["id"],
+                             before[f"Algebra/groups/big-topic/second-{number}.md"])
+        self.assertEqual(geometry[f"{shapes}/second-1.md"]["object"], [{"location": {"declaration": "Ext.second_1"}}])
+        self.assertEqual(geometry[f"{shapes}/README.md"]["extensions"], {"org.autoform": {"navigation": "module"}})
+        for page in ("README.md", "poly-a1.md", "poly-a2.md"):
+            self.assertEqual(algebra[f"{actions}/{page}"]["id"], before[f"Algebra/polynomials/topic-a/{page}"])
+        # The ledger: the pages that left big-topic one by one, then topic-a and its pages.
+        self.assertEqual(fixture.fragment(), [
+            *({"page": f"Algebra/groups/big-topic/second-{number}", "to": f"{shapes}/second-{number}",
+               "article_id": before[f"Algebra/groups/big-topic/second-{number}.md"]} for number in range(1, 10)),
+            {"folder": "Algebra/polynomials/topic-a", "to": actions,
+             "article_id": before["Algebra/polynomials/topic-a/README.md"]},
+            *({"page": f"Algebra/polynomials/topic-a/{name}", "to": f"{actions}/{name}",
+               "article_id": before[f"Algebra/polynomials/topic-a/{name}.md"]} for name in ("poly-a1", "poly-a2")),
+        ])
+
+    def test_a_topic_folder_the_plan_empties_goes(self) -> None:
+        fixture = replace_fixture(self)
+        before = ids_at(fixture, "Algebra")
+        topic = "Algebra/polynomials/planned-topic"
+        plan = {"placements": {key: {"to": "Algebra/polynomials", "title": "Planned topic"} for key in (ALPHA, BETA)}}
+        result = fixture.tool("replace", write_plan(fixture, plan))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("card_moves.py check: exit 0", result.stdout)
+        self.assertIn("autoform check: exit 0", result.stdout)
+        cards = fixture.cards_check()
+        self.assertEqual(cards.returncode, 0, cards.stdout + cards.stderr)
+        # A topic of two modules joins a topic that exists entry by entry: the module folder whole, the page alone.
+        self.assertEqual(fixture.read(f"graph/roadmap/{topic}/README.md"),
+                         "# Planned topic\n\n- [Wish](wish.md)\n- [Alpha](alpha/README.md)\n- [Beta](beta.md)\n")
+        self.assertIn("[Alpha 1](alpha/alpha-1.md)", fixture.read(f"graph/roadmap/{topic}/beta.md"))
+        # The emptied topic folder went, with its row and its item on its field's page.
+        self.assertFalse((fixture.root / "graph/roadmap" / TWO).exists())
+        self.assertEqual(fixture.read("graph/roadmap/Algebra/groups/README.md"), PAGES["Algebra/groups/README.md"])
+        ids = {row["id"] for row in fixture.rows("Algebra")}
+        self.assertNotIn(before[f"{TWO}/README.md"], ids)
+        self.assertEqual(set(before.values()) - ids, {before[f"{TWO}/README.md"]})
+        self.assertEqual(fixture.fragment(), [
+            {"page": f"{TWO}/beta", "to": f"{topic}/beta", "article_id": before[f"{TWO}/beta.md"]},
+            {"folder": f"{TWO}/alpha", "to": f"{topic}/alpha", "article_id": before[f"{TWO}/alpha/README.md"]},
+            *({"page": f"{TWO}/alpha/{name}", "to": f"{topic}/alpha/{name}",
+               "article_id": before[f"{TWO}/alpha/{name}.md"]} for name in ("alpha-1", "alpha-2")),
+        ])
+
+    def test_what_moves_whole_and_what_stays(self) -> None:
+        fixture = replace_fixture(self)
+        # A topic of two modules that goes whole to a new topic: the folder moves, retitled, and nothing is removed.
+        plan = self.planned(fixture, {"placements": {
+            key: {"to": "Algebra/polynomials", "title": "Paired results"} for key in (ALPHA, BETA)}})
+        self.assertEqual(plan.moves, [(f"{TWO}/README.md", "Algebra/polynomials/paired-results/README.md")])
+        self.assertEqual(plan.pages["Algebra/polynomials/paired-results/README.md"].split("\n")[0], "# Paired results")
+        self.assertEqual(plan.removed, [])
+        self.assertEqual(plan.mode, "replace")
+        # One module's topic folder that joins a topic that exists: moved whole into it.
+        plan = self.planned(fixture, {"placements": {POLY_A: {"to": "Algebra/polynomials", "title": "Planned topic"}}})
+        self.assertEqual(plan.moves, [("Algebra/polynomials/topic-a/README.md",
+                                       "Algebra/polynomials/planned-topic/topic-a/README.md")])
+        self.assertEqual(plan.pages["Algebra/polynomials/planned-topic/README.md"],
+                         "# Planned topic\n\n- [Wish](wish.md)\n- [Topic A](topic-a/README.md)\n")
+        # A module that leaves a topic folder keeping another: the folder stays, without it.
+        plan = self.planned(fixture, {"placements": {ALPHA: {"to": "Algebra/polynomials", "title": "Planned topic"}}})
+        self.assertEqual(plan.moves, [(f"{TWO}/alpha/README.md", "Algebra/polynomials/planned-topic/alpha/README.md")])
+        self.assertEqual(plan.pages[f"{TWO}/README.md"], "# Two modules\n\n- [Beta](beta.md)\n")
+        self.assertEqual(plan.removed, [])
+        # A topic of one page right in its field, to another subject's field that has no folder yet: made, and the
+        # page goes right in it, its row to the other subject.
+        plan = self.planned(fixture, {"placements": {
+            "MathlibExt/Algebra/Single": {"to": "Geometry/solids", "title": "Single solids"}}})
+        self.assertEqual(plan.moves, [("Algebra/polynomials/single.md", "Geometry/solids/single.md")])
+        self.assertEqual(plan.pages["Geometry/solids/README.md"], "# Solids\n\nSolids.\n\n- [Single](single.md)\n")
+        self.assertNotIn("- [Single](single.md)", plan.pages["Algebra/polynomials/README.md"])
+        self.assertIn("rows: 1 moved pages' rows go to their new subject's links file", plan.notes)
+
+    def test_refusals_write_nothing(self) -> None:
+        fixture = replace_fixture(self)
+        cases = [
+            # A module the taxonomy does not place: place's job.
+            ({"placements": {LONELY: {"to": "Algebra/groups", "title": "X"}}}, "the taxonomy places none of"),
+            ({"placements": {POLY_A: {"to": "Algebra/polynomials", "title": "Topic A"}}},
+             "where the plan does already"),
+            # A topic whose folder holds its pages already, under another title.
+            ({"placements": {"MathlibExt/Algebra/PolyB": {"to": "Algebra/polynomials", "title": "Topic b"}}},
+             "holds its pages already"),
+            ({"placements": {POLY_A: {"to": "Geometry/tori", "title": "X"}}}, "no field or subfield"),
+            ({"placements": {"MathlibExt/Algebra/Missing": {"to": "Algebra/groups", "title": "X"}}}, "no module file"),
+            # big-topic holds 24 entries already; topic-a would join it whole.
+            ({"placements": {POLY_A: {"to": "Algebra/groups", "title": "Big topic"}}}, "(25 entries, more than 24)"),
+        ]
+        for plan, expected in cases:
+            with self.subTest(plan=plan):
+                self.assertIn(expected, self.refused(fixture, plan))
+        result = fixture.tool("replace", write_plan(fixture, cases[0][0]))
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("(nothing written)", result.stderr)
+        self.assertEqual(fixture.status(), "")
+        # A module placed by a placement of its folder, which places other modules too.
+        taxonomy = json.loads(fixture.read("scripts/taxonomy.json"))
+        taxonomy["placements"]["MathlibExt/Geometry/Shapes"] = {"to": "Geometry/shapes", "title": "Plane shapes"}
+        fixture.write("scripts/taxonomy.json", taxonomy_text(taxonomy))
+        self.assertIn(f"{SHAPES} (placed by MathlibExt/Geometry/Shapes)",
+                      self.refused(fixture, {"placements": {SHAPES: {"to": "Geometry/shapes", "title": "X"}}}))
+        fixture.git("checkout", "-q", "--", ".")
+        # A page of a module outside the field its placement names.
+        fixture.add_page("Algebra/polynomials/topic-b/second-again.md", "# Second again\n\nThe statement second_1.\n",
+                         "Ext.second_1")
+        message = self.refused(fixture, {"placements": {SECOND_MODULE: {"to": "Geometry/shapes", "title": "X"}}})
+        self.assertIn(f"Algebra/polynomials/topic-b/second-again.md ({SECOND_MODULE})", message)
+        self.assertIn("neither in a topic folder of the field", message)
+        fixture.git("checkout", "-q", "--", ".")
+        fixture.git("clean", "-qfd")
+        # A module whose pages a module folder and its topic folder hold: they would end in two folders.
+        fixture.add_page(f"{TWO}/alpha-again.md", "# Alpha again\n\nThe statement alpha_1.\n", "Ext.alpha_1")
+        message = self.refused(fixture, {"placements": {
+            ALPHA: {"to": "Algebra/polynomials", "title": "Planned topic"}}})
+        self.assertIn(f"split these placements' pages between two folders: {ALPHA} ({TWO}/alpha/, pages that leave",
+                      message)
+        fixture.git("checkout", "-q", "--", ".")
+        fixture.git("clean", "-qfd")
+        self.assertEqual(fixture.status(), "")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,13 +6,15 @@
     python scripts/graph/regroup_folder.py parts FOLDER [--part-titles numbered|ranges]
     python scripts/graph/regroup_folder.py by-module FOLDER
     python scripts/graph/regroup_folder.py place PLAN.json
+    python scripts/graph/regroup_folder.py replace PLAN.json
 
     common options: --dry-run | --plan-only, --slug SLUG, --base REVISION, --skip-checks, --whole-vault,
                     --claim-repo REPO, --worker-id ID, --keep-scratch
 
 FOLDER is a folder below graph/roadmap/, given from the repository's root (`graph/roadmap/A/b`) or from the
 roadmap (`A/b`); an ENTRY is one of its pages (`x.md`) or subfolders (`x` or `x/`). place moves Lean modules out of
-not-yet-classified with the same moves, copy, journal, ledger and checks (see place, below).
+not-yet-classified, and replace moves placed ones to another topic, with the same moves, copy, journal, ledger and
+checks (see place and replace, below).
 
 The primitive moves entries of FOLDER into a new folder G inside it (docs/graph/rules.md, "Moving a page"):
 
@@ -106,6 +108,23 @@ from its subfolders, which it does not split; a new subfield the taxonomy has, o
 plan that would leave a folder it adds entries to above 24 entries, or above 120 for a folder whose navigation is
 `module`, naming each.
 
+replace moves modules the taxonomy places already to another topic, in the same field or subject or another, as
+PLAN.json, in place's format, places them. It is place, with these differences:
+- each MODULE must be a placement of the taxonomy, outside not-yet-classified, keyed by the module itself, and the plan
+  must place it elsewhere: its placement changes in place;
+- its pages start in the field its placement names: right in it, or in a topic folder right in it (any folder that is
+  no subfield of the taxonomy, not-yet-classified or a part), which holds them right in it or in folders that can move
+  whole, as a not-yet-classified folder holds them for place;
+- a topic folder whose pages all go to one topic moves whole, retitled as that topic's folder when the topic is new,
+  or into the topic's folder when it holds one module's pages; otherwise its entries move one by one, and a topic
+  folder the plan empties goes, its folder page, its row and its item on its field's page, as place removes an emptied
+  not-yet-classified folder; one that keeps pages of modules the plan does not move stays, without the moved entries.
+It refuses, besides place's refusals, a module the taxonomy places nowhere (place moves it), one a placement of its
+folder places (moving it alone would split that placement's pages between two folders), one placed where the plan
+places it, a page that is not where its placement puts it, a page in a part, and a topic whose folder holds its pages
+already. Both modes refuse a plan that would leave one module's pages in two folders: two folders that move whole, or
+one and pages that leave their folders one by one.
+
 --dry-run writes nothing in the checkout: it prints the new folders, each move and the ledger rows, and runs every
 `autoform move` in a scratch copy, so that a move Autoform refuses shows; --plan-only prints the plan alone. Both run
 the planning checks an apply runs first: what `autoform move` would refuse for what the moves carry (a symbolic link
@@ -119,8 +138,8 @@ at their destinations; every page and read-back card one of whose links `autofor
 warn about, a link to a carried note or card included (move._pages, move._cards, move._retargeter, which read a
 destination percent-decoded, with its escapes and in any relative spelling); every annotation row it would rebase
 (move._rebaser) and the page of each; the roadmap's root page and the folder pages above what the copy holds, the
-sources, `graph/atlas.json`, and a one-line page for each page those pages link to. For place, FOLDER is each
-not-yet-classified folder its pages leave, with every folder page it edits.
+sources, `graph/atlas.json`, and a one-line page for each page those pages link to. For place and replace, FOLDER is
+each folder its pages leave that moves whole, with every folder page it edits.
 The files Autoform writes there are copied back, and each links row it rewrote over the checkout's row with its id,
 which must still read as it was copied. Each move checks the claim board `autoform move` reads in the checkout, its
 origin, unless --claim-repo names another. --whole-vault moves in the checkout itself instead, for a small checkout or
@@ -1229,9 +1248,10 @@ def subject_folder(subject: str) -> Folder:
     return Folder(subject, text[: len(text) - len(body)], body, {}, items, {}, page)
 
 
-def place_plan(plan_path: Path, options: argparse.Namespace) -> Plan:
-    """place's plan: the taxonomy's new subfields and placements, then each module's pages, found by what their rows
-    credit, moved to their topics; see the module's docstring."""
+def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place") -> Plan:
+    """place's plan, or replace's (*mode*): the taxonomy's new subfields and placements, then each module's pages, found
+    by what their rows credit, moved to their topics from not-yet-classified (place) or from where their placements
+    put them (replace); see the module's docstring."""
     if problem := shared_files_problem():
         raise Refused(problem)
     placements, subfields, leave = read_place_plan(plan_path)
@@ -1249,6 +1269,33 @@ def place_plan(plan_path: Path, options: argparse.Namespace) -> Plan:
                       + (" ..." if len(missing) > 8 else "") + ": a placement names a module of this project by its "
                       "file path without .lean, as generate_wiki.placement looks it up, and its source tells which "
                       "pages are its")
+    # replace moves modules the taxonomy places already, each by a placement of its own: one that a placement of its
+    # folder places shares that placement with the folder's other modules, whose pages would stay.
+    old_spot: dict[str, dict] = {}
+    if mode == "replace":
+        unplaced_ones, shared, same = [], [], []
+        for module, spot in placements.items():
+            found = wiki.placement(tuple(module.split("/")), taxonomy["placements"])
+            if found is None:
+                unplaced_ones.append(module)
+            elif found[0] != module:
+                shared.append(f"{module} (placed by {found[0]})")
+            elif all(found[1].get(key) == spot.get(key) for key in PLACEMENT_KEYS):
+                same.append(module)
+            else:
+                old_spot[module] = found[1]
+        if unplaced_ones:
+            raise Refused(f"the taxonomy places none of {', '.join(sorted(unplaced_ones)[:8])}"
+                          + (" ..." if len(unplaced_ones) > 8 else "") + ": their pages are in not-yet-classified, "
+                          "which place moves them out of")
+        if shared:
+            raise Refused("these modules are placed by a placement of their folder, which places other modules too: "
+                          + ", ".join(sorted(shared)[:8]) + (" ..." if len(shared) > 8 else "") + "; moving them "
+                          "alone would split that placement's pages between two folders: place the folder's modules "
+                          "one by one first, or move the folder's placement")
+        if same:
+            raise Refused(f"the taxonomy places {', '.join(sorted(same)[:8])}" + (" ..." if len(same) > 8 else "")
+                          + " where the plan does already")
     folders: dict[str, Folder] = {}
 
     def folder_of(path: str) -> Folder:
@@ -1402,24 +1449,77 @@ def place_plan(plan_path: Path, options: argparse.Namespace) -> Plan:
     for to in dict.fromkeys(spot["to"] for spot in placements.values()):
         ensure(to, after)
 
-    # The modules' pages: all in a subject's not-yet-classified folder, outside its parts, or the plan is refused.
+    # The modules' pages, each where it starts: in a folder that goes once the plan empties it (a subject's
+    # not-yet-classified folder for place; for replace, the topic folder holding it right in the field its placement
+    # names), or right in that field (replace), and either right in that folder or in a folder in it that can move whole
+    # (a holder); none in a part, or the plan is refused.
     modules = module_pages(set(placements))
-    if elsewhere := sorted(page for page in modules if page.split("/")[1:2] != [unplaced] or page.count("/") < 2):
-        raise Refused("these pages of the plan's modules are outside not-yet-classified, and their modules' "
-                      "placements would place them too, which this does not move: "
+    container_of: dict[str, str] = {}
+    holder_of: dict[str, str | None] = {}
+    removable: set[str] = set()
+    elsewhere, parted = [], []
+    for page, module in sorted(modules.items()):
+        home = f"{page.split('/')[0]}/{unplaced}" if mode == "place" else old_spot[module]["to"]
+        rest = page[len(home) + 1:].split("/") if page.startswith(f"{home}/") else []
+        gone = mode == "place"
+        if mode == "replace" and len(rest) > 1:
+            if level(f"{home}/{rest[0]}", taxonomy) != "topic":
+                rest = []
+            elif sync.PART.fullmatch(rest[0]):
+                parted.append(page)
+                continue
+            else:
+                home, rest, gone = f"{home}/{rest[0]}", rest[1:], True
+        if not rest:
+            elsewhere.append(page)
+            continue
+        if len(rest) > 1 and sync.PART.fullmatch(rest[0]):
+            parted.append(page)
+            continue
+        container_of[page], holder_of[page] = home, f"{home}/{rest[0]}" if len(rest) > 1 else None
+        if gone:
+            removable.add(home)
+    if elsewhere:
+        raise Refused(("these pages of the plan's modules are outside not-yet-classified, and their modules' "
+                       "placements would place them too, which place does not move: " if mode == "place" else
+                       "these pages of the plan's modules are neither in a topic folder of the field their placements "
+                       "name nor right in it, where replace moves them from: ")
                       + ", ".join(f"{page} ({modules[page]})" for page in elsewhere[:8])
-                      + (" ..." if len(elsewhere) > 8 else "") + "; move them by hand, or leave their modules out")
-    if parted := sorted(page for page in modules if sync.PART.fullmatch(page.split("/")[2])):
-        raise Refused(f"these pages are in parts of a not-yet-classified folder, whose part lists this does not edit: "
-                      f"{', '.join(parted[:8])}" + (" ..." if len(parted) > 8 else "") + "; move them by hand")
+                      + (" ..." if len(elsewhere) > 8 else "") + "; move them by hand, or leave their modules out"
+                      + (" (replace moves the pages of modules the taxonomy places)" if mode == "place" else ""))
+    if parted:
+        raise Refused(f"these pages are in parts, whose part lists this does not edit: {', '.join(parted[:8])}"
+                      + (" ..." if len(parted) > 8 else "") + "; move them by hand")
     if without := sorted(set(placements) - set(modules.values())):
         notes.append(f"no page credits a declaration of {', '.join(without)}: placed for the pages to come")
     rows: dict[str, tuple[int, dict]] = {}
-    for subject in sorted({page.split("/")[0] for page in modules}):
-        rows.update(folder_rows(f"{subject}/{unplaced}"))
-    holders = sorted({"/".join(page.split("/")[:3]) for page in modules if page.count("/") > 2})
-    inside = {page: row for page, row in rows.items() if any(page.startswith(f"{holder}/") for holder in holders)}
+    for container in sorted(set(container_of.values())):
+        rows.update(folder_rows(container))
+    inside = {page: row for page, row in rows.items() if any(page.startswith(f"{folder}/") for folder in removable)}
     known = {page: "/".join(module) for page, module in page_modules(inside).items()}
+
+    def pages_below(folder: str) -> list[str]:
+        return [path.relative_to(wiki.ROADMAP).as_posix() for path in sorted(under(folder).rglob("*.md"))
+                if path.name != "README.md" and not path.is_symlink()]
+
+    # A topic folder that replace empties into one topic moves whole, as a holder of its field, when that topic is new
+    # or the folder's pages come from one module: a topic of several modules joins a topic that exists entry by entry.
+    for container in sorted(removable) if mode == "replace" else []:
+        below = pages_below(container)
+        leaving = {page: known[page] for page in below if known.get(page) in placements}
+        if not leaving or any(page in known and known[page] not in placements for page in below):
+            continue
+        if len(goes := {topic_of[key] for key in leaving.values()}) != 1:
+            continue
+        ((to, title),) = goes
+        if len(set(leaving.values())) > 1 and (under(f"{to}/{named.get((to, title)) or wiki.slugify(title)}")
+                                               / "README.md").is_file():
+            continue
+        for page, home in container_of.items():
+            if home == container:
+                container_of[page], holder_of[page] = container.rsplit("/", 1)[0], container
+        removable.discard(container)
+    holders = sorted({holder for holder in holder_of.values() if holder})
 
     # What moves: a folder whose pages all come from the plan's modules, or credit none, moves whole, with the module
     # holding most of its pages; the pages of its modules placed in other topics leave it first, one by one, as do the
@@ -1427,8 +1527,7 @@ def place_plan(plan_path: Path, options: argparse.Namespace) -> Plan:
     units: dict[tuple[str, str], list[tuple[str, object, str]]] = {}
     alone: dict[str, str] = {}
     for holder in holders:
-        pages = [path.relative_to(wiki.ROADMAP).as_posix() for path in sorted(under(holder).rglob("*.md"))
-                 if path.name != "README.md" and not path.is_symlink()]
+        pages = pages_below(holder)
         leaving = {page: known[page] for page in pages if known.get(page) in placements}
         staying = [page for page in pages if page in known and known[page] not in placements]
         if not leaving:
@@ -1448,13 +1547,28 @@ def place_plan(plan_path: Path, options: argparse.Namespace) -> Plan:
             raise Refused(f"{holder}: pages it gives to other topics are in its subfolders ({', '.join(deep[:3])}), "
                           "which this does not split; split the folder by hand first")
         alone.update(out)
-    alone.update((page, module) for page, module in modules.items() if page.count("/") == 2)
+    alone.update((page, module) for page, module in modules.items() if holder_of[page] is None)
     by_module: dict[tuple[str, str], dict[str, list[str]]] = {}
     for page, module in sorted(alone.items()):
         by_module.setdefault(topic_of[module], {}).setdefault(module, []).append(page)
     for topic, members in by_module.items():
         for module, pages in members.items():
             units.setdefault(topic, []).append(("pages" if len(pages) > 1 else "page", pages, module))
+    # A placement's pages end in one folder: a module whose pages two folders that move whole hold, or one such folder
+    # and pages that leave their folders one by one, would have them in two.
+    homes: dict[str, set[str]] = {}
+    for found in units.values():
+        for kind, what, module in found:
+            if kind == "folder":
+                for page, key in known.items():
+                    if key in placements and page.startswith(f"{what}/") and page not in alone:
+                        homes.setdefault(key, set()).add(f"{what}/")
+            else:
+                homes.setdefault(module, set()).add("pages that leave their folders one by one")
+    if split := sorted(module for module, where in homes.items() if len(where) > 1):
+        raise Refused("the plan would split these placements' pages between two folders: "
+                      + "; ".join(f"{module} ({', '.join(sorted(homes[module]))})" for module in split[:8])
+                      + (" ..." if len(split) > 8 else "") + "; gather each module's pages in one folder by hand first")
 
     # Where each moves: into its topic's folder, new or existing; a new topic of one folder is that folder, retitled;
     # of one module's pages, a new folder of them; of one page, that page right in the field, as generate_wiki lays a
@@ -1514,6 +1628,10 @@ def place_plan(plan_path: Path, options: argparse.Namespace) -> Plan:
         to, title = topic
         found = units[topic]
         folder = f"{to}/{named.get(topic) or wiki.slugify(title)}"
+        if here := sorted(page for page, module in modules.items()
+                          if page.startswith(f"{folder}/") and topic_of[module] == topic):
+            raise Refused(f"topic {title!r}: its folder {folder}/ holds its pages already ({', '.join(here[:3])}); "
+                          "retitle a topic by hand")
         parent = made.get(to)
         if (under(folder) / "README.md").is_file():
             # An existing topic folder: read now, so that a card or a folder page that is not simple refuses the plan.
@@ -1558,15 +1676,15 @@ def place_plan(plan_path: Path, options: argparse.Namespace) -> Plan:
             edit(to)["added"].append(item_line(shown, to))
             grown[to] += 1
 
-    # A not-yet-classified folder the plan empties goes, with its row, and its item leaves the subject's page, with a
-    # heading that has nothing left under it (sync_wiki.without_empty_headings).
+    # A folder the plan empties (a not-yet-classified folder, or a topic folder replace empties) goes, with its row,
+    # and its item leaves its parent's page, with a heading that has nothing left under it
+    # (sync_wiki.without_empty_headings).
     removed: list[tuple[str, str]] = []
-    for subject in sorted({page.split("/")[0] for page in modules}):
-        folder = f"{subject}/{unplaced}"
+    for folder in sorted(removable - set(new_of)):
         spec = edits.get(f"{folder}/README.md")
         left_there = [name for name in os.listdir(under(folder)) if name != "README.md"
                       and (name if name.endswith(".md") else f"{name}/README.md") not in (spec or {}).get("gone", ())]
-        if spec is None or left_there:
+        if spec is None or left_there or spec["added"] or spec["beside"]:
             continue
         del edits[f"{folder}/README.md"]
         row = rows.get(f"{folder}/README.md")
@@ -1574,8 +1692,9 @@ def place_plan(plan_path: Path, options: argparse.Namespace) -> Plan:
         if not (isinstance(article_id, str) and sync.ARTICLE_ID.fullmatch(article_id)):
             raise Refused(f"{folder}/README.md: no row with an article id, so its removal cannot be checked")
         removed.append((f"{folder}/README.md", article_id))
-        edit(subject)["gone"].add(f"{unplaced}/README.md")
-        notes.append(f"{folder}: emptied, so its folder page and row go, and its item on {subject}/README.md")
+        parent, name = folder.rsplit("/", 1)
+        edit(parent)["gone"].add(f"{name}/README.md")
+        notes.append(f"{folder}: emptied, so its folder page and row go, and its item on {parent}/README.md")
 
     # The folder pages that exist and change: a folder that moves is edited where it lands.
     plan_edits: list[Edit] = []
@@ -1642,7 +1761,7 @@ def place_plan(plan_path: Path, options: argparse.Namespace) -> Plan:
         new_rows.append(row)
     if across := sum(1 for old, new, _ in moved if old.split("/")[0] != new.split("/")[0]):
         notes.append(f"rows: {across} moved pages' rows go to their new subject's links file")
-    return Plan("place", str(plan_path), options.base_sha, groups, moves, ledger, pages, new_rows, moved,
+    return Plan(mode, str(plan_path), options.base_sha, groups, moves, ledger, pages, new_rows, moved,
                 text if text != base else None, notes, plan_edits, base, trees=holders, removed=removed)
 
 
@@ -2959,6 +3078,7 @@ def main(argv: list[str]) -> int:
     parts.add_argument("--part-titles", choices=("numbered", "ranges"))
     sub.add_parser("by-module", parents=[common]).add_argument("folder")
     sub.add_parser("place", parents=[common]).add_argument("plan", metavar="PLAN.json")
+    sub.add_parser("replace", parents=[common]).add_argument("plan", metavar="PLAN.json")
     options = parser.parse_args(argv)
 
     def log(line: str) -> None:
@@ -2988,8 +3108,8 @@ def main(argv: list[str]) -> int:
         print(f"error: {problem} (nothing written)", file=sys.stderr)
         return 1
     try:
-        if options.mode == "place":
-            plan_ = place_plan(Path(options.plan), options)
+        if options.mode in ("place", "replace"):
+            plan_ = place_plan(Path(options.plan), options, options.mode)
         else:
             plan_ = plan(options.mode, roadmap_id(options.folder), options)
     except Refused as refused:
@@ -3003,7 +3123,7 @@ def main(argv: list[str]) -> int:
     except Refused as refused:
         print(f"error: {refused} (nothing written)", file=sys.stderr)
         return 1
-    named = Path(options.plan).stem if options.mode == "place" else PurePosixPath(plan_.folder).name
+    named = Path(options.plan).stem if options.mode in ("place", "replace") else PurePosixPath(plan_.folder).name
     slug = options.slug or f"regroup-{options.mode}-{wiki.slugify(named)}"
     if not card_moves.SLUG.fullmatch(slug):
         print(f"error: --slug {slug}: lowercase letters, digits and hyphens", file=sys.stderr)
