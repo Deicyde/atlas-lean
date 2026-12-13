@@ -24,6 +24,8 @@ Positive definite and semidefinite matrices, criteria for definiteness, and ineq
 - [Strict convexity of a positive-definite quadratic form](strict-convexity-of-positive-definite-quadratic.md)
 - [Weak diagonal dominance and positive semidefiniteness](pos-semidef-of-diagonally-dominant.md)
 - [Largest rank-one shift of a positive definite matrix](is-greatest-pos-semidef-sub-smul-vec-mul.md)
+- [Gaussian Kernel Odd Det](det-of-pow-sub-sq-ne-zero.md)
+- [Matrix Fractional Convex](dot-product-inv-mul-vec-convex-comb-le.md)
 
 ## Related topics
 
