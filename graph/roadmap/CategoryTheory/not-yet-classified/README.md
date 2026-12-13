@@ -59,7 +59,6 @@ Topics added since this subject's fields were last revised.
 - [Coinvariants](coinvariants/README.md)
 - [Cokernel Comp Short Exact](cokernel-comp-short-exact/README.md)
 - [Colimits](colimits/README.md)
-- [Comm Monoid Colimits](comm-monoid-colimits/README.md)
 - [Constant Module Limits](constant-module-limits/README.md)
 - [Copointed Over](copointed-over/README.md)
 - [Coproduct Initial](coproduct-initial/README.md)

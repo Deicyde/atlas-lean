@@ -13,3 +13,4 @@
 - [Associativity of composition of regular functions](comp-assoc.md)
 - [Evaluation of a regular function at a point](aeval.md)
 - [Evaluation respects composition](comp-aeval.md)
+- [Functions polynomial of bounded degree along lines are polynomial functions](exists-mv-polynomial-eval-eq-of-forall-l.md)

@@ -21,3 +21,7 @@ Location, counting and multiplicity of the zeros of polynomials: real-rootedness
 - [Two positive roots of a real quadratic](set-of-pos-quadratic-eq-zero-eq-pair.md)
 - [A double positive root of a real quadratic](set-of-pos-quadratic-eq-zero-eq-singleto.md)
 - [Roots of a weighted bivariate polynomial lie near prescribed branches](exists-branch-near-root.md)
+- [Finite free convolution of polynomials](finite-free-convolution-of-polynomials/README.md)
+- [Common Nonroot](exists-ne-zero-forall-eval-ne-zero-of-ch.md)
+- [One Sub XSq Pow Relation](eq-zero-of-sum-c-mul-one-sub-x-sq-pow-mu.md)
+- [Trinomial Two Positive Roots](exists-two-pos-roots-pow-sub-mul-pow-add.md)

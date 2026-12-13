@@ -18,3 +18,5 @@ Elementary theory of semirings, rings, division rings and fields: homomorphisms 
 - [Subring containing the identity](subring-with-identity.md)
 - [When additive subgroups of a ring are ideals](when-additive-subgroups-are-ideals.md)
 - [Domain: a nontrivial ring in which nonzero elements can be cancelled](domain.md)
+- [Invertibility of integers in positive characteristic](invertibility-of-integers-in-positive-characteri/README.md)
+- [Sylvester Power Identity](neg-pow-mul-add-sum-eq-mul-pow.md)
