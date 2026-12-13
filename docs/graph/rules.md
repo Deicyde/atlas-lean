@@ -267,6 +267,15 @@ refuses, naming them, a folder above 24 entries, a topic taking another
 topic's folder, a proof or helper module left behind unless listed in
 `"unplaced"`, and a module that keeps pages elsewhere.
 
+To move modules that are placed already to another topic, use
+`regroup_folder.py replace PLAN.json`, with the same plan format. It changes
+each module's placement in place and moves its pages, or its topic or module
+folder whole, from the field its placement names to the new topic, in any
+subject. A topic folder it empties goes, with its row and its item; one that
+keeps other modules' pages stays. It refuses a module the taxonomy does not
+place (use `place`), one placed by its folder's placement, and a plan that
+would split a module's pages between two folders.
+
 ### Expanding a node
 
 1. Add the new pages beside the node and list them on the folder page. Move
