@@ -12,3 +12,8 @@ Categories enriched in abelian groups and modules: preadditive, additive and lin
 - [Triangular normalization scalars](triangular-normalization-scalars/README.md)
 
 - [Additive and abelian categories: a curriculum guide](curriculum/README.md)
+- [Grothendieck abelian categories](grothendieck-abelian-categories/README.md)
+- [Linear categories](linear-categories/README.md)
+- [Quillen exact categories](quillen-exact-categories/README.md)
+- [Biproducts and addition of morphisms](biproducts-and-addition-of-morphisms/README.md)
+- [Orthogonal families and biproduct decompositions](orthogonal-families-and-biproduct-decompositions/README.md)

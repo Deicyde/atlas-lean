@@ -5,3 +5,5 @@ Universal properties, existence results and constructions of limits and colimits
 - [Categories with finite limits](finite-limits.md)
 - [Limit of a diagram: a cone with the universal property](limit-of-diagram.md)
 - [Eventually constant inverse sequences](eventually-constant-inverse-sequences/README.md)
+- [Universal properties and existence of limits and colimits](universal-properties-and-existence-of-limits-and/README.md)
+- [Cones and cocones](cones-and-cocones/README.md)
