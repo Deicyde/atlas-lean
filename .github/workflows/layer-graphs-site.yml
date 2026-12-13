@@ -1,0 +1,19 @@
+name: Layer graphs site
+on:
+  push:
+    branches: [site/layer-graphs]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check that this fork runs Actions, and whether its token can read trough's artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          echo "run ${{ github.run_id }} on ${{ github.repository }} at ${{ github.sha }}"
+          gh api repos/Deicyde/trough/actions/artifacts/16693879252 --jq '"\(.name) \(.size_in_bytes) expired=\(.expired)"' || echo "metadata: refused"
+          if gh api repos/Deicyde/trough/actions/artifacts/16693879252/zip > a.zip; then ls -l a.zip; unzip -l a.zip | tail -3; else echo "download: refused"; fi
