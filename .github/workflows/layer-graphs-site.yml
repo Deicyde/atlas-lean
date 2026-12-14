@@ -15,7 +15,7 @@ jobs:
     env:
       # The trough run that built and packed this site (the map with arrows at every level, on atlas-lean main
       # 7d8646a9 with the 12-06 Lean facts), and its artifact.
-      TROUGH_RUN: "49350301984"
+      TROUGH_RUN: "49357694481"
       ARTIFACT: layer-graphs-pages
     steps:
       - name: Download the packed site
