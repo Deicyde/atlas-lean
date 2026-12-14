@@ -3317,6 +3317,64 @@ class Place(unittest.TestCase):
                          "\n## Isolated statements\n\n- [Lonely](lonely.md)\n\n"
                          "## Mixed results\n\n- [Mixed results](mixed-results/README.md)\n")
 
+    def test_a_topic_s_page_right_in_its_field_joins_the_folder_place_makes_for_it(self) -> None:
+        fixture = place_fixture(self)
+        # Plane shapes has one page on the base, of another module, right in its field, as generate_wiki lays out a
+        # topic of one page.
+        round_module = "MathlibExt/Geometry/Round"
+        fixture.write(f"{round_module}.lean", module(["round"]))
+        round_id = fixture.add_page("Geometry/shapes/round.md", "# Round\n\nThe statement round.\n", "Ext.round",
+                                    subject="Geometry")
+        fixture.write("graph/roadmap/Geometry/shapes/README.md",
+                      "# Shapes\n\nShapes.\n\n- [Circle](circle.md)\n- [Round](round.md)\n")
+        taxonomy = json.loads(fixture.read("scripts/taxonomy.json"))
+        taxonomy["placements"][round_module] = {"to": "Geometry/shapes", "title": "Plane shapes"}
+        taxonomy["placements"] = dict(sorted(taxonomy["placements"].items()))
+        fixture.write("scripts/taxonomy.json", taxonomy_text(taxonomy))
+        fixture.base = fixture.commit("Plane shapes has one page, right in its field")
+        result = fixture.tool("place", write_plan(fixture, {"placements": {
+            SHAPES: {"to": "Geometry/shapes", "title": "Plane shapes"}}}))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("card_moves.py check: exit 0", result.stdout)
+        self.assertIn("autoform check: exit 0", result.stdout)
+        cards = fixture.cards_check()
+        self.assertEqual(cards.returncode, 0, cards.stdout + cards.stderr)
+        # The topic's page joined the folder made for the topic, listed first, and left its field's page; the plan's
+        # module's two pages are a folder of their own beside it, as generate_wiki shows a topic of two modules.
+        topic = "Geometry/shapes/plane-shapes"
+        roadmap = fixture.root / "graph/roadmap"
+        self.assertFalse((roadmap / "Geometry/shapes/round.md").exists())
+        self.assertEqual(fixture.read(f"graph/roadmap/{topic}/README.md"),
+                         "# Plane shapes\n\n- [Round](round.md)\n- [Basic](basic/README.md)\n")
+        self.assertEqual(sorted(path.name for path in (roadmap / topic / "basic").iterdir()),
+                         ["README.md", "shape-b1.md", "shape-b2.md"])
+        self.assertEqual(fixture.read("graph/roadmap/Geometry/shapes/README.md"),
+                         "# Shapes\n\nShapes.\n\n- [Circle](circle.md)\n- [Plane shapes](plane-shapes/README.md)\n")
+        rows = {row["subject"][0]["uri"].removeprefix("../roadmap/"): row for row in fixture.rows("Geometry")}
+        self.assertEqual(rows[f"{topic}/round.md"]["id"], round_id)
+        self.assertIn({"page": "Geometry/shapes/round", "to": f"{topic}/round", "article_id": round_id},
+                      fixture.fragment())
+
+    def test_a_topic_of_one_page_the_plan_gives_a_second_gets_a_folder(self) -> None:
+        fixture = place_fixture(self)
+        solo = "MathlibExt/Algebra/Solo"
+        fixture.write(f"{solo}.lean", module(["solo"]))
+        fixture.add_page("Algebra/groups/solo.md", "# Solo\n\nThe statement solo.\n", "Ext.solo")
+        fixture.write("graph/roadmap/Algebra/groups/README.md", PAGES["Algebra/groups/README.md"] + "- [Solo](solo.md)\n")
+        taxonomy = json.loads(fixture.read("scripts/taxonomy.json"))
+        taxonomy["placements"][solo] = {"to": "Algebra/groups", "title": "Lonely results"}
+        taxonomy["placements"] = dict(sorted(taxonomy["placements"].items()))
+        fixture.write("scripts/taxonomy.json", taxonomy_text(taxonomy))
+        fixture.base = fixture.commit("Lonely results has one page, right in its field")
+        plan = self.planned(fixture, {"placements": {LONELY: {"to": "Algebra/groups", "title": "Lonely results"}}})
+        # Two pages: the topic's folder, holding both, not a second page right in the field.
+        folder = "Algebra/groups/lonely-results"
+        self.assertEqual(plan.moves, [("Algebra/groups/solo.md", f"{folder}/solo.md"),
+                                      (f"{UNPLACED}/lonely.md", f"{folder}/lonely.md")])
+        self.assertEqual(plan.pages[f"{folder}/README.md"], "# Lonely results\n\n- [Solo](solo.md)\n- [Lonely](lonely.md)\n")
+        self.assertEqual(plan.pages["Algebra/groups/README.md"],
+                         PAGES["Algebra/groups/README.md"] + "- [Lonely results](lonely-results/README.md)\n")
+
     def test_a_dry_run_writes_nothing_and_a_folder_that_keeps_other_modules_stays(self) -> None:
         fixture = place_fixture(self)
         result = fixture.tool("place", write_plan(fixture, PLAN), "--dry-run")

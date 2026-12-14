@@ -85,6 +85,9 @@ made when it is new, titled TITLE:
 - a new topic of one folder is that folder, retitled; of one module's pages, a new folder of them with navigation
   `module`; of one page, that page right in the field, as generate_wiki lays out a topic of one page; a name taken in
   the folder a page or folder goes to gets a number, as the sync numbers a page's;
+- a page right in the field whose module the taxonomy places in a new topic, and the plan does not place (the one page
+  of a topic, as generate_wiki lays it out), joins the topic: the topic gets a folder, which lists such pages first,
+  each as its field listed it, and the field's page loses them;
 - a field or subfield of the taxonomy that a placement or a new subfield needs and that has no folder yet gets one,
   parent before child, its page as generate_wiki writes a field's (its title, the taxonomy's description, its list),
   with its row and a fresh article id;
@@ -1661,6 +1664,23 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
             single_moves.append((page, f"{group.path}/{name}"))
             group.children.append(listed(page, name, group.path))
 
+    # The pages right in each field the plan places in whose modules the taxonomy places in a topic of that field, and
+    # the plan does not place: a topic of one page has its page right in its field (generate_wiki.topic_node), so a
+    # topic the plan makes a folder for takes such a page into it.
+    loose: dict[tuple[str, str], list[tuple[str, str]]] = {}
+    field_rows: dict[str, tuple[int, dict]] = {}
+    for to in dict.fromkeys(spot["to"] for spot in placements.values()):
+        if under(to).is_dir():
+            direct = {f"{to}/{name}" for name in os.listdir(under(to))
+                      if name.endswith(".md") and name != "README.md" and not (under(to) / name).is_symlink()}
+            field_rows.update((page, row) for page, row in folder_rows(to).items() if page in direct)
+    for page, module in sorted(page_modules(field_rows).items()):
+        spot = wiki.placement(module, after["placements"])
+        topic = (page.rsplit("/", 1)[0], spot[1].get("title")) if spot and spot[1].get("to") else None
+        if "/".join(module) not in placements and topic in topic_of.values() and spot[1]["to"] == topic[0]:
+            loose.setdefault(topic, []).append((page, "/".join(module)))
+            rows[page] = field_rows[page]
+
     sizes: dict[str, tuple[int, str | None]] = {}
     for topic in dict.fromkeys(topic_of[module] for module in placements):
         if topic not in units:
@@ -1685,10 +1705,19 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
                 for (kind, _, module), entry in zip(found, entries))
             grown[folder] += len(entries)
             notes.append(f"topic {title!r}: joins {folder}/, with {len(found)} entries")
+            if topic in loose:
+                notes.append(f"topic {title!r}: {len(loose[topic])} of its pages are right in {to}, beside its folder, "
+                             "and stay there")
             continue
         if os.path.lexists(under(folder)) or os.path.lexists(under(folder + ".md")):
             raise Refused(f"{folder}: exists, and is no folder of topic {title!r} (it has no folder page)")
         names_in(to).add(PurePosixPath(folder).name)
+        if joining := [("page", [page], module)
+                       for page, module in sorted(loose.get(topic, []), key=lambda item: listed_at(item[0]))]:
+            # The topic's pages right in its field join the folder it gets, listed before what the plan brings.
+            found = joining + found
+            grown[to] -= len(joining)
+            notes.append(f"topic {title!r}: its {len(joining)} pages right in {to} join its folder")
         if len(found) > 1:
             group = Group(folder, title, None)
             group.children = [put_unit(unit, folder) for unit in found]
