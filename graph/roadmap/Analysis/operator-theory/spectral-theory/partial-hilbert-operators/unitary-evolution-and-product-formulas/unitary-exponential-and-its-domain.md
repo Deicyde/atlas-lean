@@ -18,7 +18,7 @@ $$
 
 - [Spectral integration against a projection-valued measure](../../spectral-integration-against-a-pvm.md)
 - [Dominated convergence theorem along a countably generated filter](../../../../../MeasureTheory/integration/dominated-convergence-theorem/dominated-convergence-theorem-along-a-countably-generated-filter.md)
-- [The complex exponential is holomorphic and equal to its own derivative](../../../../special-functions/elementary-transcendental-functions/real-and-complex-exponential-functions/complex-exponential-derivative.md)
+- [The complex exponential is holomorphic and equal to its own derivative](../../../../special-functions/elementary-transcendental-functions/exponential-and-logarithmic-functions/real-and-complex-exponential-functions/complex-exponential-derivative.md)
 
 ## Expansion
 
