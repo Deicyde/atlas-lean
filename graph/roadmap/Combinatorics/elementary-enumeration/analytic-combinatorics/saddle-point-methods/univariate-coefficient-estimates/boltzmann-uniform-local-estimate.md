@@ -8,19 +8,19 @@ where $k$ ranges over the nonnegative integers.
 
 ## Related statements
 
-- [Hayman coefficient asymptotic at finite radius](../../../../../Analysis/complex-analysis/entire-functions/hayman-admissibility/hayman-coefficient-asymptotic.md)
+- [Hayman coefficient asymptotic at finite radius](../../../../../Analysis/complex-analysis/entire-functions/growth-of-entire-functions/hayman-admissibility/hayman-coefficient-asymptotic.md)
 
 ## Depends on
 
-- [Hayman-admissible function (finite radius)](../../../../../Analysis/complex-analysis/entire-functions/hayman-admissibility/is-hayman-admissible.md)
+- [Hayman-admissible function (finite radius)](../../../../../Analysis/complex-analysis/entire-functions/growth-of-entire-functions/hayman-admissibility/is-hayman-admissible.md)
 - [Hayman admissibility for entire functions](entire-hayman-admissibility.md)
-- [Tilted coefficient measure](../../../../../Analysis/complex-analysis/entire-functions/wiman-valiron-theory/wiman-tilted-measure.md)
-- [Hayman auxiliary function $A$](../../../../../Analysis/complex-analysis/entire-functions/hayman-admissibility/hayman-auxiliary-a.md)
-- [Hayman auxiliary function $B$](../../../../../Analysis/complex-analysis/entire-functions/hayman-admissibility/hayman-auxiliary-b.md)
+- [Tilted coefficient measure](../../../../../Analysis/complex-analysis/entire-functions/growth-of-entire-functions/wiman-valiron-theory/wiman-tilted-measure.md)
+- [Hayman auxiliary function $A$](../../../../../Analysis/complex-analysis/entire-functions/growth-of-entire-functions/hayman-admissibility/hayman-auxiliary-a.md)
+- [Hayman auxiliary function $B$](../../../../../Analysis/complex-analysis/entire-functions/growth-of-entire-functions/hayman-admissibility/hayman-auxiliary-b.md)
 
 ## Proof depends on
 
-- [A function holomorphic on a closed disc is the sum of its Cauchy power series](../../../../../Analysis/complex-analysis/cauchy-theory/cauchy-integral-theorem-and-formula/differentiable-on-has-f-power-series-on-ball.md)
+- [A function holomorphic on a closed disc is the sum of its Cauchy power series](../../../../../Analysis/complex-analysis/cauchy-theory/complex-integration-and-cauchy-s-theorem/cauchy-integral-theorem-and-formula/differentiable-on-has-f-power-series-on-ball.md)
 - [Interior-radius masses and PGF of the coefficient tilt](boltzmann-size-law.md)
 - [Fourier transform of a Gaussian on a real inner product space](../../../../../Analysis/harmonic-analysis/time-frequency-representations/gaussian-fourier-transform.md)
 

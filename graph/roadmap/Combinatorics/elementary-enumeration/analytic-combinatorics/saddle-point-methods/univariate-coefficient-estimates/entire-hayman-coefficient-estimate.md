@@ -6,17 +6,17 @@ $$[z^n]G(z)\sim\frac{G(r_n)}{r_n^n\sqrt{2\pi b(r_n)}}\qquad(n\to\infty).$$
 
 ## Related statements
 
-- [Hayman coefficient asymptotic at finite radius](../../../../../Analysis/complex-analysis/entire-functions/hayman-admissibility/hayman-coefficient-asymptotic.md)
+- [Hayman coefficient asymptotic at finite radius](../../../../../Analysis/complex-analysis/entire-functions/growth-of-entire-functions/hayman-admissibility/hayman-coefficient-asymptotic.md)
 
 ## Depends on
 
 - [Hayman admissibility for entire functions](entire-hayman-admissibility.md)
-- [Hayman auxiliary function $A$](../../../../../Analysis/complex-analysis/entire-functions/hayman-admissibility/hayman-auxiliary-a.md)
-- [Hayman auxiliary function $B$](../../../../../Analysis/complex-analysis/entire-functions/hayman-admissibility/hayman-auxiliary-b.md)
+- [Hayman auxiliary function $A$](../../../../../Analysis/complex-analysis/entire-functions/growth-of-entire-functions/hayman-admissibility/hayman-auxiliary-a.md)
+- [Hayman auxiliary function $B$](../../../../../Analysis/complex-analysis/entire-functions/growth-of-entire-functions/hayman-admissibility/hayman-auxiliary-b.md)
 
 ## Proof depends on
 
-- [A function holomorphic on a closed disc is the sum of its Cauchy power series](../../../../../Analysis/complex-analysis/cauchy-theory/cauchy-integral-theorem-and-formula/differentiable-on-has-f-power-series-on-ball.md)
+- [A function holomorphic on a closed disc is the sum of its Cauchy power series](../../../../../Analysis/complex-analysis/cauchy-theory/complex-integration-and-cauchy-s-theorem/cauchy-integral-theorem-and-formula/differentiable-on-has-f-power-series-on-ball.md)
 - [Gaussian integral](../../../../../Analysis/real-functions/integration/elementary-derivatives-and-integrals/integrable-and-integral-gaussian.md)
 
 ## Sources
