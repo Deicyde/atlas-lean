@@ -89,7 +89,11 @@ made when it is new, titled TITLE:
   parent before child, its page as generate_wiki writes a field's (its title, the taxonomy's description, its list),
   with its row and a fresh article id;
 - each folder page that loses entries loses their items, a moved folder's edited where it lands, and each that gains
-  topics lists them after its own list's last item, a moved folder under its own page's title; a new field or subfield
+  topics lists them after its own list's last item, a moved folder under its own page's title; where that list runs
+  over sections, each instead starts a section of its own, as sync_wiki.add_to_listing starts one for a page with no
+  neighbour there: at the level of the shallowest of them, after all that the last section of that level holds,
+  headed by its module's title (a folder that moves whole by its own title, a new topic on its field's page by the
+  topic's), the entries of one title under one heading; a new field or subfield
   is listed where the generator orders it, after the last folder its parent's page lists that the taxonomy puts before
   it, else before the first it puts after it, else first on a field's page (before its topics) and last on a
   subject's; each new folder's page lists what it holds; a subject's not-yet-classified folder the plan empties is
@@ -518,14 +522,16 @@ def group_page(group: Group) -> str:
 
 
 def edited_body(folder: Folder, body: str, groups: list[Group], parts: bool, gone: frozenset[str] = frozenset(),
-                added: list[str] | tuple = (), beside: list[tuple[str, str, str]] | tuple = ()) -> str:
+                added: list[tuple[str, str | None]] | tuple = (),
+                beside: list[tuple[str, str, str]] | tuple = ()) -> str:
     """The folder page's *body*, as written or as `autoform move` left it, with the moved entries' items taken off
     its own list and the new folders listed: for parts, the whole own list replaced by the part sections; else each
     new folder's item in place of the first item of an entry it receives, or at the end of the own list when the page
     lists none of them. The items linking an entry of *gone* (`x.md`, `x/README.md`) are taken off with nothing in
-    their place, the lines *added* follow the own list's last item, after the new folders listed there, and each line of
-    *beside*, (line, "before" or "after", href), goes before or after the item linking href.
-    `autoform move` rewrites links in place, so the items are found on the lines the page had."""
+    their place; each line of *added*, (line, title), follows the own list's last item, after the new folders listed
+    there, unless that list runs over sections and the line has a title, when it starts a section of its own
+    (with_sections); and each line of *beside*, (line, "before" or "after", href), goes before or after the item linking
+    href. `autoform move` rewrites links in place, so the items are found on the lines the page had."""
     lines = body.rstrip("\n").split("\n")
     tail = body[len(body.rstrip("\n")):]
     if len(lines) != len(folder.body.rstrip("\n").split("\n")):
@@ -565,7 +571,6 @@ def edited_body(folder: Folder, body: str, groups: list[Group], parts: bool, gon
     for number, href, _ in items:
         if href in gone:
             out[number] = None
-    appended += added
     around: dict[tuple[str, int], list[str]] = {}
     for line, how, anchor in beside:
         number = next(number for number, href, _ in items if href == anchor)
@@ -579,14 +584,41 @@ def edited_body(folder: Folder, body: str, groups: list[Group], parts: bool, gon
         elif kept and not kept[-1].strip() and (number + 1 >= len(out) or not (out[number + 1] or "x").strip()):
             # A blank line on either side of a removed item, or before one that ended the page, would be left over.
             kept.pop()
+    # Whether the own list runs over sections, read with the items off: a section they empty holds none of that list,
+    # so dropping its heading below changes nothing.
+    sectioned = any(title for _, title in added) and len(set(sync.own_list(kept).values())) > 1
+    sections: dict[str, list[str]] = {}
+    for line, title in added:
+        if sectioned and title:
+            sections.setdefault(title, []).append(line)
+        else:
+            appended.append(line)
     if appended:
         own = [number for number, row in enumerate(kept) if sync.own_page(row)]
         at = own[-1] + 1 if own else len(kept)
         kept[at:at] = appended if own else ([""] if kept and kept[-1].strip() else []) + appended
     kept = without_emptied_headings(lines, kept)
+    if sections:
+        kept = with_sections(kept, sections)
     while kept and not kept[-1].strip():
         kept.pop()
     return "\n".join(kept) + (tail or "\n")
+
+
+def with_sections(rows: list[str], sections: dict[str, list[str]]) -> list[str]:
+    """*rows*, a folder page's lines, whose own list (sync_wiki.own_list) runs over sections, with a section of its own
+    for each title of *sections* and its lines, as sync_wiki.add_to_listing starts one for a page that has no
+    neighbour there: its heading at the level of the shallowest heading of that list, after all that the last section
+    of that level holds, the sections within it included; a blank line before each heading and one between it and its
+    lines."""
+    own = sync.own_list(rows)
+    marker = min((re.match(" *(#+)", rows[heading]).group(1) for heading in set(own.values()) if heading >= 0), key=len)
+    at = next((number for number in range(max(own) + 1, len(rows)) if sync.HEADING.match(rows[number])
+               and len(re.match(" *(#+)", rows[number]).group(1)) <= len(marker)), len(rows))
+    while at and not rows[at - 1].strip():
+        at -= 1
+    block = [row for title, lines in sections.items() for row in ("", f"{marker} {title}", "", *lines)]
+    return rows[:at] + block + [""] * bool(at < len(rows) and rows[at].strip()) + rows[at:]
 
 
 def section_text(rows: list[str], at: int) -> bool:
@@ -1303,8 +1335,9 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
             folders[path] = read_folder(path, taxonomy)
         return folders[path]
 
-    # Each existing folder page the run edits, by where the plan reads it: the entries it loses, the lines it gains, a
-    # new title, and where it is once the moves are made.
+    # Each existing folder page the run edits, by where the plan reads it: the entries it loses, the lines it gains,
+    # each with the title of the section it starts where the page's own list runs over sections (edited_body), a new
+    # title, and where it is once the moves are made.
     edits: dict[str, dict] = {}
 
     def edit(folder: str) -> dict:
@@ -1356,7 +1389,7 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
         elif hrefs and not spec["subject"]:
             spec["beside"].append((line, "before", hrefs[0]))
         else:
-            spec["added"].append(line)
+            spec["added"].append((line, None))
         if not spec["subject"]:
             grown[folder] += 1
 
@@ -1645,7 +1678,11 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
             folder_of(folder)
             entries = [put_unit(unit, folder) for unit in found]
             groups += [entry for entry in entries if isinstance(entry, Group)]
-            edit(folder)["added"].extend(item_line(entry, folder) for entry in entries)
+            # The title of the section each starts where the page's own list runs over sections: its module's title,
+            # which a module's folder has, or a folder's own when it moves whole.
+            edit(folder)["added"].extend(
+                (item_line(entry, folder), module_title(tuple(module.split("/"))) if kind == "page" else entry.title)
+                for (kind, _, module), entry in zip(found, entries))
             grown[folder] += len(entries)
             notes.append(f"topic {title!r}: joins {folder}/, with {len(found)} entries")
             continue
@@ -1680,7 +1717,7 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
         elif parent:
             parent.children.append(shown)
         if not parent:
-            edit(to)["added"].append(item_line(shown, to))
+            edit(to)["added"].append((item_line(shown, to), title))
             grown[to] += 1
 
     # A folder the plan empties (a not-yet-classified folder, or a topic folder replace empties) goes, with its row,

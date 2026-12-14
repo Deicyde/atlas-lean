@@ -3299,6 +3299,24 @@ class Place(unittest.TestCase):
                                       (f"{UNPLACED}/basic/shape-b1.md", "Geometry/shapes/plane-shapes/shape-b1.md")])
         self.assertEqual([child.name for child in plan.groups[0].children], ["shape-b2.md", "shape-b1.md"])
 
+    def test_entries_joining_a_list_that_runs_over_sections_start_sections_of_their_own(self) -> None:
+        fixture = place_fixture(self)
+        # topic-a lists its pages under two sections, as a module folder page made from a module docstring does; the
+        # modules that join it have docstring headings.
+        fixture.write("graph/roadmap/Algebra/polynomials/topic-a/README.md",
+                      "# Topic A\n\n## Ring maps\n\n- [Poly a1](poly-a1.md)\n\n## Roots\n\n- [Poly a2](poly-a2.md)\n")
+        fixture.write(f"{LONELY}.lean", module(["lonely"], "Isolated statements"))
+        fixture.write(f"{MIXED}.lean", module(["mix_a1", "mix_a2", "mix_a3"], "Mixed results"))
+        fixture.base = fixture.commit("topic-a lists its pages in two sections")
+        topic = {"to": "Algebra/polynomials", "title": "Topic A"}
+        plan = self.planned(fixture, {"placements": {LONELY: topic, MIXED: topic}})
+        # Neither lands in the last section, Roots: each starts a section of its own after it, titled with its module's
+        # title, one module's page listed as its folder listed it, the other's pages by the folder they move into.
+        self.assertEqual(plan.pages["Algebra/polynomials/topic-a/README.md"],
+                         "# Topic A\n\n## Ring maps\n\n- [Poly a1](poly-a1.md)\n\n## Roots\n\n- [Poly a2](poly-a2.md)\n"
+                         "\n## Isolated statements\n\n- [Lonely](lonely.md)\n\n"
+                         "## Mixed results\n\n- [Mixed results](mixed-results/README.md)\n")
+
     def test_a_dry_run_writes_nothing_and_a_folder_that_keeps_other_modules_stays(self) -> None:
         fixture = place_fixture(self)
         result = fixture.tool("place", write_plan(fixture, PLAN), "--dry-run")
