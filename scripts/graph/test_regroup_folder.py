@@ -3287,6 +3287,18 @@ class Place(unittest.TestCase):
                "article_id": ids[f"{topic}/basic/{name}.md"]} for name in ("mix-a1", "mix-a2", "mix-a3")),
         ])
 
+    def test_pages_that_leave_one_by_one_keep_their_folder_s_order(self) -> None:
+        fixture = place_fixture(self)
+        # basic/ lists Shape b2 before Shape b1: the module's pages keep that order where they land, not their names'.
+        fixture.write(f"graph/roadmap/{UNPLACED}/basic/README.md",
+                      "# Basic\n\n- [Mix a1](mix-a1.md)\n- [Shape b2](shape-b2.md)\n- [Mix a2](mix-a2.md)\n"
+                      "- [Shape b1](shape-b1.md)\n- [Mix a3](mix-a3.md)\n")
+        fixture.base = fixture.commit("basic/ lists the shapes in another order")
+        plan = self.planned(fixture, {"placements": {SHAPES: {"to": "Geometry/shapes", "title": "Plane shapes"}}})
+        self.assertEqual(plan.moves, [(f"{UNPLACED}/basic/shape-b2.md", "Geometry/shapes/plane-shapes/shape-b2.md"),
+                                      (f"{UNPLACED}/basic/shape-b1.md", "Geometry/shapes/plane-shapes/shape-b1.md")])
+        self.assertEqual([child.name for child in plan.groups[0].children], ["shape-b2.md", "shape-b1.md"])
+
     def test_a_dry_run_writes_nothing_and_a_folder_that_keeps_other_modules_stays(self) -> None:
         fixture = place_fixture(self)
         result = fixture.tool("place", write_plan(fixture, PLAN), "--dry-run")

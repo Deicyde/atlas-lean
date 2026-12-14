@@ -1549,7 +1549,14 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
         alone.update(out)
     alone.update((page, module) for page, module in modules.items() if holder_of[page] is None)
     by_module: dict[tuple[str, str], dict[str, list[str]]] = {}
-    for page, module in sorted(alone.items()):
+
+    def listed_at(page: str) -> tuple[str, int, str]:
+        """Where *page*'s folder lists it: pages that leave one by one keep their folder's reading order."""
+        holder, name = page.rsplit("/", 1)
+        listed = [href for _, href, _ in folder_of(holder).items]
+        return holder, listed.index(name) if name in listed else len(listed), name
+
+    for page, module in sorted(alone.items(), key=lambda item: listed_at(item[0])):
         by_module.setdefault(topic_of[module], {}).setdefault(module, []).append(page)
     for topic, members in by_module.items():
         for module, pages in members.items():
