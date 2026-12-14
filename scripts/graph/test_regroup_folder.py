@@ -628,6 +628,46 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(fixture.read("graph/roadmap/Algebra/groups/finite-groups/sylow-theory/README.md"),
                          "# Sylow theory\n\nSylow subgroups.\n\n- [p-subgroups](p-subgroups/README.md)\n")
 
+    def test_a_nest_takes_whole_a_part_its_folder_page_lists_as_an_item(self) -> None:
+        # A field whose page lists a part among its own items: a nest that takes the part moves it whole, and any
+        # other nest of the field is refused, the field being split into parts.
+        fixture = Fixture(self)
+        field = "graph/roadmap/Algebra/polynomials"
+        fixture.write(f"{field}/README.md", fixture.read(f"{field}/README.md") + "- [Part 1](part-01/README.md)\n")
+        fixture.add_page("Algebra/polynomials/part-01/README.md", "# Part 1\n\n- [Extra](extra.md)\n")
+        fixture.add_page("Algebra/polynomials/part-01/extra.md", "# Extra\n\nThe statement extra.\n")
+        rows = fixture.rows()
+        for row in rows:
+            if row["subject"][0]["uri"].endswith("part-01/README.md"):
+                row["extensions"] = {"org.autoform": {"navigation": "transparent"}}
+        fixture.write("graph/links/Algebra.jsonl", "".join(json.dumps(row) + "\n" for row in rows))
+        fixture.base = fixture.commit("a part listed as an item")
+        refused = fixture.tool("nest", "Algebra/polynomials", "single.md", "--title", "Alone")
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("split into parts already (part-01)", refused.stdout + refused.stderr)
+        self.assertEqual(fixture.status(), "")
+        result = fixture.tool("nest", "Algebra/polynomials", "part-01/", "single.md", "--title", "Several variables",
+                              "--description", "Polynomials in several variables.")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("card_moves.py check: exit 0", result.stdout)
+        self.assertIn("autoform check: exit 0", result.stdout)
+        cards = fixture.cards_check()
+        self.assertEqual(cards.returncode, 0, cards.stdout + cards.stderr)
+        self.assertTrue((fixture.root / field / "several-variables/part-01/extra.md").is_file())
+        self.assertFalse((fixture.root / field / "part-01").exists())
+        self.assertEqual(fixture.read(f"{field}/README.md"),
+                         "# Polynomials\n\nPolynomials.\n\n- [Topic A](topic-a/README.md)\n"
+                         "- [Several variables](several-variables/README.md)\n- [Topic B](topic-b/README.md)\n"
+                         "- [Planned topic](planned-topic/README.md)\n")
+        self.assertEqual(fixture.read(f"{field}/several-variables/README.md"),
+                         "# Several variables\n\nPolynomials in several variables.\n\n- [Single](single.md)\n"
+                         "- [Part 1](part-01/README.md)\n")
+        rows = {row["subject"][0]["uri"]: row for row in fixture.rows()}
+        self.assertEqual(rows["../roadmap/Algebra/polynomials/several-variables/part-01/README.md"]["extensions"],
+                         {"org.autoform": {"navigation": "transparent"}})
+        # The page, the part and the page in it: a row each.
+        self.assertEqual(len(fixture.fragment()), 3)
+
     def test_dry_run_writes_nothing(self) -> None:
         fixture = Fixture(self)
         result = fixture.tool("parts", "Algebra/groups/big-topic", "--dry-run")

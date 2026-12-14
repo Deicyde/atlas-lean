@@ -51,7 +51,8 @@ The primitive moves entries of FOLDER into a new folder G inside it (docs/graph/
 The modes choose the entries and G:
 
 - nest: the ENTRY list, into a folder named --name (default: the slug of --title), with no navigation flag unless
-  --navigation gives one.
+  --navigation gives one. An ENTRY may be a part of FOLDER (`part-NN/`) that FOLDER's page lists as one of its own
+  items, not as a part section: it moves whole, as any folder does, and keeps its navigation.
 - parts: every entry of FOLDER, split as generate_wiki.chunk lays out a folder of more than MAX_CHILDREN (20) entries:
   parts `part-NN/` of 20 in FOLDER's order, nested when there would be more than 20 of them, each with navigation
   `transparent`, titled "Part N of M" or, for a folder whose row has navigation `module` (as generate_wiki chunks a
@@ -174,7 +175,8 @@ is made. After the moves, the pages and rows are read again with Autoform's read
 by its old path, written after the moves read it, undoes the apply. Read-back cards are not read then: `autoform move`
 never rewrites them, and warns that they keep their bytes, which the run reports.
 
-Refusals write nothing: a FOLDER split into parts already, or that is a card, a subject or the roadmap's root, or
+Refusals write nothing: a FOLDER split into parts already (but for the parts a nest takes, as above), or that is a
+card, a subject or the roadmap's root, or
 whose folder page is not simple (sync_wiki.simple_page); an entry that does not exist, a page or folder without an
 article id, or G or a new address that exists or that the move ledger records as left (sync_wiki.retired_addresses);
 for nest, a FOLDER that is the not-yet-classified field, where the taxonomy has no level for G, and at a field or
@@ -418,7 +420,9 @@ class Edit:
     body: Callable[[str], str]
 
 
-def read_folder(folder: str, taxonomy: dict) -> Folder:
+def read_folder(folder: str, taxonomy: dict, taking: frozenset[str] = frozenset()) -> Folder:
+    """The folder as the regroup reads it. *taking*: the entries a nest takes, among which a part the page lists as one
+    of its own items moves whole, so that it does not count as a split of the folder."""
     readme = under(folder) / "README.md"
     if not folder or folder == ".":
         raise Refused("the roadmap's root is no folder to regroup")
@@ -442,8 +446,13 @@ def read_folder(folder: str, taxonomy: dict) -> Folder:
         elif path.is_file() and name.endswith(".md"):
             entries[name] = False
     if parts := sorted(name for name in entries if sync.PART.fullmatch(name)):
-        raise Refused(f"{folder}: split into parts already ({', '.join(parts)}); regroup the entries of its parts, "
-                      "or flatten it first")
+        lines = body.split("\n")
+        listed = {match.group(2).removeprefix("./").split("/", 1)[0]
+                  for match in (sync.simple_item(lines[number], code=True) for number in sync.own_list(lines))
+                  if match and sync.destination(match.group(2)) == "child"}
+        if parts := [name for name in parts if name not in taking or name not in listed]:
+            raise Refused(f"{folder}: split into parts already ({', '.join(parts)}); regroup the entries of its parts, "
+                          "or flatten it first")
     if not sync.simple_page(body.rstrip("\n"), code=True):
         raise Refused(f"{folder}/README.md: not a simple folder page (sync_wiki.simple_page); edit its list by hand")
     lines = body.split("\n")
@@ -741,7 +750,9 @@ def plan(mode: str, folder_path: str, options: argparse.Namespace) -> Plan:
     if problem := shared_files_problem():
         raise Refused(problem)
     taxonomy = wiki.load_taxonomy()
-    folder = read_folder(folder_path, taxonomy)
+    taking = (frozenset(given.rstrip("/").removesuffix("/README.md") for given in options.entries) if mode == "nest"
+              else frozenset())
+    folder = read_folder(folder_path, taxonomy, taking)
     kind = level(folder_path, taxonomy)
     notes: list[str] = []
     taxonomy_text = taxonomy_base = None
