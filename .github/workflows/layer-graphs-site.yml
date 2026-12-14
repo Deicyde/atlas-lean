@@ -2,18 +2,64 @@ name: Layer graphs site
 on:
   push:
     branches: [site/layer-graphs]
+  workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
-  probe:
+  site:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      # A draft release, the second place the packed site can come from, is visible only to a token that can write.
+      contents: write
+    env:
+      # The trough run that built and packed this site (the map with arrows at every level, on atlas-lean main
+      # 7d8646a9 with the 12-06 Lean facts), and its artifact.
+      TROUGH_RUN: "49211005696"
+      ARTIFACT: layer-graphs-pages
     steps:
-      - name: Check that this fork runs Actions, and whether its token can read trough's artifacts
+      - name: Download the packed site
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -u
-          echo "run ${{ github.run_id }} on ${{ github.repository }} at ${{ github.sha }}"
-          gh api repos/Deicyde/trough/actions/artifacts/16693879252 --jq '"\(.name) \(.size_in_bytes) expired=\(.expired)"' || echo "metadata: refused"
-          if gh api repos/Deicyde/trough/actions/artifacts/16693879252/zip > a.zip; then ls -l a.zip; unzip -l a.zip | tail -3; else echo "download: refused"; fi
+          set -uo pipefail
+          zip="$RUNNER_TEMP/site-pages.zip"
+          id="$(gh api "repos/Deicyde/trough/actions/runs/$TROUGH_RUN/artifacts" --jq ".artifacts[] | select(.name == \"$ARTIFACT\") | .id" 2>&1)"
+          echo "trough artifact: $id"
+          if [[ "$id" =~ ^[0-9]+$ ]] && gh api "repos/Deicyde/trough/actions/artifacts/$id/zip" > "$zip"; then
+            echo "Downloaded from trough run $TROUGH_RUN."
+          else
+            echo "This token cannot read trough's artifact; reading this fork's draft release instead."
+            asset="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=50" --jq '[.[] | select(.name == "layer-graphs-site") | .assets[] | select(.name == "site-pages.zip") | .id][0] // empty')"
+            test -n "$asset" || { echo "::error::no draft release asset either"; exit 1; }
+            gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset" -H 'Accept: application/octet-stream' > "$zip" || exit 1
+          fi
+          set -e
+          mkdir site-pages
+          unzip -q "$zip" -d site-pages
+          echo "files: $(find site-pages -type f | wc -l)"
+          du -sh site-pages
+          test -f site-pages/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site-pages
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
