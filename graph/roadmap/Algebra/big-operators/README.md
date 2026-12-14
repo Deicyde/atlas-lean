@@ -11,3 +11,5 @@ Sums and products over finite sets, multisets, lists and finitely supported fami
 - [Sums and products over finite sets](sums-and-products-over-finite-sets/README.md)
 - [Finite sums and products in rings](finite-sums-and-products-in-rings/README.md)
 - [Inequalities for finite sums and products in ordered groups](inequalities-for-finite-sums-and-products-in-ord/README.md)
+- [Sums and products over finite intervals](sums-and-products-over-finite-intervals/README.md)
+- [Cauchy–Schwarz inequality for finite sums](cauchy-schwarz-inequality-for-finite-sums/README.md)
