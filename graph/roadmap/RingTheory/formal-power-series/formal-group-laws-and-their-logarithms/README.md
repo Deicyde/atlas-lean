@@ -1,4 +1,4 @@
-# Mv Formal Group Rescaled Log
+# Formal group laws and their logarithms
 
 - [Rescaled formal group law](rescale.md)
 - [Integral logarithm of a rescaled formal group law](exists-rescaled-log-of-is-adic-complete.md)

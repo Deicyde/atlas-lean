@@ -9,3 +9,4 @@ Rings of invariants of finite groups acting on commutative rings: finiteness of 
 - [Laplacian algebras of polynomials](laplacian-algebras-of-polynomials/README.md)
 - [Poincaré series of modular invariant rings](poincar-series-of-modular-invariant-rings/README.md)
 - [Finiteness over a subring containing the invariants](module-finite-and-finite-type-of-finite.md)
+- [Galois groups of ring extensions](galois-groups-of-ring-extensions/README.md)

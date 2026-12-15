@@ -2,7 +2,6 @@
 
 Étale and formally unramified algebras and their maps, standard étale lifts, étale neighbourhoods and the largest étale subalgebra, quasi-finiteness, Frobenius pushouts and Galois descent.
 
-- [Adjoining an n-th root of a unit is finite étale when n is invertible](etale-and-finite-x-pow-sub-c-of-is-unit.md)
 - [Étale algebra maps from Galois-equivariant maps of geometric points](exists-unique-alg-hom-forall-comp-eq-of.md)
 - [Frobenius pushout square for an étale map](is-pushout-frobenius.md)
 - [Quotients by finite locally free equivalence relations](is-pushout-eq-locus-of-finite-locally-fr.md)
@@ -14,3 +13,5 @@
 - [Nontrivial finite flat formally unramified ℤ-algebras have an integer point](nonempty-ring-hom-int.md)
 - [Formal unramifiedness from the special fibre](of-residue-field-base-change-of-finite.md)
 - [Galois descent for algebras over rings](bijective-tensor-product-lift-of-forall.md)
+- [Adjoining an n-th root of a unit](adjoining-an-n-th-root-of-a-unit/README.md)
+- [Étale fibres of unramified extensions](tale-fibres-of-unramified-extensions/README.md)
