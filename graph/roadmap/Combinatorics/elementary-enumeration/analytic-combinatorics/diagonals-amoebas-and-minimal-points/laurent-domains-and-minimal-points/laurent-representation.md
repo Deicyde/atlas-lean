@@ -11,12 +11,12 @@ First prove the iterated Cauchy formula on a product of annuli whose closure lie
 - [Log-modulus fibres](log-modulus-fibre.md)
 - [Domain of absolute convergence of a Laurent series](laurent-convergence-domain.md)
 - [Convex set](../../../../../Geometry/convex-geometry/convex-set.md)
-- [Normal convergence of a series of functions on a set](../../../../../Analysis/sequences-and-series/convergence/normal-convergence-of-series-of-functions/converges-normally-on.md)
+- [Normal convergence of a series of functions on a set](../../../../../Analysis/sequences-and-series/convergence/sequences-and-series-of-functions/normal-convergence-of-series-of-functions/converges-normally-on.md)
 
 ## Proof depends on
 
 - [Laurent coefficients from a log-modulus fibre](laurent-coefficients-on-a-fibre.md)
-- [Laurent expansion on an annulus](../../../../../Analysis/complex-analysis/cauchy-theory/laurent-expansion.md)
+- [Laurent expansion on an annulus](../../../../../Analysis/complex-analysis/cauchy-theory/zeros-isolated-singularities-and-laurent-series/laurent-expansion.md)
 - [Logarithmic convexity of Laurent convergence](log-convex-laurent-convergence.md)
 
 ## Sources

@@ -8,7 +8,7 @@ Here $m$ is a multi-index and $A^{-s-n}=A^{-s}A^{-n}$. Keeping only $|m|-\alpha 
 
 ## Proof depends on
 
-- [Normal convergence implies pointwise absolute convergence](../../../../../Analysis/sequences-and-series/convergence/normal-convergence-of-series-of-functions/summable-norm.md)
+- [Normal convergence implies pointwise absolute convergence](../../../../../Analysis/sequences-and-series/convergence/sequences-and-series-of-functions/normal-convergence-of-series-of-functions/summable-norm.md)
 
 ## Expansion
 
