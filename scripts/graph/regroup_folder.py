@@ -76,13 +76,14 @@ taxonomy writes one (a "folder" key naming the existing folder of its topic). It
 (with_subfield), and the placements, changing in place those of modules the taxonomy places already and adding the
 others where graph_batch.edit_placements adds a batch's. It moves each module's pages, found by the declarations their
 rows credit (page_modules), into the folder of its topic, `FIELD/<slug of TITLE>` or the folder its placements name,
-made when it is new, titled TITLE:
+made when it is new, titled TITLE; a part of not-yet-classified (`part-NN/`, as generate_wiki.chunk splits a folder)
+holds its folders and pages as not-yet-classified itself does:
 - a not-yet-classified folder whose pages all come from the plan's modules, or credit none, moves whole, with the module
   holding most of its pages, once the pages of its modules placed in other topics have left it one by one; a folder
   that also holds pages of other modules stays, and the plan's pages leave it one by one;
 - the pages of a module that leave one by one go into a new folder of their own in the topic, titled and named as
   by-module names a module's folder, with navigation `module`, or alone for one page; a page right in
-  not-yet-classified leaves as such a page;
+  not-yet-classified, or right in a part, leaves as such a page;
 - a new topic of one folder is that folder, retitled; of one module's pages, a new folder of them with navigation
   `module`; of one page, that page right in the field, as generate_wiki lays out a topic of one page; a name taken in
   the folder a page or folder goes to gets a number, as the sync numbers a page's;
@@ -100,9 +101,13 @@ made when it is new, titled TITLE:
   topic's), the entries of one title under one heading; a new field or subfield
   is listed where the generator orders it, after the last folder its parent's page lists that the taxonomy puts before
   it, else before the first it puts after it, else first on a field's page (before its topics) and last on a
-  subject's; each new folder's page lists what it holds; a subject's not-yet-classified folder the plan empties is
-  removed, its folder page and its row, and its item leaves the subject's page (subject_folder), with a heading left
-  with nothing under it (`## Unclassified`), as sync_wiki.without_empty_headings drops one;
+  subject's; each new folder's page lists what it holds; a part's page loses the items of what leaves the part, and
+  so does its section on not-yet-classified's page, the copy of its list under the heading that links it
+  (sync_wiki.with_part_lists); a part the plan empties is removed, its folder page and its row, and its section leaves
+  not-yet-classified's page, heading and items, the other parts keeping their titles; a subject's not-yet-classified
+  folder the plan empties of its entries and its parts is removed, its folder page and its row, and its item leaves
+  the subject's page (subject_folder), with a heading left with nothing under it (`## Unclassified`), as
+  sync_wiki.without_empty_headings drops one;
 - each moved page's and folder page's row goes to the links file of the subject it moved to, where sync_wiki.inserted
   puts a row (`autoform move` leaves it where it was); the ledger rows, a fragment as nest writes, one per page and
   folder moved, a folder's without the pages that left it first.
@@ -111,8 +116,10 @@ whose folder another topic of the field has or would take (generate_wiki.topic_f
 module the taxonomy would leave unplaced that belongs with one the plan places (sibling_modules: a proof, helper or
 statement module, beside it in any library, or below it) and keeps pages in not-yet-classified, naming each with the
 placement to add, unless "unplaced" lists it; a module with a page outside not-yet-classified, which its placement would
-place too, naming those pages; a page in a part of not-yet-classified, or a folder that would give another topic pages
-from its subfolders, which it does not split; a new subfield the taxonomy has, or named as a topic's folder there; and a
+place too, naming those pages; a page in a part of a part of not-yet-classified, or a folder that would give another
+topic pages from its subfolders, which it does not split; a part the plan empties whose section on not-yet-classified's
+page holds more than the part's items, which would keep the heading that links the removed part; a new subfield the
+taxonomy has, or named as a topic's folder there; and a
 plan that would leave a folder it adds entries to above 24 entries, or above 120 for a folder whose navigation is
 `module`, naming each.
 
@@ -175,8 +182,8 @@ is made. After the moves, the pages and rows are read again with Autoform's read
 by its old path, written after the moves read it, undoes the apply. Read-back cards are not read then: `autoform move`
 never rewrites them, and warns that they keep their bytes, which the run reports.
 
-Refusals write nothing: a FOLDER split into parts already (but for the parts a nest takes, as above), or that is a
-card, a subject or the roadmap's root, or
+Refusals write nothing: a FOLDER split into parts already (but for the parts a nest takes, and for place the parts of
+not-yet-classified, as above), or that is a card, a subject or the roadmap's root, or
 whose folder page is not simple (sync_wiki.simple_page); an entry that does not exist, a page or folder without an
 article id, or G or a new address that exists or that the move ledger records as left (sync_wiki.retired_addresses);
 for nest, a FOLDER that is the not-yet-classified field, where the taxonomy has no level for G, and at a field or
@@ -420,9 +427,12 @@ class Edit:
     body: Callable[[str], str]
 
 
-def read_folder(folder: str, taxonomy: dict, taking: frozenset[str] = frozenset()) -> Folder:
+def read_folder(folder: str, taxonomy: dict, taking: frozenset[str] = frozenset(), parted: bool = False) -> Folder:
     """The folder as the regroup reads it. *taking*: the entries a nest takes, among which a part the page lists as one
-    of its own items moves whole, so that it does not count as a split of the folder."""
+    of its own items moves whole, so that it does not count as a split of the folder. *parted*: place's reading, for
+    which a subject's not-yet-classified folder split into parts is no split: each of its parts, and each folder in
+    one, is read as any folder, a part of a part excepted, and the folder's items take in the copy of each part's list
+    on its page, the items under the heading that links the part (sync_wiki.PART_HEADING) that link into it."""
     readme = under(folder) / "README.md"
     if not folder or folder == ".":
         raise Refused("the roadmap's root is no folder to regroup")
@@ -430,8 +440,13 @@ def read_folder(folder: str, taxonomy: dict, taking: frozenset[str] = frozenset(
         raise Refused(f"{folder}: no folder page (README.md) there")
     if level(folder, taxonomy) == "subject":
         raise Refused(f"{folder}: a subject holds only its fields; the taxonomy, not this script, regroups them")
-    if any(sync.PART.fullmatch(name) for name in folder.split("/")):
+    names = folder.split("/")
+    if (parted and len(names) > 2 and sync.PART.fullmatch(names[2])
+            and level("/".join(names[:2]), taxonomy) == "unplaced"):
+        names = names[:2] + names[3:]
+    if any(sync.PART.fullmatch(name) for name in names):
         raise Refused(f"{folder}: a part of a folder; regroup the folder it splits")
+    split = parted and level(folder, taxonomy) == "unplaced"
     page = readme.read_bytes()
     text = page.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     fields, body = sync.split_frontmatter(text)
@@ -445,7 +460,7 @@ def read_folder(folder: str, taxonomy: dict, taking: frozenset[str] = frozenset(
             entries[name] = True
         elif path.is_file() and name.endswith(".md"):
             entries[name] = False
-    if parts := sorted(name for name in entries if sync.PART.fullmatch(name)):
+    if (parts := sorted(name for name in entries if sync.PART.fullmatch(name))) and not split:
         lines = body.split("\n")
         listed = {match.group(2).removeprefix("./").split("/", 1)[0]
                   for match in (sync.simple_item(lines[number], code=True) for number in sync.own_list(lines))
@@ -461,6 +476,16 @@ def read_folder(folder: str, taxonomy: dict, taking: frozenset[str] = frozenset(
         match = sync.simple_item(lines[number], code=True)
         if match and sync.destination(match.group(2)) == "child":
             items.append((number, match.group(2), match))
+    if split:
+        part = None
+        for number, line in enumerate(lines):
+            if sync.HEADING.match(line):
+                heading = sync.PART_HEADING.match(line)
+                part = heading.group(2).removesuffix("/README.md") if heading else None
+            elif (part and (match := sync.simple_item(line, code=True)) and match.group(2).startswith(f"{part}/")
+                  and sync.destination(match.group(2)) == "part"):
+                items.append((number, match.group(2), match))
+        items.sort(key=lambda item: item[0])
     rows = folder_rows(folder)
     own = rows.get(f"{folder}/README.md")
     if own and isinstance(own[1].get("extensions", {}).get(sync.OWN), dict) and "card" in own[1]["extensions"][sync.OWN]:
@@ -593,8 +618,10 @@ def edited_body(folder: Folder, body: str, groups: list[Group], parts: bool, gon
         if row is not None:
             kept.append(row)
             kept += around.get(("after", number), [])
-        elif kept and not kept[-1].strip() and (number + 1 >= len(out) or not (out[number + 1] or "x").strip()):
-            # A blank line on either side of a removed item, or before one that ended the page, would be left over.
+        elif kept and not kept[-1].strip() and (number + 1 >= len(out) or out[number + 1] is not None
+                                                and not out[number + 1].strip()):
+            # A blank line on either side of a removed item, or before one that ended the page, would be left over; a
+            # removed item next is no blank line.
             kept.pop()
     # Whether the own list runs over sections, read with the items off: a section they empty holds none of that list,
     # so dropping its heading below changes nothing.
@@ -1346,7 +1373,7 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
 
     def folder_of(path: str) -> Folder:
         if path not in folders:
-            folders[path] = read_folder(path, taxonomy)
+            folders[path] = read_folder(path, taxonomy, parted=mode == "place")
         return folders[path]
 
     # Each existing folder page the run edits, by where the plan reads it: the entries it loses, the lines it gains,
@@ -1497,14 +1524,17 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
         ensure(to, after)
 
     # The modules' pages, each where it starts: in a folder that goes once the plan empties it (a subject's
-    # not-yet-classified folder for place; for replace, the topic folder holding it right in the field its placement
-    # names), or right in that field (replace), and either right in that folder or in a folder in it that can move whole
-    # (a holder); none in a part, or the plan is refused.
+    # not-yet-classified folder for place, or one of its parts; for replace, the topic folder holding it right in the
+    # field its placement names), or right in that field (replace), and either right in that folder or in a folder in it
+    # that can move whole (a holder); for replace, none in a part, and for place none in a part of a part, or the plan
+    # is refused.
     modules = module_pages(set(placements))
     container_of: dict[str, str] = {}
     holder_of: dict[str, str | None] = {}
     removable: set[str] = set()
-    elsewhere, parted = [], []
+    # The parts of not-yet-classified that pages leave, each a container as the folder it splits is.
+    parts: set[str] = set()
+    elsewhere, parted, nested = [], [], []
     for page, module in sorted(modules.items()):
         home = f"{page.split('/')[0]}/{unplaced}" if mode == "place" else old_spot[module]["to"]
         rest = page[len(home) + 1:].split("/") if page.startswith(f"{home}/") else []
@@ -1517,6 +1547,13 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
                 continue
             else:
                 home, rest, gone = f"{home}/{rest[0]}", rest[1:], True
+        if mode == "place" and len(rest) > 1 and sync.PART.fullmatch(rest[0]):
+            if sync.PART.fullmatch(rest[1]):
+                nested.append(page)
+                continue
+            removable.add(home)
+            home, rest = f"{home}/{rest[0]}", rest[1:]
+            parts.add(home)
         if not rest:
             elsewhere.append(page)
             continue
@@ -1537,11 +1574,16 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
     if parted:
         raise Refused(f"these pages are in parts, whose part lists this does not edit: {', '.join(parted[:8])}"
                       + (" ..." if len(parted) > 8 else "") + "; move them by hand")
+    if nested:
+        raise Refused(f"these pages are in a part of a part of {unplaced}, whose lists this does not edit: "
+                      + ", ".join(nested[:8]) + (" ..." if len(nested) > 8 else "") + "; move them by hand")
     if without := sorted(set(placements) - set(modules.values())):
         notes.append(f"no page credits a declaration of {', '.join(without)}: placed for the pages to come")
     rows: dict[str, tuple[int, dict]] = {}
-    for container in sorted(set(container_of.values())):
-        rows.update(folder_rows(container))
+    # A part's rows are read with those of the folder it splits, whose own row goes too if the plan empties it.
+    for container in sorted(set(container_of.values()) | removable):
+        if not any(container.startswith(f"{other}/") for other in removable):
+            rows.update(folder_rows(container))
     inside = {page: row for page, row in rows.items() if any(page.startswith(f"{folder}/") for folder in removable)}
     known = {page: "/".join(module) for page, module in page_modules(inside).items()}
 
@@ -1645,6 +1687,10 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
         holder, base_name = page.removesuffix("/README.md").rsplit("/", 1)
         entry = folder_of(holder).entry(base_name)
         edit(holder)["gone"].add(entry.page)
+        if holder in parts:
+            # The copy of the part's list on the page of the folder it splits loses the item too.
+            folder, part = holder.rsplit("/", 1)
+            edit(folder)["gone"].add(f"{part}/{entry.page}")
         if name != base_name or entry.folder:
             # A folder is listed with its own page's title; a page as its folder listed it, unless renamed.
             entry = Entry(name, entry.folder, entry.title)
@@ -1760,11 +1806,12 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
             edit(to)["added"].append((item_line(shown, to), title))
             grown[to] += 1
 
-    # A folder the plan empties (a not-yet-classified folder, or a topic folder replace empties) goes, with its row,
-    # and its item leaves its parent's page, with a heading that has nothing left under it
-    # (sync_wiki.without_empty_headings).
+    # A folder the plan empties (a not-yet-classified folder or one of its parts, or a topic folder replace empties)
+    # goes, with its row, and its item leaves its parent's page, with a heading that has nothing left under it
+    # (sync_wiki.without_empty_headings); a part's section there goes, the heading that links it and the items that
+    # link into it. A part goes before the folder it splits, which goes once nothing is left in it.
     removed: list[tuple[str, str]] = []
-    for folder in sorted(removable - set(new_of)):
+    for folder in sorted(removable - set(new_of), key=lambda path: (-path.count("/"), path)):
         spec = edits.get(f"{folder}/README.md")
         left_there = [name for name in os.listdir(under(folder)) if name != "README.md"
                       and (name if name.endswith(".md") else f"{name}/README.md") not in (spec or {}).get("gone", ())]
@@ -1778,7 +1825,10 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
         removed.append((f"{folder}/README.md", article_id))
         parent, name = folder.rsplit("/", 1)
         edit(parent)["gone"].add(f"{name}/README.md")
-        notes.append(f"{folder}: emptied, so its folder page and row go, and its item on {parent}/README.md")
+        if folder in parts:
+            edit(parent)["gone"].update(href for _, href, _ in folder_of(parent).items if href.startswith(f"{name}/"))
+        notes.append(f"{folder}: emptied, so its folder page and row go, and its "
+                     f"{'section' if folder in parts else 'item'} on {parent}/README.md")
 
     # The folder pages that exist and change: a folder that moves is edited where it lands.
     plan_edits: list[Edit] = []
@@ -1837,6 +1887,13 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
     pages = {f"{group.path}/README.md": group_page(group) for group in new_folders}
     for change in plan_edits:
         pages[change.path] = change.source.head + change.body(change.source.body)
+    # A part that goes takes its section along: one that holds more than the part's items keeps its heading, which
+    # would link the part's removed page.
+    for part in sorted(parts & {page.removesuffix("/README.md") for page, _ in removed}):
+        folder, name = part.rsplit("/", 1)
+        if f"{name}/README.md" in LINK.findall(pages.get(f"{folder}/README.md", "")):
+            raise Refused(f"{folder}/README.md: the section of {name}, which the plan empties, holds more than its "
+                          "items, and its heading would link the part's removed page; move the rest out of it first")
     new_rows = []
     for group in new_folders:
         row: dict = {"subject": [{"type": "generic", "uri": f"../roadmap/{group.path}/README.md"}], "id": None}

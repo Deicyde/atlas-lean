@@ -3220,10 +3220,71 @@ def write_plan(fixture: Fixture, plan: dict) -> str:
     return str(path)
 
 
+ROUND = "MathlibExt/Algebra/Round"
+SOLO = "MathlibExt/Algebra/Solo"
+CUBE = "MathlibExt/Geometry/Cube"
+PRISM = "MathlibExt/Geometry/Prism"
+# not-yet-classified split into parts, as on main: its own items, then a section per part, its heading linking the part
+# and a copy of the part's list under it; parts 1 and 3 went once emptied, and the others kept their titles. Part 2
+# holds a module's folder and another module's page, part 4 the pages of two modules.
+PART_PAGES = {
+    f"{UNPLACED}/README.md": (PLACE_PAGES[f"{UNPLACED}/README.md"] + "\n## [Part 2 of 4](part-02/README.md)\n\n"
+                              "- [Round](part-02/round/README.md)\n- [Solo](part-02/solo.md)\n\n"
+                              "## [Part 4 of 4](part-04/README.md)\n\n- [Cube 1](part-04/cube-1.md)\n"
+                              "- [Prism](part-04/prism.md)\n- [Cube 2](part-04/cube-2.md)\n"),
+    f"{UNPLACED}/part-02/README.md": "# Part 2 of 4\n\n- [Round](round/README.md)\n- [Solo](solo.md)\n",
+    f"{UNPLACED}/part-02/round/README.md": "# Round\n\n- [Round 1](round-1.md)\n- [Round 2](round-2.md)\n",
+    f"{UNPLACED}/part-02/round/round-1.md": "# Round 1\n\nThe statement round_1.\n",
+    f"{UNPLACED}/part-02/round/round-2.md": ("# Round 2\n\nThe statement round_2, which uses "
+                                             "[Cube 1](../../part-04/cube-1.md).\n"),
+    f"{UNPLACED}/part-02/solo.md": "# Solo\n\nThe statement solo.\n",
+    f"{UNPLACED}/part-04/README.md": ("# Part 4 of 4\n\n- [Cube 1](cube-1.md)\n- [Prism](prism.md)\n"
+                                      "- [Cube 2](cube-2.md)\n"),
+    f"{UNPLACED}/part-04/cube-1.md": "# Cube 1\n\nThe statement cube_1.\n",
+    f"{UNPLACED}/part-04/cube-2.md": "# Cube 2\n\nThe statement cube_2.\n",
+    f"{UNPLACED}/part-04/prism.md": "# Prism\n\nThe statement prism.\n",
+}
+PART_DECLARATIONS = {page: f"Ext.{page.rsplit('/', 1)[1].removesuffix('.md').replace('-', '_')}"
+                     for page in PART_PAGES if not page.endswith("README.md")}
+# The plan: part 2's folder whole, and its page, which empties it, with the page right in not-yet-classified; part 4's
+# pages of one module one by one, which leaves it the other's.
+PARTED_PLAN = {"placements": {
+    ROUND: {"to": "Algebra/polynomials", "title": "Round results"},
+    SOLO: {"to": "Algebra/groups", "title": "Lonely results"},
+    LONELY: {"to": "Algebra/groups", "title": "Lonely results"},
+    CUBE: {"to": "Geometry/shapes", "title": "Cubes"},
+}}
+
+
+def parted_fixture(case: unittest.TestCase) -> Fixture:
+    """place's fixture with its not-yet-classified folder split into parts (PART_PAGES), each part's row with navigation
+    `transparent`, committed as the base."""
+    fixture = place_fixture(case)
+    # The site's configuration, which renders a heading that links a part when the tool reads a folder page's list
+    # (sync_wiki.heading_title).
+    fixture.write("website/mkdocs.yml", (ROOT / "website/mkdocs.yml").read_text())
+    for key, names in ((ROUND, ["round_1", "round_2"]), (SOLO, ["solo"]), (CUBE, ["cube_1", "cube_2"]),
+                       (PRISM, ["prism"])):
+        fixture.write(f"{key}.lean", module(names))
+    fixture.write(f"graph/roadmap/{UNPLACED}/README.md", PART_PAGES[f"{UNPLACED}/README.md"])
+    for page, text in PART_PAGES.items():
+        if page != f"{UNPLACED}/README.md":
+            fixture.add_page(page, text, PART_DECLARATIONS.get(page))
+    rows = fixture.rows("Algebra")
+    for row in rows:
+        uri = row["subject"][0]["uri"]
+        if uri.endswith("/README.md") and sync.PART.fullmatch(uri.split("/")[-2]):
+            row["extensions"] = {"org.autoform": {"navigation": "transparent"}}
+    fixture.write("graph/links/Algebra.jsonl", "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
+    fixture.base = fixture.commit("not-yet-classified split into parts")
+    return fixture
+
+
 @unittest.skipUnless(shutil.which("git"), "git is needed")
 class Place(unittest.TestCase):
     """place: the modules of a not-yet-classified folder that mixes two, placed in two topics, one new in a new subfield
-    of another subject, then the ledger check, the cards' check of every move and autoform check; and its refusals."""
+    of another subject, then the ledger check, the cards' check of every move and autoform check; the same from a
+    not-yet-classified folder split into parts; and its refusals."""
 
     def planned(self, fixture: Fixture, plan: dict):
         """place's plan for *plan*, read in place (sync_wiki.relocated)."""
@@ -3560,6 +3621,99 @@ class Place(unittest.TestCase):
         plan = self.planned(fixture, with_proofs)
         self.assertIn((f"{UNPLACED}/lonely-proofs.md", "Algebra/groups/lonely-results/lonely-proofs.md"), plan.moves)
 
+    def test_place_takes_pages_from_the_parts_of_not_yet_classified(self) -> None:
+        fixture = parted_fixture(self)
+        before = ids_at(fixture, "Algebra", "Geometry")
+        result = fixture.tool("place", write_plan(fixture, PARTED_PLAN))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("card_moves.py check: exit 0", result.stdout)
+        self.assertIn("autoform check: exit 0", result.stdout)
+        cards = fixture.cards_check()
+        self.assertEqual(cards.returncode, 0, cards.stdout + cards.stderr)
+        self.assertNotIn("no row moves it", cards.stdout + cards.stderr)
+        roadmap = fixture.root / "graph/roadmap"
+        rounded = "Algebra/polynomials/round-results"
+        lonely, cubes = "Algebra/groups/lonely-results", "Geometry/shapes/cubes"
+        # The folder in part 2 moved whole, its topic's folder now, retitled; the pages right in parts 2 and 4 left one
+        # by one, part 2's into a topic with the page right in not-yet-classified.
+        self.assertEqual(sorted(path.name for path in (roadmap / rounded).iterdir()),
+                         ["README.md", "round-1.md", "round-2.md"])
+        self.assertEqual(fixture.read(f"graph/roadmap/{rounded}/README.md"),
+                         "# Round results\n\n- [Round 1](round-1.md)\n- [Round 2](round-2.md)\n")
+        self.assertEqual(fixture.read(f"graph/roadmap/{lonely}/README.md"),
+                         "# Lonely results\n\n- [Lonely](lonely.md)\n- [Solo](solo.md)\n")
+        self.assertEqual(fixture.read(f"graph/roadmap/{cubes}/README.md"),
+                         "# Cubes\n\n- [Cube 1](cube-1.md)\n- [Cube 2](cube-2.md)\n")
+        self.assertIn("[Cube 1](../../../Geometry/shapes/cubes/cube-1.md)",
+                      fixture.read(f"graph/roadmap/{rounded}/round-2.md"))
+        self.assertEqual(fixture.read("graph/roadmap/Algebra/polynomials/README.md"),
+                         PAGES["Algebra/polynomials/README.md"] + "- [Round results](round-results/README.md)\n")
+        self.assertEqual(fixture.read("graph/roadmap/Algebra/groups/README.md"),
+                         PAGES["Algebra/groups/README.md"] + "- [Lonely results](lonely-results/README.md)\n")
+        self.assertEqual(fixture.read("graph/roadmap/Geometry/shapes/README.md"),
+                         "# Shapes\n\nShapes.\n\n- [Circle](circle.md)\n- [Cubes](cubes/README.md)\n")
+        # Part 2, emptied, went with its row and its section on not-yet-classified's page; part 4 lost the pages that
+        # left it, on its page and in its section there, both keeping their titles.
+        self.assertFalse((roadmap / UNPLACED / "part-02").exists())
+        self.assertEqual(fixture.read(f"graph/roadmap/{UNPLACED}/part-04/README.md"),
+                         "# Part 4 of 4\n\n- [Prism](prism.md)\n")
+        self.assertEqual(fixture.read(f"graph/roadmap/{UNPLACED}/README.md"),
+                         "# Not yet classified\n\nTopics added since this subject's fields were last revised.\n\n"
+                         "- [Basic modules](basic/README.md)\n\n## [Part 4 of 4](part-04/README.md)\n\n"
+                         "- [Prism](part-04/prism.md)\n")
+        ids = {row["id"] for subject in ("Algebra", "Geometry") for row in fixture.rows(subject)}
+        self.assertEqual(set(before.values()) - ids, {before[f"{UNPLACED}/part-02/README.md"]})
+        algebra = {row["subject"][0]["uri"].removeprefix("../roadmap/"): row for row in fixture.rows("Algebra")}
+        self.assertEqual(algebra[f"{UNPLACED}/part-04/README.md"]["extensions"],
+                         {"org.autoform": {"navigation": "transparent"}})
+        geometry = {row["subject"][0]["uri"].removeprefix("../roadmap/"): row for row in fixture.rows("Geometry")}
+        self.assertEqual(geometry[f"{cubes}/cube-1.md"]["id"], before[f"{UNPLACED}/part-04/cube-1.md"])
+        # The ledger: the pages that left one by one, then the folder and its pages, each old path in its part.
+        old = f"{UNPLACED}/part-02/round"
+        self.assertEqual(fixture.fragment(), [
+            {"page": f"{UNPLACED}/lonely", "to": f"{lonely}/lonely", "article_id": before[f"{UNPLACED}/lonely.md"]},
+            {"page": f"{UNPLACED}/part-02/solo", "to": f"{lonely}/solo",
+             "article_id": before[f"{UNPLACED}/part-02/solo.md"]},
+            *({"page": f"{UNPLACED}/part-04/{name}", "to": f"{cubes}/{name}",
+               "article_id": before[f"{UNPLACED}/part-04/{name}.md"]} for name in ("cube-1", "cube-2")),
+            {"folder": old, "to": rounded, "article_id": before[f"{old}/README.md"]},
+            *({"page": f"{old}/{name}", "to": f"{rounded}/{name}", "article_id": before[f"{old}/{name}.md"]}
+              for name in ("round-1", "round-2")),
+        ])
+
+    def test_not_yet_classified_goes_once_its_entries_and_parts_have_all_left(self) -> None:
+        fixture = parted_fixture(self)
+        before = ids_at(fixture, "Algebra")
+        # Its own entries all leave: it stays for its parts, their sections right after its prose.
+        plan = self.planned(fixture, PLAN)
+        self.assertEqual(plan.removed, [])
+        self.assertEqual(plan.pages[f"{UNPLACED}/README.md"], PART_PAGES[f"{UNPLACED}/README.md"].replace(
+            "- [Basic modules](basic/README.md)\n- [Lonely](lonely.md)\n\n", ""))
+        plan = self.planned(fixture, {**PLAN, "placements": {
+            **PLAN["placements"], **PARTED_PLAN["placements"], PRISM: {"to": "Geometry/shapes", "title": "Cubes"}}})
+        # Each part goes first, then the folder they split, its item and heading leaving the subject's page.
+        self.assertEqual(plan.removed, [(page, before[page]) for page in (
+            f"{UNPLACED}/part-02/README.md", f"{UNPLACED}/part-04/README.md", f"{UNPLACED}/README.md")])
+        self.assertEqual([page for page in plan.pages if page.startswith(f"{UNPLACED}/")], [])
+        self.assertEqual(plan.pages["Algebra/README.md"],
+                         "# Algebra\n\nOperations.\n\n## Fields\n\n- [Polynomials](polynomials/README.md)\n"
+                         "- [Groups](groups/README.md)\n")
+
+    def test_a_part_of_a_part_and_a_part_s_section_holding_more_are_refused(self) -> None:
+        fixture = parted_fixture(self)
+        # Part 2's section holds a line besides the part's items: emptying the part would keep the heading linking it.
+        fixture.write(f"graph/roadmap/{UNPLACED}/README.md", PART_PAGES[f"{UNPLACED}/README.md"].replace(
+            "- [Solo](part-02/solo.md)\n", "- [Solo](part-02/solo.md)\n\nOlder topics.\n"))
+        message = self.refused(fixture, {"placements": {key: PARTED_PLAN["placements"][key] for key in (ROUND, SOLO)}})
+        self.assertIn(f"{UNPLACED}/README.md: the section of part-02, which the plan empties, holds more than its "
+                      "items", message)
+        fixture.git("checkout", "-q", "--", ".")
+        fixture.add_page(f"{UNPLACED}/part-04/part-01/README.md", "# Part 1 of 1\n\n- [Cube 3](cube-3.md)\n")
+        fixture.add_page(f"{UNPLACED}/part-04/part-01/cube-3.md", "# Cube 3\n\nThe statement cube_1.\n", "Ext.cube_1")
+        message = self.refused(fixture, {"placements": {CUBE: PARTED_PLAN["placements"][CUBE]}})
+        self.assertIn("these pages are in a part of a part of not-yet-classified, whose lists this does not edit: "
+                      f"{UNPLACED}/part-04/part-01/cube-3.md; move them by hand", message)
+
 
 
 ALPHA = "MathlibExt/Algebra/Alpha"
@@ -3795,6 +3949,15 @@ class Replace(unittest.TestCase):
         fixture.git("checkout", "-q", "--", ".")
         fixture.git("clean", "-qfd")
         self.assertEqual(fixture.status(), "")
+
+    def test_a_page_in_a_part_is_still_refused(self) -> None:
+        fixture = replace_fixture(self)
+        # A page of a placed module in a part of its topic folder: replace, unlike place, still edits no part's list.
+        fixture.add_page(f"{TWO}/part-01/README.md", "# Part 1 of 1\n\n- [Beta again](beta-again.md)\n")
+        fixture.add_page(f"{TWO}/part-01/beta-again.md", "# Beta again\n\nThe statement beta.\n", "Ext.beta")
+        message = self.refused(fixture, {"placements": {BETA: {"to": "Algebra/polynomials", "title": "Planned topic"}}})
+        self.assertIn(f"these pages are in parts, whose part lists this does not edit: {TWO}/part-01/beta-again.md",
+                      message)
 
 
 if __name__ == "__main__":
