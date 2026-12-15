@@ -3280,6 +3280,61 @@ def parted_fixture(case: unittest.TestCase) -> Fixture:
     return fixture
 
 
+POLYGON = "MathlibExt/Geometry/Polygon"
+DISK = "MathlibExt/Geometry/Disk"
+# The field Geometry/shapes split into parts, as on main: its own item, then a section per part with a copy of the
+# part's list. Part 1 holds the folder of topic Polygons and the one page of topic Disks; part 2, the last, a planned
+# page.
+FIELD_PART_PAGES = {
+    "Geometry/shapes/README.md": ("# Shapes\n\nShapes.\n\n- [Circle](circle.md)\n\n"
+                                  "## [Part 1 of 2](part-01/README.md)\n\n- [Polygons](part-01/polygons/README.md)\n"
+                                  "- [Disk](part-01/disk.md)\n\n## [Part 2 of 2](part-02/README.md)\n\n"
+                                  "- [Ellipse](part-02/ellipse.md)\n"),
+    "Geometry/shapes/part-01/README.md": "# Part 1 of 2\n\n- [Polygons](polygons/README.md)\n- [Disk](disk.md)\n",
+    "Geometry/shapes/part-01/polygons/README.md": "# Polygons\n\n- [Triangle](triangle.md)\n",
+    "Geometry/shapes/part-01/polygons/triangle.md": "# Triangle\n\nThe statement triangle.\n",
+    "Geometry/shapes/part-01/disk.md": "# Disk\n\nThe statement disk.\n",
+    "Geometry/shapes/part-02/README.md": "# Part 2 of 2\n\n- [Ellipse](ellipse.md)\n",
+    "Geometry/shapes/part-02/ellipse.md": "# Ellipse\n\nA planned statement.\n",
+}
+# The plan: the shapes' pages, a new topic, go in the last part; the page right in not-yet-classified joins Polygons,
+# whose folder is in part 1; the folder that moves whole joins Disks, whose one page is in part 1.
+FIELD_PARTS_PLAN = {"placements": {
+    SHAPES: {"to": "Geometry/shapes", "title": "Plane shapes"},
+    LONELY: {"to": "Geometry/shapes", "title": "Polygons"},
+    MIXED: {"to": "Geometry/shapes", "title": "Disks"},
+}}
+
+
+def field_parts_fixture(case: unittest.TestCase) -> Fixture:
+    """place's fixture with the field Geometry/shapes split into parts (FIELD_PART_PAGES), each part's row with
+    navigation `transparent`, and the topics Polygons and Disks placed there, committed as the base."""
+    fixture = place_fixture(case)
+    # The site's configuration, which renders a heading that links a part when the tool reads a folder page's list
+    # (sync_wiki.heading_title).
+    fixture.write("website/mkdocs.yml", (ROOT / "website/mkdocs.yml").read_text())
+    fixture.write(f"{POLYGON}.lean", module(["triangle"]))
+    fixture.write(f"{DISK}.lean", module(["disk"]))
+    taxonomy = json.loads(fixture.read("scripts/taxonomy.json"))
+    taxonomy["placements"][POLYGON] = {"to": "Geometry/shapes", "title": "Polygons"}
+    taxonomy["placements"][DISK] = {"to": "Geometry/shapes", "title": "Disks"}
+    taxonomy["placements"] = dict(sorted(taxonomy["placements"].items()))
+    fixture.write("scripts/taxonomy.json", taxonomy_text(taxonomy))
+    fixture.write("graph/roadmap/Geometry/shapes/README.md", FIELD_PART_PAGES["Geometry/shapes/README.md"])
+    for page, text in FIELD_PART_PAGES.items():
+        if page != "Geometry/shapes/README.md":
+            name = page.rsplit("/", 1)[1]
+            fixture.add_page(page, text, {"triangle.md": "Ext.triangle", "disk.md": "Ext.disk"}.get(name), "Geometry")
+    rows = fixture.rows("Geometry")
+    for row in rows:
+        uri = row["subject"][0]["uri"]
+        if uri.endswith("/README.md") and sync.PART.fullmatch(uri.split("/")[-2]):
+            row["extensions"] = {"org.autoform": {"navigation": "transparent"}}
+    fixture.write("graph/links/Geometry.jsonl", "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
+    fixture.base = fixture.commit("Geometry/shapes split into parts")
+    return fixture
+
+
 @unittest.skipUnless(shutil.which("git"), "git is needed")
 class Place(unittest.TestCase):
     """place: the modules of a not-yet-classified folder that mixes two, placed in two topics, one new in a new subfield
@@ -3713,6 +3768,85 @@ class Place(unittest.TestCase):
         message = self.refused(fixture, {"placements": {CUBE: PARTED_PLAN["placements"][CUBE]}})
         self.assertIn("these pages are in a part of a part of not-yet-classified, whose lists this does not edit: "
                       f"{UNPLACED}/part-04/part-01/cube-3.md; move them by hand", message)
+
+    def test_place_puts_topics_in_the_parts_of_a_field(self) -> None:
+        fixture = field_parts_fixture(self)
+        before = ids_at(fixture, "Algebra", "Geometry")
+        result = fixture.tool("place", write_plan(fixture, FIELD_PARTS_PLAN))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("card_moves.py check: exit 0", result.stdout)
+        self.assertIn("autoform check: exit 0", result.stdout)
+        cards = fixture.cards_check()
+        self.assertEqual(cards.returncode, 0, cards.stdout + cards.stderr)
+        self.assertNotIn("no row moves it", cards.stdout + cards.stderr)
+        field, roadmap = "Geometry/shapes", fixture.root / "graph/roadmap"
+        shapes, polygons, disks = f"{field}/part-02/plane-shapes", f"{field}/part-01/polygons", f"{field}/part-01/disks"
+        # The new topic went in the last part, named by its title's slug; the page joined Polygons' folder in part 1
+        # where it is; Disks' one page in part 1 joined the folder made for Disks there, listed first.
+        self.assertEqual(sorted(path.name for path in (roadmap / shapes).iterdir()),
+                         ["README.md", "shape-b1.md", "shape-b2.md"])
+        self.assertEqual(fixture.read(f"graph/roadmap/{shapes}/README.md"),
+                         "# Plane shapes\n\n- [Shape b1](shape-b1.md)\n- [Shape b2](shape-b2.md)\n")
+        self.assertEqual(fixture.read(f"graph/roadmap/{polygons}/README.md"),
+                         "# Polygons\n\n- [Triangle](triangle.md)\n- [Lonely](lonely.md)\n")
+        self.assertEqual(fixture.read(f"graph/roadmap/{disks}/README.md"),
+                         "# Disks\n\n- [Disk](disk.md)\n- [Basic](basic/README.md)\n")
+        self.assertFalse((roadmap / field / "part-01/disk.md").exists())
+        self.assertIn("[Shape b1](../../../part-02/plane-shapes/shape-b1.md)",
+                      fixture.read(f"graph/roadmap/{disks}/basic/mix-a2.md"))
+        # Each part's page lists what it gained after its last item, and the copy of its list on the field's page takes
+        # the same items; the page that left part 1 left both lists.
+        self.assertEqual(fixture.read(f"graph/roadmap/{field}/part-01/README.md"),
+                         "# Part 1 of 2\n\n- [Polygons](polygons/README.md)\n- [Disks](disks/README.md)\n")
+        self.assertEqual(fixture.read(f"graph/roadmap/{field}/part-02/README.md"),
+                         "# Part 2 of 2\n\n- [Ellipse](ellipse.md)\n- [Plane shapes](plane-shapes/README.md)\n")
+        self.assertEqual(fixture.read(f"graph/roadmap/{field}/README.md"),
+                         "# Shapes\n\nShapes.\n\n- [Circle](circle.md)\n\n## [Part 1 of 2](part-01/README.md)\n\n"
+                         "- [Polygons](part-01/polygons/README.md)\n- [Disks](part-01/disks/README.md)\n\n"
+                         "## [Part 2 of 2](part-02/README.md)\n\n- [Ellipse](part-02/ellipse.md)\n"
+                         "- [Plane shapes](part-02/plane-shapes/README.md)\n")
+        # The rows: the new folders' in Geometry's links file, the module's folder with navigation `module`; every moved
+        # page's with its id; only not-yet-classified's gone, emptied.
+        geometry = {row["subject"][0]["uri"].removeprefix("../roadmap/"): row for row in fixture.rows("Geometry")}
+        self.assertEqual(geometry[f"{shapes}/README.md"]["extensions"], {"org.autoform": {"navigation": "module"}})
+        self.assertNotIn("extensions", geometry[f"{disks}/README.md"])
+        self.assertEqual(geometry[f"{disks}/disk.md"]["id"], before[f"{field}/part-01/disk.md"])
+        ids = {row["id"] for subject in ("Algebra", "Geometry") for row in fixture.rows(subject)}
+        self.assertEqual(set(before.values()) - ids, {before[f"{UNPLACED}/README.md"]})
+        self.assertEqual(fixture.fragment(), [
+            *({"page": f"{UNPLACED}/basic/{name}", "to": f"{shapes}/{name}",
+               "article_id": before[f"{UNPLACED}/basic/{name}.md"]} for name in ("shape-b1", "shape-b2")),
+            {"page": f"{UNPLACED}/lonely", "to": f"{polygons}/lonely", "article_id": before[f"{UNPLACED}/lonely.md"]},
+            {"page": f"{field}/part-01/disk", "to": f"{disks}/disk", "article_id": before[f"{field}/part-01/disk.md"]},
+            {"folder": f"{UNPLACED}/basic", "to": f"{disks}/basic",
+             "article_id": before[f"{UNPLACED}/basic/README.md"]},
+            *({"page": f"{UNPLACED}/basic/{name}", "to": f"{disks}/basic/{name}",
+               "article_id": before[f"{UNPLACED}/basic/{name}.md"]} for name in ("mix-a1", "mix-a2", "mix-a3")),
+        ])
+
+    def test_a_field_s_last_part_takes_new_topics_up_to_generate_wiki_s_size_of_a_part(self) -> None:
+        fixture = field_parts_fixture(self)
+        # A new topic of one page: that page right in the last part, listed there and in the part's copy.
+        plan = self.planned(fixture, {"placements": {LONELY: {"to": "Geometry/shapes", "title": "Lonely shapes"}}})
+        self.assertEqual(plan.moves, [(f"{UNPLACED}/lonely.md", "Geometry/shapes/part-02/lonely.md")])
+        self.assertEqual(plan.pages["Geometry/shapes/part-02/README.md"],
+                         "# Part 2 of 2\n\n- [Ellipse](ellipse.md)\n- [Lonely](lonely.md)\n")
+        self.assertTrue(plan.pages["Geometry/shapes/README.md"].endswith(
+            "## [Part 2 of 2](part-02/README.md)\n\n- [Ellipse](part-02/ellipse.md)\n- [Lonely](part-02/lonely.md)\n"))
+        # A folder a placement names is one right in its field, never in a part.
+        message = self.refused(fixture, {"placements": {
+            SHAPES: {"to": "Geometry/shapes", "title": "Plane shapes", "folder": "plane"}}})
+        self.assertIn("topic 'Plane shapes': its folder is or would be in Geometry/shapes/part-02, a part of "
+                      "Geometry/shapes, where a topic's folder takes its title's slug, 'plane-shapes'", message)
+        # The last part full, at generate_wiki's 20 entries: place starts no new part.
+        for number in range(1, 20):
+            fixture.write(f"graph/roadmap/Geometry/shapes/part-02/extra-{number}.md", f"# Extra {number}\n\nPlanned.\n")
+        message = self.refused(fixture, {"placements": {SHAPES: {"to": "Geometry/shapes", "title": "Plane shapes"}}})
+        self.assertIn("these last parts would hold more entries than generate_wiki puts in a part (20) once placed: "
+                      "Geometry/shapes/part-02 (21 entries); place starts no new part", message)
+        # The last part full, a topic whose folder is in part 1 still takes pages there.
+        plan = self.planned(fixture, {"placements": {LONELY: {"to": "Geometry/shapes", "title": "Polygons"}}})
+        self.assertEqual(plan.moves, [(f"{UNPLACED}/lonely.md", "Geometry/shapes/part-01/polygons/lonely.md")])
 
 
 

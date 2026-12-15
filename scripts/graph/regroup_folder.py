@@ -76,8 +76,11 @@ taxonomy writes one (a "folder" key naming the existing folder of its topic). It
 (with_subfield), and the placements, changing in place those of modules the taxonomy places already and adding the
 others where graph_batch.edit_placements adds a batch's. It moves each module's pages, found by the declarations their
 rows credit (page_modules), into the folder of its topic, `FIELD/<slug of TITLE>` or the folder its placements name,
-made when it is new, titled TITLE; a part of not-yet-classified (`part-NN/`, as generate_wiki.chunk splits a folder)
-holds its folders and pages as not-yet-classified itself does:
+made when it is new, titled TITLE. In a field or subfield split into parts (`part-NN/`, as generate_wiki.chunk splits a
+folder) the topic's folder is the first of the field and its parts that holds one of that name, as
+sync_wiki.kept_layout finds it, and a new one goes in the last part, named by TITLE's slug (a placement's "folder"
+names only a folder right in its field, generate_wiki.missing_folders), or in the part where the topic's one page sits
+(below). A part of not-yet-classified holds its folders and pages as not-yet-classified itself does:
 - a not-yet-classified folder whose pages all come from the plan's modules, or credit none, moves whole, with the module
   holding most of its pages, once the pages of its modules placed in other topics have left it one by one; a folder
   that also holds pages of other modules stays, and the plan's pages leave it one by one;
@@ -85,11 +88,13 @@ holds its folders and pages as not-yet-classified itself does:
   by-module names a module's folder, with navigation `module`, or alone for one page; a page right in
   not-yet-classified, or right in a part, leaves as such a page;
 - a new topic of one folder is that folder, retitled; of one module's pages, a new folder of them with navigation
-  `module`; of one page, that page right in the field, as generate_wiki lays out a topic of one page; a name taken in
-  the folder a page or folder goes to gets a number, as the sync numbers a page's;
-- a page right in the field whose module the taxonomy places in a new topic, and the plan does not place (the one page
-  of a topic, as generate_wiki lays it out), joins the topic: the topic gets a folder, which lists such pages first,
-  each as its field listed it, and the field's page loses them;
+  `module`; of one page, that page right in the field (in its last part, for a field split into parts), as
+  generate_wiki lays out a topic of one page; a name taken in the folder a page or folder goes to gets a number, as the
+  sync numbers a page's;
+- a page right in the field, or right in one of its parts, whose module the taxonomy places in a new topic, and the
+  plan does not place (the one page of a topic, as generate_wiki lays it out), joins the topic: the topic gets a
+  folder, in the part that holds the page, which lists such pages first, each as its field or part listed it, and the
+  page of the field or part loses them;
 - a field or subfield of the taxonomy that a placement or a new subfield needs and that has no folder yet gets one,
   parent before child, its page as generate_wiki writes a field's (its title, the taxonomy's description, its list),
   with its row and a fresh article id;
@@ -102,8 +107,10 @@ holds its folders and pages as not-yet-classified itself does:
   is listed where the generator orders it, after the last folder its parent's page lists that the taxonomy puts before
   it, else before the first it puts after it, else first on a field's page (before its topics) and last on a
   subject's; each new folder's page lists what it holds; a part's page loses the items of what leaves the part, and
-  so does its section on not-yet-classified's page, the copy of its list under the heading that links it
-  (sync_wiki.with_part_lists); a part the plan empties is removed, its folder page and its row, and its section leaves
+  so does its section on the page of the folder it splits, the copy of its list under the heading that links it
+  (sync_wiki.with_part_lists); a field's part that gains topics lists them as any folder does, and the copy of its
+  list on the field's page takes the same items, after the last item it keeps there; a part the plan empties (one of
+  not-yet-classified) is removed, its folder page and its row, and its section leaves
   not-yet-classified's page, heading and items, the other parts keeping their titles; a subject's not-yet-classified
   folder the plan empties of its entries and its parts is removed, its folder page and its row, and its item leaves
   the subject's page (subject_folder), with a heading left with nothing under it (`## Unclassified`), as
@@ -118,8 +125,11 @@ statement module, beside it in any library, or below it) and keeps pages in not-
 placement to add, unless "unplaced" lists it; a module with a page outside not-yet-classified, which its placement would
 place too, naming those pages; a page in a part of a part of not-yet-classified, or a folder that would give another
 topic pages from its subfolders, which it does not split; a part the plan empties whose section on not-yet-classified's
-page holds more than the part's items, which would keep the heading that links the removed part; a new subfield the
-taxonomy has, or named as a topic's folder there; and a
+page holds more than the part's items, which would keep the heading that links the removed part; a topic whose folder
+is or would be in a part of a field and whose placement names a folder, or in a part of a part; a new field or
+subfield to list on the page of a field split into parts; a new subfield the taxonomy has, or named as a topic's folder
+there; a plan that would leave the last part of a field, which new topics go in, above generate_wiki's 20 entries of
+a part (MAX_CHILDREN), as place starts no new part; and a
 plan that would leave a folder it adds entries to above 24 entries, or above 120 for a folder whose navigation is
 `module`, naming each.
 
@@ -183,7 +193,7 @@ by its old path, written after the moves read it, undoes the apply. Read-back ca
 never rewrites them, and warns that they keep their bytes, which the run reports.
 
 Refusals write nothing: a FOLDER split into parts already (but for the parts a nest takes, and for place the parts of
-not-yet-classified, as above), or that is a card, a subject or the roadmap's root, or
+not-yet-classified and of the fields it places in, as above), or that is a card, a subject or the roadmap's root, or
 whose folder page is not simple (sync_wiki.simple_page); an entry that does not exist, a page or folder without an
 article id, or G or a new address that exists or that the move ledger records as left (sync_wiki.retired_addresses);
 for nest, a FOLDER that is the not-yet-classified field, where the taxonomy has no level for G, and at a field or
@@ -430,9 +440,10 @@ class Edit:
 def read_folder(folder: str, taxonomy: dict, taking: frozenset[str] = frozenset(), parted: bool = False) -> Folder:
     """The folder as the regroup reads it. *taking*: the entries a nest takes, among which a part the page lists as one
     of its own items moves whole, so that it does not count as a split of the folder. *parted*: place's reading, for
-    which a subject's not-yet-classified folder split into parts is no split: each of its parts, and each folder in
-    one, is read as any folder, a part of a part excepted, and the folder's items take in the copy of each part's list
-    on its page, the items under the heading that links the part (sync_wiki.PART_HEADING) that link into it."""
+    which a subject's not-yet-classified folder, a field or a subfield split into parts is no split: each of its parts,
+    and each folder in one, is read as any folder, a part of a part excepted, and the folder's items take in the copy
+    of each part's list on its page, the items under the heading that links the part (sync_wiki.PART_HEADING) that
+    link into it."""
     readme = under(folder) / "README.md"
     if not folder or folder == ".":
         raise Refused("the roadmap's root is no folder to regroup")
@@ -441,12 +452,12 @@ def read_folder(folder: str, taxonomy: dict, taking: frozenset[str] = frozenset(
     if level(folder, taxonomy) == "subject":
         raise Refused(f"{folder}: a subject holds only its fields; the taxonomy, not this script, regroups them")
     names = folder.split("/")
-    if (parted and len(names) > 2 and sync.PART.fullmatch(names[2])
-            and level("/".join(names[:2]), taxonomy) == "unplaced"):
-        names = names[:2] + names[3:]
+    at = next((number for number, name in enumerate(names) if sync.PART.fullmatch(name)), None)
+    if parted and at is not None and level("/".join(names[:at]), taxonomy) in ("unplaced", "field", "subfield"):
+        names = names[:at] + names[at + 1:]
     if any(sync.PART.fullmatch(name) for name in names):
         raise Refused(f"{folder}: a part of a folder; regroup the folder it splits")
-    split = parted and level(folder, taxonomy) == "unplaced"
+    split = parted and level(folder, taxonomy) in ("unplaced", "field", "subfield")
     page = readme.read_bytes()
     text = page.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     fields, body = sync.split_frontmatter(text)
@@ -1418,6 +1429,9 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
         groups.append(group)
         spec = edit(folder)
         source = subject_folder(folder) if spec["subject"] else folder_of(folder)
+        if parts_of := sorted(name for name in source.entries if sync.PART.fullmatch(name)):
+            raise Refused(f"{folder}: split into parts already ({', '.join(parts_of)}), where place lists no new field "
+                          f"or subfield; make {group.path} by hand, or flatten {folder} first")
         hrefs = [href for _, href, _ in source.items]
         line = item_line(group, folder)
         rank = siblings.index(group.path)
@@ -1687,7 +1701,7 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
         holder, base_name = page.removesuffix("/README.md").rsplit("/", 1)
         entry = folder_of(holder).entry(base_name)
         edit(holder)["gone"].add(entry.page)
-        if holder in parts:
+        if mode == "place" and sync.PART.fullmatch(PurePosixPath(holder).name):
             # The copy of the part's list on the page of the folder it splits loses the item too.
             folder, part = holder.rsplit("/", 1)
             edit(folder)["gone"].add(f"{part}/{entry.page}")
@@ -1721,30 +1735,57 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
             single_moves.append((page, f"{group.path}/{name}"))
             group.children.append(listed(page, name, group.path))
 
-    # The pages right in each field the plan places in whose modules the taxonomy places in a topic of that field, and
-    # the plan does not place: a topic of one page has its page right in its field (generate_wiki.topic_node), so a
-    # topic the plan makes a folder for takes such a page into it.
+    def containers(to: str) -> list[str]:
+        """The field or subfield *to* and, for place, its parts and theirs, in order (sync_wiki.parts): where the
+        generator finds a topic's folder, the first that holds it, and where it makes a new one, the last
+        (sync_wiki.kept_layout)."""
+        if mode != "place" or not (under(to) / "README.md").is_file():
+            return [to]
+        return [path.relative_to(wiki.ROADMAP).as_posix() for path in sync.parts(under(to))]
+
+    # The pages right in each field the plan places in, or right in one of its parts, whose modules the taxonomy places
+    # in a topic of that field, and the plan does not place: a topic of one page has its page right in its field
+    # (generate_wiki.topic_node), so a topic the plan makes a folder for takes such a page into it.
     loose: dict[tuple[str, str], list[tuple[str, str]]] = {}
     field_rows: dict[str, tuple[int, dict]] = {}
+    field_of: dict[str, str] = {}
     for to in dict.fromkeys(spot["to"] for spot in placements.values()):
         if under(to).is_dir():
-            direct = {f"{to}/{name}" for name in os.listdir(under(to))
-                      if name.endswith(".md") and name != "README.md" and not (under(to) / name).is_symlink()}
+            direct = {f"{at}/{name}": to for at in containers(to) for name in os.listdir(under(at))
+                      if name.endswith(".md") and name != "README.md" and not (under(at) / name).is_symlink()}
+            field_of.update(direct)
             field_rows.update((page, row) for page, row in folder_rows(to).items() if page in direct)
     for page, module in sorted(page_modules(field_rows).items()):
         spot = wiki.placement(module, after["placements"])
-        topic = (page.rsplit("/", 1)[0], spot[1].get("title")) if spot and spot[1].get("to") else None
+        topic = (field_of[page], spot[1].get("title")) if spot and spot[1].get("to") else None
         if "/".join(module) not in placements and topic in topic_of.values() and spot[1]["to"] == topic[0]:
             loose.setdefault(topic, []).append((page, "/".join(module)))
             rows[page] = field_rows[page]
 
     sizes: dict[str, tuple[int, str | None]] = {}
+    # The items each part gains, for the copy of its list on its field's page; and the last parts new topics go in.
+    copies: dict[str, list[str]] = {}
+    fresh: set[str] = set()
     for topic in dict.fromkeys(topic_of[module] for module in placements):
         if topic not in units:
             continue
         to, title = topic
         found = units[topic]
-        folder = f"{to}/{named.get(topic) or wiki.slugify(title)}"
+        # Where the topic's folder is or goes, as the generator finds it: in the field or in the first of its parts
+        # that holds it; a new one where the topic's one page sits in a part, else in the last part.
+        name = named.get(topic) or wiki.slugify(title)
+        spots = containers(to)
+        folder = next((f"{at}/{name}" for at in spots if (under(f"{at}/{name}") / "README.md").is_file()), None)
+        at = (folder.rsplit("/", 1)[0] if folder else next(
+            (at for at in spots if any(page.rsplit("/", 1)[0] == at for page, _ in loose.get(topic, []))), spots[-1]))
+        folder = folder or f"{at}/{name}"
+        if at.count("/") > to.count("/") + 1:
+            raise Refused(f"topic {title!r}: its folder is or would be in {at}, a part of a part of {to}, whose lists "
+                          "this does not edit; place it by hand")
+        if at != to and named.get(topic):
+            raise Refused(f"topic {title!r}: its folder is or would be in {at}, a part of {to}, where a topic's folder "
+                          f"takes its title's slug, {wiki.slugify(title)!r}: a placement's \"folder\" names only a "
+                          "folder right in its field (generate_wiki.missing_folders)")
         if here := sorted(page for page, module in modules.items()
                           if page.startswith(f"{folder}/") and topic_of[module] == topic):
             raise Refused(f"topic {title!r}: its folder {folder}/ holds its pages already ({', '.join(here[:3])}); "
@@ -1768,13 +1809,17 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
             continue
         if os.path.lexists(under(folder)) or os.path.lexists(under(folder + ".md")):
             raise Refused(f"{folder}: exists, and is no folder of topic {title!r} (it has no folder page)")
-        names_in(to).add(PurePosixPath(folder).name)
+        names_in(at).add(name)
         if joining := [("page", [page], module)
                        for page, module in sorted(loose.get(topic, []), key=lambda item: listed_at(item[0]))]:
-            # The topic's pages right in its field join the folder it gets, listed before what the plan brings.
+            # The topic's pages right in its field, or in its parts, join the folder it gets, listed before what the
+            # plan brings.
             found = joining + found
-            grown[to] -= len(joining)
+            for page, _ in loose[topic]:
+                grown[page.rsplit("/", 1)[0]] -= 1
             notes.append(f"topic {title!r}: its {len(joining)} pages right in {to} join its folder")
+        elif at != to:
+            fresh.add(at)
         if len(found) > 1:
             group = Group(folder, title, None)
             group.children = [put_unit(unit, folder) for unit in found]
@@ -1783,28 +1828,30 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
             holder = found[0][1]
             folder_moves.append((f"{holder}/README.md", f"{folder}/README.md"))
             new_of[holder] = folder
-            listed(f"{holder}/README.md", PurePosixPath(holder).name, to)
+            listed(f"{holder}/README.md", PurePosixPath(holder).name, at)
             edit(holder)["title"] = title
-            shown = Entry(PurePosixPath(folder).name, True, title, at=to)
+            shown = Entry(name, True, title, at=at)
         elif found[0][0] == "pages":
             group = Group(folder, title, "module")
             fill(group, found[0][1])
             shown = group
         else:
-            names_in(to).discard(PurePosixPath(folder).name)
+            names_in(at).discard(name)
             (page,) = found[0][1]
-            name = free_name(PurePosixPath(page).stem, names_in(to), ".md")
-            single_moves.append((page, f"{to}/{name}"))
-            shown = listed(page, name, to)
+            page_name = free_name(PurePosixPath(page).stem, names_in(at), ".md")
+            single_moves.append((page, f"{at}/{page_name}"))
+            shown = listed(page, page_name, at)
         notes.append(f"topic {title!r}: new, " + (f"{folder}/" if isinstance(shown, Group) or shown.folder else
-                                                   f"its one page right in {to}") + f", with {len(found)} entries")
+                                                   f"its one page right in {at}") + f", with {len(found)} entries")
         if isinstance(shown, Group):
             (parent.children if parent else groups).append(shown)
         elif parent:
             parent.children.append(shown)
         if not parent:
-            edit(to)["added"].append((item_line(shown, to), title))
-            grown[to] += 1
+            edit(at)["added"].append((item_line(shown, at), title))
+            grown[at] += 1
+            if at != to:
+                copies.setdefault(at, []).append(item_line(shown, to))
 
     # A folder the plan empties (a not-yet-classified folder or one of its parts, or a topic folder replace empties)
     # goes, with its row, and its item leaves its parent's page, with a heading that has nothing left under it
@@ -1830,6 +1877,23 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
         notes.append(f"{folder}: emptied, so its folder page and row go, and its "
                      f"{'section' if folder in parts else 'item'} on {parent}/README.md")
 
+    # The copy of a part's list on its field's page takes the items the part's own page gains, after the last item it
+    # keeps there, else before its first, as the part's page lists them after its last; a field's page that lists the
+    # part as an item, with no copy, is left as it is.
+    for part, lines in copies.items():
+        field, name = part.rsplit("/", 1)
+        source, spec = folder_of(field), edit(field)
+        copied = [href for _, href, _ in source.items
+                  if href.startswith(f"{name}/") and sync.destination(href) == "part"]
+        keeping = [href for href in copied if href not in spec["gone"]]
+        if keeping or copied:
+            spec["beside"] += [(line, "after", keeping[-1]) if keeping else (line, "before", copied[0])
+                               for line in lines]
+        elif any((match := sync.PART_HEADING.match(row)) and match.group(2) == f"{name}/README.md"
+                 for row in source.body.split("\n")):
+            raise Refused(f"{field}/README.md: the section of {name} lists none of its entries, so it cannot take "
+                          f"what {name} gains; refresh its copy (sync_wiki.with_part_lists) first")
+
     # The folder pages that exist and change: a folder that moves is edited where it lands.
     plan_edits: list[Edit] = []
     for old, spec in edits.items():
@@ -1850,6 +1914,12 @@ def place_plan(plan_path: Path, options: argparse.Namespace, mode: str = "place"
     for path, more in grown.items():
         if path not in made:
             sizes[path] = (len(folder_of(path).entries) + more, navigation_of(folder_of(path)))
+    # A new topic goes in the last part of a field split into parts, which place fills up to generate_wiki's size of a
+    # part and never past it: it starts no new part.
+    if full := [f"{part} ({sizes[part][0]} entries)" for part in sorted(fresh) if sizes[part][0] > wiki.MAX_CHILDREN]:
+        raise Refused("these last parts would hold more entries than generate_wiki puts in a part "
+                      f"({wiki.MAX_CHILDREN}) once placed: {', '.join(full)}; place starts no new part: regroup the "
+                      "field first")
     sizes.update({group.path: (len(group.children), group.navigation) for group in new_folders})
     over = [f"{path} ({size} entries, more than {wiki.MAX_MODULE_CHILDREN if navigation == 'module' else LARGE})"
             for path, (size, navigation) in sorted(sizes.items())
