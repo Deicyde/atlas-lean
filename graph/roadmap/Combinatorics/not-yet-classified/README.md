@@ -234,8 +234,6 @@ Topics added since this subject's fields were last revised, listed here until an
 - [The smoothed Komlós theorem](tendsto-measure-discrepancy-add-gaussian.md)
 - [Level Rook Level Counts](level-rook-level-card-eq.md)
 - [Level Rook Append](sum-level-rook-placements-append.md)
-- [Two Part Sizes](card-two-part-sizes-add-sigma-mod-eq-zer.md)
-- [Choose Dvd Classification](choose-sub-one-dvd-mul-iff.md)
 - [Relatively Dense Nat Density](eventually-le-card-filter-mem-icc-div-of.md)
 - [Bounded Coin Representation](exists-sum-mul-eq-prod-succ-le.md)
 - [Sum Choose Div Identity](sum-icc-choose-div-eq-choose-div.md)
