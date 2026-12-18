@@ -4,6 +4,7 @@
 - [Chapter4](chapter4/README.md)
 - [Chapter5](chapter5/README.md)
 - [Adiabatic Evolution](adiabatic-evolution/README.md)
+- [Conditional Fourier Peak](conditional-fourier-peak/README.md)
 - [Shor Factoring](shor-factoring/README.md)
 - [Random-sampling error bound for the full BB84 test event](card-powerset-card-filter-inter-lt-and-l.md)
 - [Simultaneous diagonalization theorem](commute-iff-exists-orthonormal-basis-for.md)

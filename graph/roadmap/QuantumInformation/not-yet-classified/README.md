@@ -8,6 +8,7 @@ Topics added since this subject's fields were last revised, listed here until an
 - [Chapter4](part-01/chapter4/README.md)
 - [Chapter5](part-01/chapter5/README.md)
 - [Adiabatic Evolution](part-01/adiabatic-evolution/README.md)
+- [Conditional Fourier Peak](part-01/conditional-fourier-peak/README.md)
 - [Shor Factoring](part-01/shor-factoring/README.md)
 - [Random-sampling error bound for the full BB84 test event](part-01/card-powerset-card-filter-inter-lt-and-l.md)
 - [Simultaneous diagonalization theorem](part-01/commute-iff-exists-orthonormal-basis-for.md)
