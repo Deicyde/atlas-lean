@@ -360,6 +360,19 @@ private noncomputable def smallerEquilibrium (P : ResponseThresholdColony (Fin 2
   ![P.sizeMinusStar, P.insideStar, P.γ 0 / (P.α 0 * P.insideStar),
     P.γ 1 / (P.α 1 * (1 - P.insideStar))]
 
+/-- For `μ₁ < μ₂` and `x ∈ (0, 1)`, the mean mortality `μ₁ x + μ₂ (1 - x)` lies strictly between
+`μ₁` and `μ₂`. -/
+private theorem mean_mortality_mem_Ioo (hμ : P.μ 0 < P.μ 1) {x : ℝ} (hx : x ∈ Ioo 0 1) :
+    P.μ 0 * x + P.μ 1 * (1 - x) ∈ Ioo (P.μ 0) (P.μ 1) :=
+  (Convex.mem_Ioo hμ).2 ⟨x, 1 - x, hx.1, sub_pos.mpr hx.2, by ring,
+    by rw [mul_comm x (P.μ 0), mul_comm (1 - x) (P.μ 1)]⟩
+
+/-- If `b > 0` and `4 b μ₂² < r²`, then `4 b m² < r²` for every `m` with `0 < m ≤ μ₂`. -/
+private theorem four_mul_sq_lt_of_le (hb : 0 < P.b) (hH : 4 * P.b * P.μ 1 ^ 2 < P.r ^ 2)
+    {m : ℝ} (hm : 0 < m) (hm' : m ≤ P.μ 1) : 4 * P.b * m ^ 2 < P.r ^ 2 := by
+  have : m ^ 2 ≤ P.μ 1 ^ 2 := pow_le_pow_left₀ hm.le hm' 2
+  nlinarith
+
 private theorem smaller_facts (hP : P.Positive) (hs : P.s = 2) (hμ : P.μ 0 < P.μ 1)
     (hH : 4 * P.b * P.μ 1 ^ 2 < P.r ^ 2) :
     P.insideStar ∈ Ioo 0 1 ∧
@@ -373,13 +386,9 @@ private theorem smaller_facts (hP : P.Positive) (hs : P.s = 2) (hμ : P.μ 0 < P
     div_pos (relativeDemand_pos hP 1) (relativeDemand_pos hP 0)
   obtain ⟨hxs, hgap⟩ := insideAllocation_spec (hμp 0) (hμp 1) hρ
   have hxs' : P.insideStar ∈ Ioo 0 1 := hxs
-  obtain ⟨hlo, hhi⟩ : P.μ 0 < P.μ 0 * P.insideStar + P.μ 1 * (1 - P.insideStar) ∧
-      P.μ 0 * P.insideStar + P.μ 1 * (1 - P.insideStar) < P.μ 1 := by
-    constructor <;> nlinarith [hxs'.1, hxs'.2]
+  obtain ⟨hlo, hhi⟩ := mean_mortality_mem_Ioo hμ hxs'
   have hμbar : 0 < P.μ 0 * P.insideStar + P.μ 1 * (1 - P.insideStar) := (hμp 0).trans hlo
-  have hD : 4 * P.b * (P.μ 0 * P.insideStar + P.μ 1 * (1 - P.insideStar)) ^ 2 < P.r ^ 2 := by
-    have : (P.μ 0 * P.insideStar + P.μ 1 * (1 - P.insideStar)) ^ 2 < P.μ 1 ^ 2 := by nlinarith
-    nlinarith
+  have hD := four_mul_sq_lt_of_le hb hH hμbar hhi.le
   obtain ⟨hNm, hNlt, hiff⟩ := colonySize_spec hr hb hμbar hD
   have hprod := colonySizeMinus_mul_colonySizePlus hμbar hD
   refine ⟨hxs, hgap, hNm, ?_, ?_⟩
@@ -860,21 +869,14 @@ theorem two_task_allocation (hP : P.Positive) (hs : P.s = 2) (hμ : P.μ 0 < P.�
   obtain ⟨hr, hb, -, hμp, -, -, -⟩ := hP'
   have hH' : 4 * P.b * P.μ 1 ^ 2 < P.r ^ 2 := (alleeGap_criticalSize_neg_iff hs (hμp 1)).1 hH
   have hρ : 0 < ρ := div_pos (relativeDemand_pos hP 1) (relativeDemand_pos hP 0)
-  obtain ⟨hxs, hgap⟩ := insideAllocation_spec (hμp 0) (hμp 1) hρ
-  obtain ⟨hlo, hhi⟩ : P.μ 0 < μ ∧ μ < P.μ 1 := by
-    simp only [μ]
-    constructor <;> nlinarith [hxs.1, hxs.2]
+  obtain ⟨hxs, hgap, hNm, hΦm, -⟩ := smaller_facts hP hs hμ hH'
+  obtain ⟨hlo, hhi⟩ : P.μ 0 < μ ∧ μ < P.μ 1 := mean_mortality_mem_Ioo hμ hxs
   have hμpos : 0 < μ := (hμp 0).trans hlo
-  have hD : 4 * P.b * μ ^ 2 < P.r ^ 2 := by
-    have : μ ^ 2 < P.μ 1 ^ 2 := by nlinarith
-    nlinarith
-  obtain ⟨hNm, hNlt, hiff⟩ := colonySize_spec hr hb hμpos hD
+  have hD : 4 * P.b * μ ^ 2 < P.r ^ 2 := four_mul_sq_lt_of_le hb hH' hμpos hhi.le
+  obtain ⟨-, hNlt, hiff⟩ := colonySize_spec hr hb hμpos hD
   have hΦp : P.recruitment (colonySizePlus P.r P.b μ) = P.μ 0 * x₁ + P.μ 1 * (1 - x₁) := by
     rw [recruitment_of_two hs]
     exact (hiff _ (hNm.trans hNlt)).2 (Or.inr rfl)
-  have hΦm : P.recruitment (colonySizeMinus P.r P.b μ) = P.μ 0 * x₁ + P.μ 1 * (1 - x₁) := by
-    rw [recruitment_of_two hs]
-    exact (hiff _ hNm).2 (Or.inl rfl)
   refine ⟨⟨hxs, fun x hx => ?_⟩,
     ⟨hNm, hNlt, twoTaskPoint_mem_stateSpace hP (hNm.trans hNlt).le hxs,
       colonyField_twoTaskPoint_eq_zero hP hxs hΦp hgap,
@@ -891,16 +893,9 @@ theorem two_task_allocation (hP : P.Positive) (hs : P.s = 2) (hμ : P.μ 0 < P.�
       insideAllocation_strictAntiOn_mortality_inside (hμp 1) hρ⟩⟩
   · rw [← allocationGap_eq_zero_iff (hμp 1) hx]
     exact ⟨fun h => eq_insideAllocation (hμp 0) (hμp 1) hρ hx h, fun h => h ▸ hgap⟩
-  · have hdom : ∀ m, 0 < m → m ≤ P.μ 1 → m ∈ {μ | 0 < μ ∧ 4 * P.b * μ ^ 2 ≤ P.r ^ 2} :=
-      fun m hm hm' => ⟨hm, by
-        have : m ^ 2 ≤ P.μ 1 ^ 2 := pow_le_pow_left₀ hm.le hm' 2
-        nlinarith⟩
-    exact colonySizePlus_strictAntiOn hr hb (hdom μ hμpos hhi.le) (hdom _ (hμp 1) le_rfl) hhi
-  · have hdom : ∀ m, 0 < m → m ≤ P.μ 1 → m ∈ {μ | 0 < μ ∧ 4 * P.b * μ ^ 2 ≤ P.r ^ 2} :=
-      fun m hm hm' => ⟨hm, by
-        have : m ^ 2 ≤ P.μ 1 ^ 2 := pow_le_pow_left₀ hm.le hm' 2
-        nlinarith⟩
-    exact colonySizePlus_strictAntiOn hr hb (hdom _ (hμp 0) hμ.le) (hdom μ hμpos hhi.le) hlo
+  · exact colonySizePlus_strictAntiOn hr hb ⟨hμpos, hD.le⟩ ⟨hμp 1, hH'.le⟩ hhi
+  · exact colonySizePlus_strictAntiOn hr hb
+      ⟨hμp 0, (four_mul_sq_lt_of_le hb hH' (hμp 0) hμ.le).le⟩ ⟨hμpos, hD.le⟩ hlo
   · have hσ0 : (0 : ℝ) < σ := hσ
     have hσ'0 : (0 : ℝ) < σ' := hσ'
     exact insideAllocation_strictAntiOn_ratio (hμp 0) (hμp 1) (inv_pos.2 hσ'0) (inv_pos.2 hσ0)
