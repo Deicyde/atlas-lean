@@ -1,6 +1,5 @@
 # Basic
 
-- [Projection-valued measure with strong countable additivity](projection-valued-measure.md)
 - [Orthogonal projection property for every PVM value](is-star-projection.md)
 - [PVM equality from measurable-set values](ext-measurable.md)
 - [Vector measure obtained by evaluating a PVM](apply-vector-measure.md)
