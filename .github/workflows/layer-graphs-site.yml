@@ -1,4 +1,6 @@
 name: Layer graphs site
+# A preview of atlas-lean PR #58603 (web/layer-graphs): web/ at that branch's commit, built as the
+# public site with the newest published data bundle, screenshotted, and published on this fork's Pages.
 on:
   push:
     branches: [site/layer-graphs]
@@ -8,43 +10,105 @@ permissions:
 jobs:
   site:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    permissions:
-      # A draft release, the second place the packed site can come from, is visible only to a token that can write.
-      contents: write
+    timeout-minutes: 60
     env:
-      # The trough run that built and packed this site (the map with arrows at every level, on atlas-lean main
-      # 7d8646a9 with the 12-06 Lean facts), and its artifact.
-      TROUGH_RUN: "49357694481"
-      ARTIFACT: layer-graphs-pages
+      SITE_COMMIT: 92cffcc4109b7e20fd892d5f39cc6b5b7cb6a02d
+      DATA_RELEASE: website-data-cd96fa98fb46ca83d64cc02e5669597966a41152
+      DATA_SHA256: bc8e2677f35ed5143f9e0c76dbe8a5fc2b40e18752439fb075843723c778760a
     steps:
-      - name: Download the packed site
+      - name: Check out web/ at the PR's commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SITE_COMMIT }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            web
+            publications
+
+      - name: Fetch the data bundle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -uo pipefail
-          zip="$RUNNER_TEMP/site-pages.zip"
-          id="$(gh api "repos/Deicyde/trough/actions/runs/$TROUGH_RUN/artifacts" --jq ".artifacts[] | select(.name == \"$ARTIFACT\") | .id" 2>&1)"
-          echo "trough artifact: $id"
-          if [[ "$id" =~ ^[0-9]+$ ]] && gh api "repos/Deicyde/trough/actions/artifacts/$id/zip" > "$zip"; then
-            echo "Downloaded from trough run $TROUGH_RUN."
-          else
-            echo "This token cannot read trough's artifact; reading this fork's draft release instead."
-            asset="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=50" --jq '[.[] | select(.name == "layer-graphs-site") | .assets[] | select(.name == "site-pages.zip") | .id][0] // empty')"
-            test -n "$asset" || { echo "::error::no draft release asset either"; exit 1; }
-            gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset" -H 'Accept: application/octet-stream' > "$zip" || exit 1
-          fi
-          set -e
-          mkdir site-pages
-          unzip -q "$zip" -d site-pages
-          echo "files: $(find site-pages -type f | wc -l)"
-          du -sh site-pages
-          test -f site-pages/index.html
+          set -euo pipefail
+          dir="$RUNNER_TEMP/bundle"; mkdir -p "$dir"
+          gh release download "$DATA_RELEASE" --repo facebookresearch/atlas-lean --pattern site-data.tar.gz --dir "$dir"
+          echo "$DATA_SHA256  $dir/site-data.tar.gz" | sha256sum --check --strict
+          tar --extract --gzip --file "$dir/site-data.tar.gz" --directory "$dir" --no-same-owner --no-same-permissions
+          echo "DATA=$dir/site-data" >> "$GITHUB_ENV"
+          jq -c '{schema, commit}' "$dir/site-data/manifest.json"
+
+      - name: Build the public site
+        env:
+          ATLAS_BUILD: public
+        run: |
+          set -euo pipefail
+          cp -R "$DATA/static/." web/static/
+          node --version
+          npm --prefix web ci --ignore-scripts --no-audit --no-fund
+          npm --prefix web run build
+          cp -R "$DATA/root/." web/build/
+          touch web/build/.nojekyll
+          bytes="$(du --summarize --bytes web/build | cut -f1)"
+          echo "The site has $(find web/build -type f | wc -l) files, $bytes bytes."
+          (( bytes <= 950000000 ))
+
+      - name: Screenshots of the Graph page
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          npm --prefix web run serve > "$RUNNER_TEMP/serve.log" 2>&1 &
+          for i in $(seq 60); do
+            if python3 -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/atlas-lean/explorer')" 2>/dev/null; then break; fi
+            sleep 2
+          done
+          python3 -m pip install --quiet playwright==1.49.1
+          python3 -m playwright install --with-deps chromium > /dev/null
+          mkdir -p shots
+          cat > "$RUNNER_TEMP/shots.py" <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+
+          SIZES = [(1440, 900), (900, 780), (390, 700)]
+          BASE = "http://127.0.0.1:3000/atlas-lean/explorer"
+          summary = []
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for w, h in SIZES:
+                  for syllabus in (False, True):
+                      page = browser.new_page(viewport={"width": w, "height": h})
+                      errors = []
+                      page.on("pageerror", lambda e: errors.append(str(e)))
+                      page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+                      page.goto(BASE + ("#syllabus=on" if syllabus else ""), wait_until="networkidle")
+                      page.wait_for_timeout(8000)
+                      name = f"graph-{w}x{h}-{'syllabus' if syllabus else 'default'}.png"
+                      page.screenshot(path=f"shots/{name}")
+                      summary.append({
+                          "shot": name,
+                          "region_routes": page.evaluate("document.querySelectorAll('path.pm-part-route').length"),
+                          "parts": page.evaluate("document.querySelectorAll('.pm-part').length"),
+                          "errors": errors,
+                      })
+                      page.close()
+              browser.close()
+          json.dump(summary, open("shots/summary.json", "w"), indent=1)
+          print(json.dumps(summary, indent=1))
+          PY
+          python3 "$RUNNER_TEMP/shots.py"
+
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: graph-shots
+          path: shots
+          if-no-files-found: warn
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: site-pages
+          path: web/build
 
   deploy:
     needs: site
