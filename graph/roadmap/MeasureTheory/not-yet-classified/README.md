@@ -34,3 +34,4 @@ Topics added since this subject's fields were last revised, listed here until an
 - [Compact Scalar Separation](eq-zero-of-compact-scalar-integrals-eq-z.md)
 - [Eigenvalue Ratio Bound](s-inf-ratio-le-and-le-s-sup-ratio-of-eig.md)
 - [Schur test](lintegral-lintegral-mul-sq-le-of-kernel.md)
+- [Continuous functions on $[0,1]$ are not complete for the $L^2$ norm](injective-and-not-is-complete.md)

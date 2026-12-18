@@ -24,3 +24,4 @@ Thermodynamic states and balances, power and refrigeration cycles, exergy, and c
 - [Linear irreversible transport and Onsager reciprocal relations](linear-irreversible-transport-and-onsager/README.md)
 - [Heat conduction and extended surfaces](heat-conduction-and-extended-surfaces/README.md)
 - [Multizone building heat and ventilation balances](multizone-building-heat-and-ventilation-balances/README.md)
+- [Transient conduction in a finite bar](transient-conduction-in-a-finite-bar/README.md)
