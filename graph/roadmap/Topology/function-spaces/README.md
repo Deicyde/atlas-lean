@@ -5,3 +5,4 @@ Spaces of continuous maps with the compact-open topology, bounded continuous fun
 - [Compact-open maps into a discrete space](discrete-topology-of-compact-domain.md)
 - [Uniform approximation and function algebras](uniform-approximation-and-function-algebras/README.md)
 - [Stone–Weierstrass theorem](stone-weierstrass-theorem/README.md)
+- [Completeness of bounded continuous maps into a closed Euclidean set](completeness-of-bounded-continuous-maps.md)
