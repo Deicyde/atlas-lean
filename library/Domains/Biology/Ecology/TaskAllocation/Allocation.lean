@@ -150,51 +150,44 @@ private theorem insideAllocation_lt {μ₁ μ₂ ρ : ℝ} (hμ₁ : 0 < μ₁) 
     linarith
   · linarith [allocationGap_strictAntiOn hμ₁.le hμ₂ hρ.le hy hx h]
 
--- The inside allocation decreases with `ρ = D̂₂ / D̂₁`.
-theorem insideAllocation_strictAntiOn_ratio {μ₁ μ₂ : ℝ} (hμ₁ : 0 < μ₁) (hμ₂ : 0 < μ₂) :
-    StrictAntiOn (insideAllocation μ₁ μ₂) (Ioi 0) := by
-  intro ρ hρ ρ' hρ' hlt
+/-- If `0 < μ₁`, `0 < μ₁'`, `0 < μ₂`, `0 < ρ`, `0 < ρ'`, `ρ ≤ ρ'` and `μ₁ ρ < μ₁' ρ'`, then
+the inside allocation for `(μ₁', ρ')` lies below the one for `(μ₁, ρ)`. -/
+private theorem insideAllocation_lt_of_mul_lt {μ₁ μ₁' μ₂ ρ ρ' : ℝ} (hμ₁ : 0 < μ₁) (hμ₁' : 0 < μ₁')
+    (hμ₂ : 0 < μ₂) (hρ : 0 < ρ) (hρ' : 0 < ρ') (hle : ρ ≤ ρ') (hmul : μ₁ * ρ < μ₁' * ρ') :
+    insideAllocation μ₁' μ₂ ρ' < insideAllocation μ₁ μ₂ ρ := by
   obtain ⟨hx, hgx⟩ := insideAllocation_spec hμ₁ hμ₂ hρ
   set x := insideAllocation μ₁ μ₂ ρ
-  refine insideAllocation_lt hμ₁ hμ₂ hρ' hx ?_
+  refine insideAllocation_lt hμ₁' hμ₂ hρ' hx ?_
   have hx1 : 0 < 1 - x := sub_pos.2 hx.2
   have hx0 : x ≠ 0 := hx.1.ne'
   have hx1' : 1 - x ≠ 0 := hx1.ne'
   have hμ₂' : μ₂ ≠ 0 := hμ₂.ne'
-  have e : allocationGap μ₁ μ₂ ρ' x = allocationGap μ₁ μ₂ ρ x -
-      (ρ' - ρ) * (μ₁ / μ₂ * (x / (1 - x)) + x / μ₂) := by
+  have e : allocationGap μ₁' μ₂ ρ' x = allocationGap μ₁ μ₂ ρ x -
+      ((μ₁' * ρ' - μ₁ * ρ) / μ₂ * (x / (1 - x)) + (ρ' - ρ) * (x / μ₂)) := by
     unfold allocationGap
     field_simp
     ring
   rw [e, hgx]
-  have : 0 < (ρ' - ρ) * (μ₁ / μ₂ * (x / (1 - x)) + x / μ₂) := by
-    have := hx.1
-    have : 0 < ρ' - ρ := sub_pos.2 hlt
+  have := hx.1
+  have : 0 < (μ₁' * ρ' - μ₁ * ρ) / μ₂ * (x / (1 - x)) := by
+    have : 0 < μ₁' * ρ' - μ₁ * ρ := sub_pos.2 hmul
+    positivity
+  have : 0 ≤ (ρ' - ρ) * (x / μ₂) := by
+    have : 0 ≤ ρ' - ρ := sub_nonneg.2 hle
     positivity
   linarith
+
+-- The inside allocation decreases with `ρ = D̂₂ / D̂₁`.
+theorem insideAllocation_strictAntiOn_ratio {μ₁ μ₂ : ℝ} (hμ₁ : 0 < μ₁) (hμ₂ : 0 < μ₂) :
+    StrictAntiOn (insideAllocation μ₁ μ₂) (Ioi 0) := by
+  intro ρ hρ ρ' hρ' hlt
+  exact insideAllocation_lt_of_mul_lt hμ₁ hμ₁ hμ₂ hρ hρ' hlt.le (mul_lt_mul_of_pos_left hlt hμ₁)
 
 -- The inside allocation decreases with `μ₁`.
 theorem insideAllocation_strictAntiOn_mortality_inside {μ₂ ρ : ℝ} (hμ₂ : 0 < μ₂) (hρ : 0 < ρ) :
     StrictAntiOn (fun μ₁ => insideAllocation μ₁ μ₂ ρ) (Ioi 0) := by
   intro μ₁ hμ₁ μ₁' hμ₁' hlt
-  obtain ⟨hx, hgx⟩ := insideAllocation_spec hμ₁ hμ₂ hρ
-  set x := insideAllocation μ₁ μ₂ ρ
-  refine insideAllocation_lt hμ₁' hμ₂ hρ hx ?_
-  have hx1 : 0 < 1 - x := sub_pos.2 hx.2
-  have hx0 : x ≠ 0 := hx.1.ne'
-  have hx1' : 1 - x ≠ 0 := hx1.ne'
-  have hμ₂' : μ₂ ≠ 0 := hμ₂.ne'
-  have e : allocationGap μ₁' μ₂ ρ x = allocationGap μ₁ μ₂ ρ x -
-      (μ₁' - μ₁) * (ρ / μ₂ * (x / (1 - x))) := by
-    unfold allocationGap
-    field_simp
-    ring
-  rw [e, hgx]
-  have : 0 < (μ₁' - μ₁) * (ρ / μ₂ * (x / (1 - x))) := by
-    have := hx.1
-    have : 0 < μ₁' - μ₁ := sub_pos.2 hlt
-    positivity
-  linarith
+  exact insideAllocation_lt_of_mul_lt hμ₁ hμ₁' hμ₂ hρ hρ le_rfl (mul_lt_mul_of_pos_right hlt hρ)
 
 -- The inside allocation increases with `μ₂`.
 theorem insideAllocation_strictMonoOn_mortality_outside {μ₁ ρ : ℝ} (hμ₁ : 0 < μ₁) (hρ : 0 < ρ) :
@@ -246,31 +239,15 @@ theorem colonySize_spec {r b μ : ℝ} (hr : 0 < r) (hb : 0 < b) (hμ : 0 < μ)
     exact (Real.sqrt_lt' hr).2 (by nlinarith [mul_pos hb (pow_pos hμ 2)])
   refine ⟨div_pos (by linarith) (by positivity), div_lt_div_of_pos_right (by linarith)
     (by positivity), fun N hN => ?_⟩
-  have hfac : μ * ((N - colonySizeMinus r b μ) * (N - colonySizePlus r b μ)) =
-      μ * N ^ 2 - r * N + b * μ := by
-    unfold colonySizeMinus colonySizePlus
-    rw [← hSdef]
-    field_simp
-    ring_nf
-    rw [hS2]
+  have hdisc : discrim μ (-r) (b * μ) = S * S := by
+    rw [discrim, ← sq, hS2]
     ring
   have hden : 0 < b + N ^ 2 := by positivity
-  rw [div_eq_iff hden.ne']
-  constructor
-  · intro h
-    have : μ * ((N - colonySizeMinus r b μ) * (N - colonySizePlus r b μ)) = 0 := by
-      rw [hfac]
-      linarith
-    rcases mul_eq_zero.1 ((mul_eq_zero.1 this).resolve_left hμ.ne') with h1 | h1
-    · exact Or.inl (by linarith)
-    · exact Or.inr (by linarith)
-  · rintro (h | h)
-    · have : μ * ((N - colonySizeMinus r b μ) * (N - colonySizePlus r b μ)) = 0 := by
-        rw [h, sub_self, zero_mul, mul_zero]
-      linarith
-    · have : μ * ((N - colonySizeMinus r b μ) * (N - colonySizePlus r b μ)) = 0 := by
-        rw [h, sub_self, mul_zero, mul_zero]
-      linarith
+  rw [div_eq_iff hden.ne', or_comm]
+  convert quadratic_eq_zero_iff hμ.ne' hdisc N using 1
+  · constructor <;> intro h <;> linarith
+  · rw [neg_neg]
+    rfl
 
 theorem colonySizeMinus_mul_colonySizePlus {r b μ : ℝ} (hμ : 0 < μ)
     (hD : 4 * b * μ ^ 2 < r ^ 2) : colonySizeMinus r b μ * colonySizePlus r b μ = b := by
@@ -315,25 +292,25 @@ theorem allocationThreshold_spec {μ₁ ρ : ℝ} (hμ₁ : 0 < μ₁) (hρ : 0 
     rw [hSdef]
     exact (Real.sqrt_lt' (by positivity)).2 (by nlinarith)
   have hρ1 : 0 < 1 + ρ := by linarith
-  -- the factorization through the other root
-  have hfac : ∀ y, y ^ 2 - (ρ * (1 + μ₁) + 2) / (1 + ρ) * y + 1 / (1 + ρ) =
-      (y - allocationThreshold μ₁ ρ) * (y - (ρ * (1 + μ₁) + 2 + S) / (2 * (1 + ρ))) := by
-    intro y
-    unfold allocationThreshold
-    rw [← hSdef]
-    field_simp
-    ring_nf
-    rw [hS2]
+  -- the two roots of the quadratic
+  have hdisc : discrim (1 + ρ) (-(ρ * (1 + μ₁) + 2)) 1 = S * S := by
+    rw [discrim, ← sq, hS2]
     ring
-  refine ⟨by rw [hfac, sub_self, zero_mul], fun y hy => ?_, ?_, ?_⟩
-  · rw [hfac] at hy
-    rcases mul_eq_zero.1 hy with h | h
-    · linarith
-    · have : allocationThreshold μ₁ ρ ≤ (ρ * (1 + μ₁) + 2 + S) / (2 * (1 + ρ)) := by
-        unfold allocationThreshold
-        rw [← hSdef]
-        exact div_le_div_of_nonneg_right (by linarith) (by positivity)
-      linarith
+  have hq : ∀ y, y ^ 2 - (ρ * (1 + μ₁) + 2) / (1 + ρ) * y + 1 / (1 + ρ) = 0 ↔
+      y = (ρ * (1 + μ₁) + 2 + S) / (2 * (1 + ρ)) ∨ y = allocationThreshold μ₁ ρ := by
+    intro y
+    convert quadratic_eq_zero_iff hρ1.ne' hdisc y using 1
+    · field_simp
+      constructor <;> intro h <;> linarith
+    · rw [neg_neg]
+      rfl
+  refine ⟨(hq _).2 (Or.inr rfl), fun y hy => ?_, ?_, ?_⟩
+  · rcases (hq y).1 hy with h | h
+    · rw [h]
+      unfold allocationThreshold
+      rw [← hSdef]
+      exact div_le_div_of_nonneg_right (by linarith) (by positivity)
+    · exact h.ge
   · unfold allocationThreshold
     rw [← hSdef]
     exact div_pos (by linarith) (by positivity)
@@ -605,23 +582,35 @@ private theorem mem_domain {r b μ μ₂ : ℝ} (hb : 0 < b) (hH : 4 * b * μ₂
   have : μ ^ 2 ≤ μ₂ ^ 2 := by nlinarith
   nlinarith
 
+/-- For `0 < r`, `0 < b`, `4 b μ₂² < r²`, `0 < m ≤ m' < μ₂` and `x' < x` in `[0, 1]`, the larger
+colony size at the weighted mortality `m' x' + μ₂ (1 - x')` lies below the one at
+`m x + μ₂ (1 - x)`. -/
+private theorem colonySizePlus_weighted_lt {r b m m' μ₂ x x' : ℝ} (hr : 0 < r) (hb : 0 < b)
+    (hH : 4 * b * μ₂ ^ 2 < r ^ 2) (hm : 0 < m) (hmm' : m ≤ m') (hm' : m' < μ₂)
+    (hx : x ∈ Icc 0 1) (hx' : x' ∈ Icc 0 1) (hlt : x' < x) :
+    colonySizePlus r b (m' * x' + μ₂ * (1 - x')) < colonySizePlus r b (m * x + μ₂ * (1 - x)) := by
+  apply colonySizePlus_strictAntiOn hr hb
+  · exact mem_domain hb hH (by nlinarith [hx.1, hx.2]) (by nlinarith [hx.1])
+  · exact mem_domain hb hH (by nlinarith [hx'.1, hx'.2]) (by nlinarith [hx'.1])
+  -- `μ₂ - (μ₂ - m) x < μ₂ - (μ₂ - m') x'`
+  have : (μ₂ - m') * x' < (μ₂ - m') * x := mul_lt_mul_of_pos_left hlt (by linarith)
+  have : (μ₂ - m') * x ≤ (μ₂ - m) * x := mul_le_mul_of_nonneg_right (by linarith) hx.1
+  linarith
+
 theorem colonySizePlus_strictMonoOn_inside {r b μ₁ μ₂ : ℝ} (hr : 0 < r) (hb : 0 < b)
     (hμ₁ : 0 < μ₁) (hμ : μ₁ < μ₂) (hH : 4 * b * μ₂ ^ 2 < r ^ 2) :
     StrictMonoOn (fun y => colonySizePlus r b (μ₁ * y + μ₂ * (1 - y))) (Icc 0 1) := by
   intro y hy y' hy' hlt
-  apply colonySizePlus_strictAntiOn hr hb
-  · exact mem_domain hb hH (by nlinarith [hy'.1, hy'.2]) (by nlinarith [hy'.1])
-  · exact mem_domain hb hH (by nlinarith [hy.1, hy.2]) (by nlinarith [hy.1])
-  · nlinarith
+  exact colonySizePlus_weighted_lt hr hb hH hμ₁ le_rfl hμ hy' hy hlt
 
 theorem colonySizePlus_strictAntiOn_outside {r b μ₁ μ₂ : ℝ} (hr : 0 < r) (hb : 0 < b)
     (hμ₁ : 0 < μ₁) (hμ : μ₁ < μ₂) (hH : 4 * b * μ₂ ^ 2 < r ^ 2) :
     StrictAntiOn (fun y => colonySizePlus r b (μ₁ * (1 - y) + μ₂ * y)) (Icc 0 1) := by
   intro y hy y' hy' hlt
-  apply colonySizePlus_strictAntiOn hr hb
-  · exact mem_domain hb hH (by nlinarith [hy.1, hy.2]) (by nlinarith [hy.2])
-  · exact mem_domain hb hH (by nlinarith [hy'.1, hy'.2]) (by nlinarith [hy'.2])
-  · nlinarith
+  have h := colonySizePlus_weighted_lt hr hb hH hμ₁ le_rfl hμ (x := 1 - y) (x' := 1 - y')
+    ⟨by linarith [hy.2], by linarith [hy.1]⟩ ⟨by linarith [hy'.2], by linarith [hy'.1]⟩
+    (by linarith)
+  simpa only [sub_sub_cancel] using h
 
 theorem colonySizePlus_strictAntiOn_mortality_inside {r b μ₂ ρ : ℝ} (hr : 0 < r) (hb : 0 < b)
     (hμ₂ : 0 < μ₂) (hρ : 0 < ρ) (hH : 4 * b * μ₂ ^ 2 < r ^ 2) :
@@ -630,22 +619,8 @@ theorem colonySizePlus_strictAntiOn_mortality_inside {r b μ₂ ρ : ℝ} (hr : 
   intro m hm m' hm' hlt
   obtain ⟨hx, -⟩ := insideAllocation_spec hm.1 hμ₂ hρ
   obtain ⟨hx', -⟩ := insideAllocation_spec hm'.1 hμ₂ hρ
-  have hdec := insideAllocation_strictAntiOn_mortality_inside hμ₂ hρ hm.1 hm'.1 hlt
-  simp only at hdec
-  set x := insideAllocation m μ₂ ρ
-  set x' := insideAllocation m' μ₂ ρ
-  obtain ⟨hlo, hhi⟩ : m < m * x + μ₂ * (1 - x) ∧ m * x + μ₂ * (1 - x) < μ₂ := by
-    constructor <;> nlinarith [hx.1, hx.2, hm.2]
-  obtain ⟨hlo', hhi'⟩ : m' < m' * x' + μ₂ * (1 - x') ∧ m' * x' + μ₂ * (1 - x') < μ₂ := by
-    constructor <;> nlinarith [hx'.1, hx'.2, hm'.2]
-  apply colonySizePlus_strictAntiOn hr hb (mem_domain hb hH (hm.1.trans hlo) hhi.le)
-    (mem_domain hb hH (hm'.1.trans hlo') hhi'.le)
-  -- `μ₂ - (μ₂ - m) x < μ₂ - (μ₂ - m') x'`
-  have h1 : (μ₂ - m') * x' < (μ₂ - m) * x := by
-    have : (μ₂ - m') * x' < (μ₂ - m') * x := mul_lt_mul_of_pos_left hdec (by linarith [hm'.2])
-    have : (μ₂ - m') * x ≤ (μ₂ - m) * x := mul_le_mul_of_nonneg_right (by linarith) hx.1.le
-    linarith
-  nlinarith
+  exact colonySizePlus_weighted_lt hr hb hH hm.1 hlt.le hm'.2 (Ioo_subset_Icc_self hx)
+    (Ioo_subset_Icc_self hx') (insideAllocation_strictAntiOn_mortality_inside hμ₂ hρ hm.1 hm'.1 hlt)
 
 theorem colonySizePlus_strictAntiOn_ratio {r b μ₁ μ₂ : ℝ} (hr : 0 < r) (hb : 0 < b)
     (hμ₁ : 0 < μ₁) (hμ : μ₁ < μ₂) (hH : 4 * b * μ₂ ^ 2 < r ^ 2) :
@@ -655,15 +630,7 @@ theorem colonySizePlus_strictAntiOn_ratio {r b μ₁ μ₂ : ℝ} (hr : 0 < r) (
   have hμ₂ : 0 < μ₂ := hμ₁.trans hμ
   obtain ⟨hx, -⟩ := insideAllocation_spec hμ₁ hμ₂ hρ
   obtain ⟨hx', -⟩ := insideAllocation_spec hμ₁ hμ₂ hρ'
-  have hdec := insideAllocation_strictAntiOn_ratio hμ₁ hμ₂ hρ hρ' hlt
-  set x := insideAllocation μ₁ μ₂ ρ
-  set x' := insideAllocation μ₁ μ₂ ρ'
-  obtain ⟨hlo, hhi⟩ : μ₁ < μ₁ * x + μ₂ * (1 - x) ∧ μ₁ * x + μ₂ * (1 - x) < μ₂ := by
-    constructor <;> nlinarith [hx.1, hx.2]
-  obtain ⟨hlo', hhi'⟩ : μ₁ < μ₁ * x' + μ₂ * (1 - x') ∧ μ₁ * x' + μ₂ * (1 - x') < μ₂ := by
-    constructor <;> nlinarith [hx'.1, hx'.2]
-  apply colonySizePlus_strictAntiOn hr hb (mem_domain hb hH (hμ₁.trans hlo) hhi.le)
-    (mem_domain hb hH (hμ₁.trans hlo') hhi'.le)
-  nlinarith
+  exact colonySizePlus_weighted_lt hr hb hH hμ₁ le_rfl hμ (Ioo_subset_Icc_self hx)
+    (Ioo_subset_Icc_self hx') (insideAllocation_strictAntiOn_ratio hμ₁ hμ₂ hρ hρ' hlt)
 
 end Domains.Biology.Ecology.TaskAllocation
