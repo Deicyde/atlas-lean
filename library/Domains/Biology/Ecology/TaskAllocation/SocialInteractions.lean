@@ -171,6 +171,16 @@ private theorem noSocial_relations {ι : Type*} [Fintype ι] {Q : ResponseThresh
   rw [eq_div_iff (mul_ne_zero hα.ne' hx)]
   linarith
 
+/-- For positive parameters, a task `i` and `x > 0`, the stimulus `γ i / (α i x) / θ i` of the
+demand `γ i / (α i x)` is positive, and `D̂ i = x · (γ i / (α i x) / θ i)`. -/
+private theorem demandStimulus_pos_and_eq (hP : P.Positive) (i : Fin 2) {x : ℝ} (hx : 0 < x) :
+    0 < P.γ i / (P.α i * x) / P.θ i ∧ P.relativeDemand i = x * (P.γ i / (P.α i * x) / P.θ i) := by
+  obtain ⟨-, -, -, -, hθ, hγ, hα⟩ := hP
+  have := hθ i; have := hγ i; have := hα i
+  refine ⟨by positivity, ?_⟩
+  unfold relativeDemand
+  field_simp
+
 -- Every equilibrium with workers in the state space of the model without social switching has
 -- the inside allocation `1 / (1 + √κ)`.
 private theorem noSocial_allocation (hP : P.Positive) {w : ℝ × (Fin 2 → ℝ) × (Fin 2 → ℝ)}
@@ -179,35 +189,25 @@ private theorem noSocial_allocation (hP : P.Positive) {w : ℝ × (Fin 2 → ℝ
       w.2.1 1 = 1 - 1 / (1 + √(P.μ 0 * P.relativeDemand 1 / (P.μ 1 * P.relativeDemand 0))) := by
   obtain ⟨hrec, hrel⟩ := noSocial_relations hP hw hN
   obtain ⟨-, hxnn, hsum, -⟩ := hws
-  obtain ⟨-, -, -, hμ, hθ, hγ, hα⟩ := hP
   rw [Fin.sum_univ_two] at hsum hrec
   set x₀ := w.2.1 0 with hx₀def
   set x₁ := w.2.1 1 with hx₁def
   have hx₀ : 0 < x₀ := lt_of_le_of_ne (hxnn 0) (hrel 0).1.symm
   have hx₁ : 0 < x₁ := lt_of_le_of_ne (hxnn 1) (hrel 1).1.symm
+  obtain ⟨ha0, hD0⟩ := demandStimulus_pos_and_eq hP 0 hx₀
+  obtain ⟨hb0, hD1⟩ := demandStimulus_pos_and_eq hP 1 hx₁
+  obtain ⟨-, -, -, hμ, -, -, -⟩ := hP
   -- The `x₀` component of the field, with the equilibrium demands.
   have h0 : (P.noSocialField w).2.1 0 = 0 := by rw [hw]; rfl
   simp only [noSocialField, totalStimulus, Fin.sum_univ_two, hrec, (hrel 0).2, (hrel 1).2] at h0
   rw [← hx₀def, ← hx₁def] at h0
-  set a := P.γ 0 / (P.α 0 * x₀) / P.θ 0 with ha
-  set b := P.γ 1 / (P.α 1 * x₁) / P.θ 1 with hb
-  have ha0 : 0 < a := by have := hγ 0; have := hα 0; have := hθ 0; positivity
-  have hb0 : 0 < b := by have := hγ 1; have := hα 1; have := hθ 1; positivity
+  set a := P.γ 0 / (P.α 0 * x₀) / P.θ 0
+  set b := P.γ 1 / (P.α 1 * x₁) / P.θ 1
   -- `μ₂ x₂ a = μ₁ x₁ b`.
   have key : P.μ 1 * x₁ * a = P.μ 0 * x₀ * b := by
     have hab : a + b ≠ 0 := by positivity
     field_simp at h0
     nlinarith [h0]
-  have hD0 : P.relativeDemand 0 = x₀ * a := by
-    unfold relativeDemand
-    rw [ha]
-    have := (hθ 0).ne'; have := (hα 0).ne'; have := hx₀.ne'
-    field_simp
-  have hD1 : P.relativeDemand 1 = x₁ * b := by
-    unfold relativeDemand
-    rw [hb]
-    have := (hθ 1).ne'; have := (hα 1).ne'; have := hx₁.ne'
-    field_simp
   have hκ : P.μ 0 * P.relativeDemand 1 / (P.μ 1 * P.relativeDemand 0) = (x₁ / x₀) ^ 2 := by
     have := hμ 1
     rw [hD0, hD1, div_pow, div_eq_div_iff (by positivity) (by positivity)]
@@ -225,21 +225,11 @@ private theorem noSocialField_twoTaskPoint_eq_zero (hP : P.Positive) {N x : ℝ}
     (hΦ : P.recruitment N = P.μ 0 * x + P.μ 1 * (1 - x))
     (hroot : P.μ 1 * P.relativeDemand 0 * (1 - x) ^ 2 = P.μ 0 * P.relativeDemand 1 * x ^ 2) :
     P.noSocialField (P.twoTaskPoint N x) = 0 := by
-  obtain ⟨-, -, -, hμ, hθ, hγ, hα⟩ := hP
   have hx0 : x ≠ 0 := hx.1.ne'
   have hx1 : 1 - x ≠ 0 := (sub_pos.2 hx.2).ne'
-  have ha0 : 0 < P.γ 0 / (P.α 0 * x) / P.θ 0 := by
-    have := hγ 0; have := hα 0; have := hθ 0; have := hx.1; positivity
-  have hb0 : 0 < P.γ 1 / (P.α 1 * (1 - x)) / P.θ 1 := by
-    have := hγ 1; have := hα 1; have := hθ 1; have := sub_pos.2 hx.2; positivity
-  have hD0 : P.relativeDemand 0 = x * (P.γ 0 / (P.α 0 * x) / P.θ 0) := by
-    unfold relativeDemand
-    have := (hθ 0).ne'; have := (hα 0).ne'
-    field_simp
-  have hD1 : P.relativeDemand 1 = (1 - x) * (P.γ 1 / (P.α 1 * (1 - x)) / P.θ 1) := by
-    unfold relativeDemand
-    have := (hθ 1).ne'; have := (hα 1).ne'
-    field_simp
+  obtain ⟨ha0, hD0⟩ := demandStimulus_pos_and_eq hP 0 hx.1
+  obtain ⟨hb0, hD1⟩ := demandStimulus_pos_and_eq hP 1 (sub_pos.2 hx.2)
+  obtain ⟨-, -, -, -, -, -, hα⟩ := hP
   rw [hD0, hD1] at hroot
   -- With `a = D₁ / θ₁` and `b = D₂ / θ₂` at the point: `μ₂ (1 - x) a = μ₁ x b`.
   have hc : (P.noSocialField (P.twoTaskPoint N x)).2.1 0 = 0 ∧
