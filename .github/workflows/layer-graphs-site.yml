@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      SITE_COMMIT: 92cffcc4109b7e20fd892d5f39cc6b5b7cb6a02d
+      SITE_COMMIT: ea32a06a8befb3d775083e5ec55651519af20852
       DATA_RELEASE: website-data-cd96fa98fb46ca83d64cc02e5669597966a41152
       DATA_SHA256: bc8e2677f35ed5143f9e0c76dbe8a5fc2b40e18752439fb075843723c778760a
     steps:
@@ -90,6 +90,12 @@ jobs:
                           "parts": page.evaluate("document.querySelectorAll('.pm-part').length"),
                           "errors": errors,
                       })
+                      if syllabus:
+                          page.goto(BASE, wait_until="networkidle")
+                          page.wait_for_timeout(4000)
+                          page.goto(BASE + "#syllabus=on", wait_until="networkidle")
+                          page.wait_for_timeout(6000)
+                          page.screenshot(path=f"shots/toggle-{w}x{h}.png")
                       page.close()
               browser.close()
           json.dump(summary, open("shots/summary.json", "w"), indent=1)
