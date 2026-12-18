@@ -11,3 +11,4 @@ Contour integrals, Cauchy's theorem, residues, argument principle, Rouché, Laur
 - [Removable lines for holomorphic functions](removable-lines-for-holomorphic-functions/README.md)
 - [Looman–Menchoff theorem](looman-menchoff.md)
 - [Schwarz reflection principle](schwarz-reflection.md)
+- [Identity theorem for analytic functions](identity-theorem-for-analytic-functions.md)
